@@ -1,0 +1,259 @@
+/* Shared surfaces and interaction states */
+main.carLayout:not(.night){--fg:#203446;--tint:#007e84;--sea21:#007e84;--paper:#eef4f8;--soft:#dfe9f0;--base21:#eef4f8;--face21:#ffffff9e;--lit:#008c91;--wash:linear-gradient(120deg,#f5f7fb,#e1edf3 61%,#eef5f6);--glass21:linear-gradient(115deg,#fafcfffa,#eef5faf2)}
+main.carLayout.night{--base21:#16232e;--face21:#ffffff0e;--lit:#65dcd5;--wash:linear-gradient(120deg,#131e2b,#182d39 61%,#11202c)}
+main.carLayout.ocean20{--lit:var(--tint)}
+main.carLayout .panel:not(.studio),main.carLayout.night .panel:not(.studio){background:var(--wash)!important;color:var(--fg)}
+main.carLayout button{transition:background-color .18s,color .18s,transform .15s}
+main.carLayout button:active{transform:scale(.972)}
+main.carLayout button svg:not([fill=currentColor]){stroke-width:1.65}
+main.carLayout>footer,main.carLayout.night>footer{border-radius:0;background:var(--base21);border-top:1px solid var(--hair)}
+main.carLayout>footer .deck18,main.carLayout>footer .deck18 button{background:none!important;font-weight:450}
+main.carLayout #clock{font-weight:350;letter-spacing:-.045em}
+main.carLayout .main20 .card{box-shadow:none!important;border:0!important;border-radius:1.25rem!important}
+main.carLayout .main20 .auto20 img{max-height:88%;top:6%}
+main.carLayout .main20 .card :-webkit-any(b,strong),main.carLayout .panel :-webkit-any(h2,h3,b,strong){font-weight:530}
+main.carLayout .panel h2{font-size:2rem}
+main.carLayout .panel button:not(.scene,.on,.enabled){box-shadow:none}
+main.carLayout .panel:not(.studio) button{font-weight:480}
+main.carLayout .panel .row small,#connection16{opacity:.72}
+main.carLayout .panel .row h2{letter-spacing:.025em}
+main.carLayout .panel :-webkit-any(.app21,.tile21,.pref21){border-radius:1rem}
+main.carLayout .panel,main.carLayout .main20{animation:appear21 .22s ease-out}
+@keyframes appear21{from{opacity:.6;translate:0 .45rem}}
+.air-shell .bar16{position:relative}
+.switch21{display:flex;position:absolute;left:50%;transform:translateX(-50%);top:0;align-items:center;height:100%;grid-gap:2rem}
+main .bar16 .switch21 button{width:auto;font-size:1.68rem;background:none;color:var(--fg);opacity:.58;position:relative;padding:0 .7rem}
+main .switch21 button[aria-pressed=true]{opacity:1}
+.switch21 button[aria-pressed=true]:after{content:"";position:absolute;bottom:.1rem;left:calc(50% - 1rem);width:2rem;height:.28rem;background:var(--lit);border-radius:1rem}
+main #cab21{--accent:var(--lit);--ink:var(--fg);--well:var(--face21);--sub:var(--muted21);background:none}
+main #cab21 .airtop{height:30rem;position:relative;grid-template-columns:21% 58% 21%}
+#cab21 .interior{position:absolute;width:65%;height:23rem;left:17.5%;top:0;pointer-events:none;stroke:none;mask-image:radial-gradient(ellipse 56% 54%,black 58%,transparent)}
+#cab21 .jets{opacity:0;color:var(--lit);transition:opacity .25s}
+#cab21 .jets.live{opacity:.85}
+#cab21 .airtrack{display:none}
+main #cab21 .pair{position:relative}
+main #cab21 .airtemp{height:21rem;line-height:21rem;position:relative;font-size:4.15rem;font-weight:380;letter-spacing:-.035em;font-variant-numeric:tabular-nums;touch-action:none;cursor:ns-resize}
+#cab21 .airtemp:before,#cab21 .airtemp:after{position:absolute;left:0;width:100%;font-size:2.2rem;opacity:.28;line-height:5rem;content:attr(data-hi);top:1rem}
+#cab21 .airtemp:after{content:attr(data-lo);top:auto;bottom:1rem}
+#cab21 .pair button:not(.enabled){background:none}
+main #cab21 #flowbody{height:5rem;display:flex;justify-content:center;grid-gap:2rem;position:absolute;top:16rem;left:30%;width:40%;background:transparent}
+main #cab21 #flowbody button:nth-of-type(n){position:static!important;width:7rem;height:5rem;display:grid;place-items:center;background:var(--base21);color:var(--muted21);border-radius:1.15rem}
+#cab21 #flowbody button svg{width:2.65rem;height:2.65rem;stroke-width:1.65;fill:none;stroke:currentColor}
+main #cab21 #flowbody button[aria-pressed=true]:nth-of-type(n){background:var(--lit);color:var(--base21)}
+main #cab21 #fanrow{position:absolute;left:25%;width:50%;bottom:1.6rem}
+main #cab21 #rail i{transform:none;height:.66rem;border-radius:.4rem}
+main #cab21 #strip{background:var(--face21);border-radius:1.25rem;padding:.7rem}
+main #cab21 #strip button{background:none;border-radius:1rem}
+main #cab21 #strip button.on{background:var(--lit);color:var(--base21)}
+main .air-shell:not(.scenes21) #cab21 #grid,main .scenes21 #cab21 .airtop{display:none}
+main .scenes21 #cab21 #grid{position:absolute;top:2rem;width:100%;grid-template-rows:repeat(2,12rem);grid-gap:1.4rem}
+main .scenes21 #cab21 #strip{position:absolute;top:30rem;width:100%}
+main #cab21 #grid .scene{background:var(--face21);color:var(--fg);border:0;border-radius:1.35rem;padding-left:2.2rem}
+main #cab21 #grid .scene.selected{background:var(--lit);color:var(--base21)}
+main #cab21 #grid .scene .glyph{color:inherit;top:4rem;height:4rem;width:4rem}
+main #cab21 #grid .scene small{color:inherit;opacity:.7;margin-top:.5rem}
+
+main.carLayout>header.inner21{position:absolute;top:.5rem;right:8rem;left:auto;width:auto;z-index:5;padding:0;color:var(--fg);height:4.2rem;text-shadow:none}
+main.carLayout>header.inner21 .owner{display:none}
+main.carLayout .air-shell #connection16{margin-right:auto;margin-left:0;position:absolute;left:0;font-size:1.18rem}
+main.carLayout .air-shell .bar16>button{margin-left:auto}
+main.carLayout .panel:not(.air-shell)~header.inner21{top:2.3rem}
+main.carLayout .panel>.row small{margin-right:14rem}
+main.carLayout .main20{left:3rem;right:3rem;bottom:8.6rem;grid-gap:1.45rem;grid-template-columns:39fr 26fr 35fr}
+main.carLayout:not(.photo21):not(.night):before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#eaf5fc6b 0%,#f4f8fa0d 41%,#dee8ef75 65%,#edf4f9 90%)}
+main.carLayout:not(.photo21):not(.night) .main20 .card{background:linear-gradient(150deg,#fffffffa,#f2f7fbe8)}
+main.carLayout .main20 .calendar .date13,main.carLayout .calendar .date13 *{color:var(--tint)!important}
+main.carLayout .main20 .map20 svg:first-child,main.carLayout .main20 .show20 svg:first-child{border-radius:.85rem}
+main.carLayout .main20 .trip20 button{background:var(--soft);border:0}
+main.carLayout .main20 .calendar .artwork{box-shadow:none}
+main.carLayout .main20 .calendar .phrase{font-weight:460}
+main.carLayout .panel .prefs21 nav button,main.carLayout .panel .seg21 button{border-radius:.9rem}
+main.carLayout .panel .prefs21 nav button.on{background:var(--face21)}
+main.carLayout .panel .garageGrid>div>div{border:none}
+main #cab21 #strip button:not(.on){background:transparent}
+main #cab21 .interior{mask-image:radial-gradient(ellipse 52% 51%,black 52%,transparent)}
+main #cab21 .interior .jets.live{opacity:.69}
+main #cab21 #grid .scene.selected:after{display:none}
+main.carLayout .panel .switch21 button:not([aria-pressed=true]){color:var(--fg)}
+main.carLayout .panel.studio{--rose:var(--tint);background:var(--wash)}
+main.carLayout .studio .bar14 h2 svg,main.carLayout .sources14 button>svg:first-child{color:var(--lit)}
+main.carLayout .studio~header.inner21{top:1.5rem!important}
+main.carLayout .studio .bar14 button:not(:last-child){padding:0 1.2rem;font-weight:480}
+main.carLayout .panel:has(#sheet:not([hidden]),#pick:not([hidden]))~header.inner21{display:none}
+main.carLayout>section{position:relative;z-index:1;pointer-events:none}
+main.carLayout :-webkit-any(.wNow,.wDays,.wHours,.health21>div:first-child,button.link20,.garageGrid>div>div){background:var(--face21);border:none;border-radius:1.25rem}
+main.carLayout .link20 svg:first-child{color:var(--lit)}
+main.carLayout #shelfRoot :-webkit-any(button,label){font-weight:480;border-radius:1rem}
+#shade20 #tray20 button{font-weight:480;border-radius:1.05rem}
+main #cab21 .pair .enabled .level .on{background:currentColor}
+main #cab21 .interior .jets{pointer-events:none}
+main #cab21 .airtemp:active{color:var(--lit)}
+main #cab21 .airtemp:active:before,main #cab21 .airtemp:active:after{opacity:.48}
+main #cab21 .interior{stroke-width:1.2}
+main.carLayout .panel .bar16 .switch21 button[aria-pressed=true]{color:var(--fg)}
+main #cab21 .airtop:before{content:"";position:absolute;pointer-events:none;top:0;left:17%;width:66%;height:23rem;background:center/contain no-repeat url(vv5-cabin.png);mask-image:radial-gradient(ellipse 55% 62%,black 49%,transparent 97%);mix-blend-mode:multiply;opacity:.72}
+main.night #cab21 .airtop:before{background-image:url(vv5-night.png);mix-blend-mode:normal}
+main #cab21 .airtop:after{content:"";position:absolute;inset:22.5rem 0 -6.6rem;border-radius:1.4rem;background:var(--face21);pointer-events:none}
+main #cab21 #fanrow,main #cab21 .pair .airrow,main #cab21 #strip{position:relative;z-index:1}
+main #cab21 #fanrow{position:absolute;bottom:1.2rem}
+main #cab21 #strip{background:transparent;padding:0 1rem 1rem 28%}
+main #cab21 #flowbody{z-index:2;top:30.25rem;left:1%;width:26%;grid-gap:.4rem}
+main #cab21 #flowbody button:nth-of-type(n),main #cab21.day #strip button:not(.on):not(.tool){background:transparent}
+main #cab21 #flowbody button[aria-pressed=true]:nth-of-type(n){background:transparent;color:var(--lit)}
+main #cab21 #flowbody button[aria-pressed=true]:after{content:"";position:absolute;width:1.2rem;height:.22rem;background:currentColor;transform:translateY(1.95rem)}
+main #cab21 #strip button{height:4.2rem;border-radius:2.3rem}
+main .scenes21 #cab21 #strip{padding:0 1rem;background:var(--face21)}
+main #cab21 .airtemp{font-weight:340;font-size:3.75rem}
+/* RC21 cabin — two rows on one surface */
+main.carLayout .panel.air-shell{--lit:#009e9e;--tint:#008284;background:linear-gradient(165deg,#f3f7fb,#e1edf3 54%,#f5f8fa)!important}
+main.carLayout.night .panel.air-shell{--lit:#60d9cf;--tint:#60d9cf;background:var(--wash)!important}
+main .air-shell #cab21{--accent:var(--lit);--ink:var(--fg)}
+main .air-shell #connection16{display:none}
+main .air-shell #cab21 .airtop:before{width:82%;left:9%;height:29.2rem;top:-1.2rem;background-size:100% auto;background-position:center 38%;opacity:.55;mask-image:linear-gradient(to right,transparent 2%,black 30%,black 69%,transparent 98%),linear-gradient(transparent 4%,black 37%,black 61%,transparent 86%);mask-composite:intersect}
+main.night .air-shell #cab21 .airtop:before{opacity:.52}
+main .air-shell #cab21 .airtop:after{inset:21.8rem -3rem -7.5rem;border-radius:0;background:linear-gradient(transparent,var(--face21) 32%)}
+main .air-shell #cab21 .airtemp{font-size:3.5rem;font-weight:310;letter-spacing:-.02em;line-height:20rem}
+main .air-shell #cab21 .airtemp:before,main .air-shell #cab21 .airtemp:after{font-size:1.86rem;opacity:.17}
+main .air-shell #cab21 .airtemp:after{bottom:2rem}
+main .air-shell #cab21 .pair svg{width:3.65rem;height:3rem;stroke-width:2.4}
+main .air-shell #cab21 .pair button{grid-gap:.36rem;border-radius:1.2rem}
+main .air-shell #cab21 #fanrow{bottom:1.75rem}
+main .air-shell #cab21 #rail{width:30rem;grid-gap:.48rem}
+main .air-shell #cab21 #rail i{height:.52rem;opacity:.45}
+main .air-shell #cab21 #rail i.on{opacity:1;background:var(--lit)}
+main .air-shell #cab21 #fan{font-size:1.5rem;font-weight:450}
+main .air-shell #cab21 #strip{position:static;display:grid;grid-template-columns:repeat(3,1fr) 5rem repeat(2,1fr);padding:0 1.8rem 1rem 34%;grid-gap:1rem}
+main .air-shell #cab21 #strip #h{grid-column:5}
+main .air-shell #cab21 #strip #undo,main .air-shell #cab21 #strip #custom{position:absolute;top:-4.7rem;left:0;width:5.5rem;height:4.3rem}
+main .air-shell #cab21 #strip #undo:disabled,main .air-shell:not(.scenes21) #cab21 #strip #custom{display:none}
+main .air-shell #cab21 #strip #custom{left:6rem}
+main .air-shell #cab21 #strip button{font-size:1.5rem;font-weight:470;height:4.35rem}
+main .air-shell #cab21 #strip button.on{background:var(--lit)}
+main .air-shell #cab21 #flowbody{width:28%;top:30.3rem}
+main .air-shell #cab21 #flowbody button:nth-of-type(n){width:8.6rem}
+main .air-shell #cab21 #flowbody button svg,main .air-shell #cab21 #strip button svg{width:2.6rem;height:2.6rem;stroke-width:1.55}
+main .air-shell.scenes21 #cab21 #strip{display:flex;position:static;padding:0 14%;margin-top:29rem;background:none}
+main .air-shell.scenes21 #cab21 #strip #custom{left:0}
+main .air-shell.scenes21 #cab21 #strip #undo{left:6rem}
+main.carLayout>footer .slim21 svg{margin:0}
+main .air-shell #cab21 .airtop:after{pointer-events:none;z-index:0;background:linear-gradient(transparent,var(--face21) 38%);border-radius:1.4rem}
+main .air-shell #cab21 #strip{position:relative}
+main .air-shell.scenes21 #cab21 #strip{position:absolute;top:29rem;margin:0}
+main .air-shell #cab21 #strip #undo,main .air-shell #cab21 #strip #custom{top:-34.65rem;z-index:4}
+main .air-shell.scenes21 #cab21 #strip #undo,main .air-shell.scenes21 #cab21 #strip #custom{top:-33.65rem}
+main .air-shell #cab21 .airtop:before{width:76%;left:12%}
+main .air-shell #cab21 #strip button.on{color:#fff;background:#00898e}
+main.night .air-shell #cab21 #strip button.on{color:#102533;background:var(--lit)}
+.air-shell .bar16 #customBar,.air-shell .bar16 #undoBar{position:absolute;left:0;width:5rem;height:4.4rem;color:var(--fg);background:none}
+.air-shell .bar16 #undoBar:disabled,.air-shell:not(.scenes21) #customBar,main #cab21 #strip :-webkit-any(#undo,#custom){display:none}
+.scenes21 .bar16 #undoBar{left:6rem}
+.air-shell .bar16 .tool svg{width:2.1rem;height:2.1rem;stroke:currentColor;stroke-width:1.65;fill:none}
+main .air-shell #cab21 .airtop:after{inset:21.8rem 0 -6.6rem;background:linear-gradient(transparent,var(--face21) 30%,var(--face21) 73%,transparent)}
+/* Single-screen controls */
+main .air-shell #cab21 .airtop{height:23rem}
+main .air-shell #cab21 .airtop:before{top:-4.9rem;height:25rem;background-size:92% auto;mask-image:radial-gradient(ellipse 49% 49%,black 43%,transparent 100%)}
+main .air-shell #cab21 .airtop:after{inset:14.5rem 0 -6.5rem}
+main .air-shell #cab21 .airtemp{height:16rem;line-height:16rem}
+main .air-shell #cab21 .airtemp:before{top:0}
+main .air-shell #cab21 .airtemp:after{bottom:0}
+main .air-shell #cab21 #fanrow{bottom:1.3rem}
+main .air-shell #cab21 #flowbody{top:22.95rem}
+main .air-shell #cab21 #strip{height:5.9rem;padding-bottom:.9rem}
+main .air-shell .bar16 #customBar{display:flex;left:0}
+main .air-shell .bar16 #undoBar{left:6rem}
+main .air-shell:not(.scenes21) #cab21 #grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:6.6rem;grid-gap:.72rem;margin-top:.45rem}
+main .air-shell #cab21 #grid .scene{display:flex;flex-direction:row;align-items:center;justify-content:center;grid-gap:.69rem;padding:0 .3rem;border-radius:1.1rem;min-width:0}
+main .air-shell #cab21 #grid .scene .glyph{position:static;flex:none;width:2.55rem;height:2.55rem;stroke-width:1.6}
+main .air-shell #cab21 #grid .scene small{display:none}
+main .air-shell #cab21 #grid .scene b{font-size:1.48rem;font-weight:490;letter-spacing:0;white-space:normal;overflow-wrap:anywhere}
+main .air-shell #cab21 #grid .scene.selected{color:var(--base21);background:var(--lit)}
+main .air-shell #cab21 #grid .scene:focus:not(:focus-visible){outline:none}
+main .air-shell .bar16 :-webkit-any(#customBar,#undoBar){align-items:center;justify-content:center;top:50%;transform:translateY(-50%)}
+main .air-shell #cab21 #grid .scene.selected b{color:inherit}
+
+main.carLayout.night .panel.air-shell {
+ --lit:#61d4cc; --fg:#dae7f0; --base21:#101d29;
+ background:linear-gradient(180deg,#0d1925,#122330 55%,#101c28)!important
+}
+main.night .air-shell #cab21 .airtop:before {
+ opacity:.94; background-image:url(vv5-night.png); filter:none; mix-blend-mode:normal;
+ mask-image:radial-gradient(ellipse 49% 49%,#000 48%,transparent 99%)
+}
+main.night .air-shell #cab21 .airtop:after{background:linear-gradient(transparent,#bdeaff07 45%,transparent)}
+main .air-shell #cab21 #grid .scene{border:0;box-shadow:none;font-weight:450}
+main.night .air-shell #cab21 #grid .scene:not(.selected){background:#ffffff0a;color:#cadce9}
+main.night .air-shell #cab21 #grid .scene.selected,main.night .air-shell #cab21 #strip button.on{background:#54d7cb23;color:#76eadf}
+main .air-shell #cab21 #grid .scene.selected b:after{display:none}
+main.night .air-shell #cab21 .airtemp:before,main.night .air-shell #cab21 .airtemp:after{opacity:.34}
+main .air-shell #cab21 .pair button.enabled{background:transparent}
+main .air-shell #cab21 .pair button.heat.enabled .level i.on{background:#ff995f}
+main .air-shell #cab21 .pair button.cool.enabled .level i.on{background:#42b9ee}
+main.night .air-shell #cab21 .airtop:before{background-size:83% auto;background-position:center 14%;mask-image:radial-gradient(ellipse 45% 45% at 50% 48%,black 44%,transparent 99%);opacity:.85}
+/* Atmospheric treatment, identical framing across themes */
+main.carLayout .panel.air-shell #cab21 .airtop:before {
+ left:4%;width:92%;top:-5rem;height:25rem;
+ background-size:94% auto;background-position:50% 43%;
+ -webkit-mask-image:radial-gradient(ellipse 44% 34% at 50% 60%,#000b 16%,#0009 52%,transparent 100%);
+ mask-image:radial-gradient(ellipse 44% 34% at 50% 60%,#000b 16%,#0009 52%,transparent 100%);
+ opacity:.34;filter:blur(.045rem);mix-blend-mode:multiply
+}
+main.carLayout.night .panel.air-shell #cab21 .airtop:before{
+ mix-blend-mode:screen;opacity:.21;filter:blur(.055rem) saturate(.65)
+}
+main.carLayout.night .panel.air-shell{background:radial-gradient(ellipse 54% 46% at 50% 29%,#213b4a,transparent 86%),linear-gradient(#0e1b27,#132431 65%,#101e2b)!important}
+main.carLayout .air-shell #cab21 .airtemp:before,main.carLayout .air-shell #cab21 .airtemp:after{opacity:.25}
+
+main.carLayout .panel.air-shell #cab21 .airtop:before{
+ background:url(vv5-relief.png) center top/100% 200% no-repeat;
+ width:65%;left:17.5%;height:23.55rem;top:-4rem;
+ filter:none;mix-blend-mode:normal;opacity:.64;
+ -webkit-mask-image:radial-gradient(ellipse 53% 50% at 50% 53%,black 40%,transparent 99%);
+ mask-image:radial-gradient(ellipse 53% 50% at 50% 53%,black 40%,transparent 99%)}
+main.carLayout.night .panel.air-shell #cab21 .airtop:before{background-position:center bottom;opacity:.5;filter:none;mix-blend-mode:normal}
+html body main.carLayout .panel.air-shell #cab21 .airtop:before{
+ background:url(vv5-mist.png) center center/contain no-repeat;
+ width:68%;left:16%;height:20.8rem;top:-1.2rem;
+ opacity:.33;mix-blend-mode:multiply;filter:saturate(.65);
+ -webkit-mask-image:radial-gradient(ellipse 50% 42%,black 21%,#000b 57%,transparent 100%);
+ mask-image:radial-gradient(ellipse 50% 42%,black 21%,#000b 57%,transparent 100%)}
+html body main.carLayout.night .panel.air-shell #cab21 .airtop:before{opacity:.4;mix-blend-mode:luminosity;filter:brightness(.64) contrast(1.16)}
+
+
+#screenView .vvModel{position:relative;margin:auto;height:100%;aspect-ratio: .504;pointer-events:none;filter:drop-shadow(0 .7rem .85rem #10263e40)}
+#screenView .vvModel svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:#fff}
+#screenView .vvF,#screenView.night .vvB{display:none}
+#screenView.night .vvF{display:block}
+#screenView.night .vvModel{filter:drop-shadow(0 0 .65rem #a6d5ff45) drop-shadow(0 .8rem .85rem #0007)}
+#screenView .auto20 .vvModel{position:absolute;height:88%;top:6%;right:.85rem}
+#screenView .carPad{background:none;border:0}
+#screenView .garageGrid{grid-template-columns:1fr 26rem 1fr;padding:0 5rem;grid-gap:2.6rem}
+#screenView .spec21>div{background:none;border:none;border-radius:0;padding:0;text-align:left}
+#screenView .spec21>div:after{display:none}
+#screenView .spec21 span{font-size:1.48rem}
+#screenView .spec21 strong{font:500 2.48rem/1.4 Inter,sans-serif}
+#screenView .spec21 small{font-size:1.35rem;color:var(--muted21);margin-left:.45rem}
+#screenView .spec21:first-child{display:grid;grid-template-columns:1fr 1.3fr;align-items:center;align-content:space-evenly}
+#screenView #line21_0,#screenView #line21_6{grid-column:1/-1}
+#screenView #line21_0{border-bottom:1px solid #829bb442;padding-bottom:1.4rem}
+#screenView #meter21_0{font-size:6.9rem;line-height:1.22;letter-spacing:-.26rem;font-weight:430}
+#screenView #unit21_0{font-size:2.1rem;color:var(--detail21)}
+#screenView .spec21:last-child>div:not([hidden]){display:flex;align-items:center;height:23%}
+#screenView .spec21:last-child>div+div{border-top:1px solid #829bb442}
+#screenView .spec21:last-child strong{margin-left:auto}
+#screenView .spec21:last-child small{width:4rem}
+#screenView .carPad .vvModel{background:transparent;border-radius:0}
+#screenView .spec21:last-child svg{color:var(--detail21);width:2.3rem;height:2.3rem;margin-right:1rem}
+/* Keep non-numeric glyphs in the UI typeface. */
+body,body *:not(svg):not(svg *),body *::before,body *::after{font-family:SLNumbers,Inter,"Noto Sans SC Variable",sans-serif!important}
+#screenView .clock21{position:absolute;left:4rem;top:5.25rem;margin:0;padding:0;isolation:isolate}
+#screenView .clock21 #clock,#screenView .clock21 .date21 span{font-family:SLClock,sans-serif!important;font-variant-numeric:proportional-nums;letter-spacing:-.045em}
+#screenView .clock21 #clock{font-size:5.65rem;line-height:1;font-weight:500;margin-left:-.065em}
+#screenView .clock21 .date21{display:block;margin:.16rem 0 0 -.055em;font-size:4.5rem;line-height:1.09;font-weight:400}
+#screenView .date21 sup{font-size:1.47rem;font-weight:480;margin:.53rem 0 0 .75rem;letter-spacing:.03em}
+#screenView .clock21:before{content:'';position:absolute;inset:-6rem -14rem -3rem -10rem;z-index:-1;background:radial-gradient(ellipse at 32% 58%,#ecf4ffef 8%,#e7f2ffd9 36%,transparent 71%)}
+#screenView.night .clock21:before{background:radial-gradient(ellipse at 32% 58%,#071b3577,transparent 72%)}
+
+#screenView .date21 sup{display:inline-block;vertical-align:top}
+#screenView .clock21:before{inset:-7rem -15rem -6rem -11rem;mask-image:linear-gradient(transparent,black 26%,black 73%,transparent);-webkit-mask-image:linear-gradient(transparent,black 26%,black 73%,transparent)}
+#screenView>header .owner:after{content:none}
+#screenView>header .owner>svg{display:block;width:2rem;height:2rem;margin-left:.375rem;--detail21:currentColor}

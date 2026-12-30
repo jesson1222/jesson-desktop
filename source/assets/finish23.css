@@ -1,0 +1,30 @@
+/* Resting marker shares its exact temperature coordinate with the drag lens. */
+#screenView.crystal #cab21 .pair:not(.adjust) .thermLens{
+ opacity:1;background:rgba(66,91,127,.19);box-shadow:none;
+ width:.32rem;margin:0 .28rem
+}
+#screenView.crystal.night #cab21 .pair:not(.adjust) .thermLens{background:rgba(190,211,248,.24)}
+#screenView.crystal #cab21 .pair:not(.adjust) .thermLens b,
+#screenView.crystal #cab21 .pair.waiting23 .thermLens,
+#screenView.crystal #cab21 .pair .airtemp:after{display:none}
+#screenView.crystal #cab21 .pair:not(.adjust) .thermLens i{
+ width:.74rem;height:1.55rem;transform:translate(-50%,-50%);border-radius:1rem;
+ filter:none;box-shadow:0 0 0 1px rgba(76,96,129,.22),inset 0 1px 1px #ffffff88
+}
+#screenView.crystal #cab21 .adjust .thermLens i{height:2.8rem;max-height:calc(100% - var(--tempY))}
+#screenView .panel *::-webkit-scrollbar{width:.42rem;height:.42rem;background:transparent}
+#screenView .panel *::-webkit-scrollbar-thumb{background:rgba(92,120,156,.48);border-radius:1rem}
+#screenView.night .panel *::-webkit-scrollbar-thumb{background:rgba(177,204,235,.4)}
+#screenView .panel *::-webkit-scrollbar-button{display:none}
+
+#screenView #cab21 [data-zone=panel]{touch-action:none}
+@media(prefers-reduced-motion:reduce){
+ #screenView *,#screenView *::before,#screenView *::after,#tray20 *{
+  transition-duration:0s!important;animation-duration:.001s!important;animation-iteration-count:1!important;scroll-behavior:auto!important
+ }
+}
+#screenView .prefs21 .stylePick:not(:disabled){text-shadow:0 1px 4px #061126b0}
+#screenView #vinyl21:empty:before{
+ content:"";position:absolute;top:30%;left:30%;width:40%;height:40%;border-radius:50%;
+ background:linear-gradient(145deg,#9cbad1,#426187 60%,#344766);box-shadow:0 0 0 .12rem #ffffff38
+}

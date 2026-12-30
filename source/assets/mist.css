@@ -1,0 +1,8 @@
+html body main.carLayout .panel.air-shell #cab21 .airtop:before{
+ background:url(vv5-mist.png) center center/contain no-repeat;
+ width:68%;left:16%;height:20.8rem;top:-1.6rem;
+ opacity:.39;mix-blend-mode:multiply;filter:saturate(.65);
+ -webkit-mask-image:radial-gradient(ellipse 50% 50%,black 21%,#000b 57%,transparent 100%);
+ mask-image:radial-gradient(ellipse 50% 50%,black 21%,#000b 57%,transparent 100%)}
+html body main.carLayout.night .panel.air-shell #cab21 .airtop:before{opacity:.46;mix-blend-mode:luminosity;filter:brightness(.64) contrast(1.16)}
+

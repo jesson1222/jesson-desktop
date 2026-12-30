@@ -1,0 +1,12 @@
+#actual{display:flex;align-items:center}#actual button{opacity:.52;min-width:5rem}#actual button.lit{opacity:1}#actual button svg{width:2rem;height:2rem}
+.links20{display:grid;grid-template-columns:1fr 1fr;grid-gap:1.2rem;margin:1rem auto;width:86rem;max-width:100%}
+main button.link20{display:flex;align-items:center;justify-content:flex-start;text-align:left;grid-gap:1.65rem;height:8.7rem;background:var(--pane);border:1px solid var(--line);border-radius:1.6rem;padding:0 2.1rem;font-size:1.85rem}
+main button.link20:active{background:#33babb33}
+.link20 span{flex:1}.link20 small{display:block;margin-top:.35rem;color:var(--muted);font-size:1.3rem}
+main .link20 svg:first-child{width:2.55rem;height:2.55rem;color:#108b94}
+main.night .link20 svg:first-child{color:#74ddd9}
+.connect20{margin:2rem auto;width:86rem}.connect20 p{font-size:1.6rem;color:var(--muted);margin-bottom:2rem}
+
+.links20{--pane:#ffffffbf;--line:#bccfdf75;--muted:#52667a}
+.night .links20{--pane:#ffffff0f;--line:#ffffff20;--muted:#adc3d4}
+main .link20 svg:last-child{width:1.65rem;height:1.65rem}

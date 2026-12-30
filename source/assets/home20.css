@@ -1,0 +1,66 @@
+
+main.carLayout .vehicle20,.vehicle20{position:absolute;top:6rem;right:21rem;height:4.5rem;border-radius:1.35rem;padding:0 1.2rem;background:var(--paper);display:flex;align-items:center;grid-gap:.6rem;font-size:1.45rem}
+.vehicle20 b{font-size:1.95rem}.vehicle20 svg:last-child{width:1.2rem}
+.drive20{position:absolute;left:50%;transform:translateX(-50%);top:.7rem;height:3.7rem;font-size:1.15rem;letter-spacing:.05rem}
+.main20 .nav20,.main20 .show20{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:2rem;text-align:left;overflow:hidden}
+
+.nav20 span,.show20 span,.appsPage20 button{display:flex;grid-gap:1rem;align-items:center}
+.nav20 span svg,.show20 span svg{width:3.4rem;height:3.4rem;border-radius:1rem;padding:.75rem;color:white;background:#237aee}
+.show20 span svg{background:#ee4939;fill:white}
+.main20 strong#route20,.main20 .show20 strong{font-size:1.9rem;line-height:1.35;font-weight:550;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+main.carLayout .show20{background:radial-gradient(ellipse at 100% 100%,#ff663733,transparent 80%),var(--paper)}
+main.carLayout .nav20{background:radial-gradient(ellipse at 100% 100%,#258fff30,transparent 80%),var(--paper)}
+.temps20,.appsPage20,.themes20{display:grid;grid-gap:1rem;grid-template-columns:repeat(4,1fr)}
+.temps20 div,.appsPage20 button{background:var(--soft);border-radius:1rem;padding:1.5rem;font-size:1.4rem;overflow-wrap:anywhere}
+.temps20 b{display:block;margin-top:1rem;font-size:1.95rem}
+.appsPage20{max-height:30rem;overflow:auto;grid-auto-rows:minmax(6rem,auto);padding:0 2rem;align-content:start}
+.themes20{grid-template-columns:1fr 1fr;padding:2rem}
+.sample20{height:21rem;border-radius:2rem;background:center/cover url(lake.jpg);color:white;font-size:2rem;text-shadow:0 1px 8px #000}
+.t1,main.ocean20{background-image:linear-gradient(130deg,#05595c55,#b2784222),url(dusk.jpg)}
+main.ocean20:not(.night){color:white;--tint:#167977;--paper:#ecfffcf5}
+main.ocean20:not(.night) .vehicle20,main.ocean20:not(.night) .card,main.ocean20:not(.night) .panel{color:#183338}
+main.ocean20.night{background-image:linear-gradient(#001e2a70,#02171af0),url(dusk.jpg);--tint:#87efda;--paper:#102d34}
+main.carLayout.sport20{background:linear-gradient(114deg,transparent 48%,#ff354222 48.2%,transparent 49%,transparent 50%,#ff354233 50.1%,transparent 51%),radial-gradient(ellipse at 70% 70%,#c00c29,#330810 52%,#0d0c11 85%);color:#fff;--tint:#ff586b;--paper:#20161df5;--soft:#ff718322}
+main.sport20 #clock{font-style:italic;font-weight:700}
+main.sport20 .drive20{color:#ff7583;font-weight:bold}
+main.carLayout.sport20 article .card,main.carLayout.sport20 footer,main.sport20 .forecast{background:#21171def;color:#fff;border-color:#ff475533;box-shadow:inset 0 2px #ff374855}
+main.sport20 .panel{background:#170e13;color:#fff}
+main.sport20 footer .on,main.sport20 .origin,main.sport20 .date13{color:#ff5968}
+
+.drive20{z-index:4}
+main button.drive20{left:30%;width:40%;transform:none;justify-content:center}
+
+.market20{margin:0 3rem}
+.catalog20{display:grid;grid-template-columns:1fr 1fr;grid-gap:1rem;max-height:21rem;overflow:auto;margin-top:1rem}
+.catalog20 button{display:flex;align-items:center;justify-content:space-between;background:var(--soft);min-height:5rem;text-align:left}
+.catalog20 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main.carLayout.ocean20:not(.night) .forecast{background:#15343fbb;color:white}
+main.carLayout.ocean20:not(.night) article .calendar{background:#eaf9f7;color:#123537}
+main.carLayout.sport20 article .calendar{background:#21171d;color:white}
+main.carLayout.sport20 footer .on,main.carLayout.sport20 footer .air{color:#ff7280}
+
+.drive20{touch-action:none}
+
+main.carLayout #clock{font-size:7.1rem;letter-spacing:-.33rem;line-height:1.05}
+#clock+div{font-size:1.55rem}
+main.carLayout .forecast{height:9.6rem;width:29rem;top:6rem;display:grid;grid-template-columns:9rem 1fr;grid-template-rows:1fr 1fr;text-align:left;background:#ffffffa6;font-size:1.75rem}
+main.carLayout.night .forecast{background:#183455ad}
+#sky20{grid-row:1/3}main .forecast #sky20 svg{width:8rem;height:8rem;stroke:none;filter:drop-shadow(0 .45rem .6rem #12335530)}
+#outside{align-self:end}#city18{align-self:start;margin-top:.6rem;font-size:1.26rem}
+.main20{grid-template-columns:42fr 26fr 28fr}
+.stack20{display:grid;grid-template-rows:10rem 5.6rem;grid-gap:1.1rem}
+main .main20 .stack20 .card{padding:0 1.25rem;display:flex;align-items:center;justify-content:center}
+.main20 .map20,.main20 .show20,.trip20{display:flex;align-items:center;width:100%;grid-gap:.7rem;flex-direction:row;font-size:1.6rem}
+.map20{height:4.9rem;padding:0}.map20 span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.map20 svg,.show20 svg{flex:none}
+.map20 svg:first-child,.show20 svg:first-child{background:#207ef2;color:white;fill:white;border-radius:.85rem;width:2.8rem;height:2.8rem;padding:.6rem}
+.show20 svg:first-child{background:#ef4034}
+.map20 svg:last-child,.show20 svg:last-child{margin-left:auto;width:1.3rem}
+.trip20 button{flex:1;background:#6599cd22;border-radius:1rem;height:4rem;font-size:1.55rem}
+.trip20 svg{width:1.5rem;vertical-align:middle}
+.main20 .auto20{display:block;text-align:left;position:relative;padding:2rem;font-size:1.5rem}
+.auto20 img{position:absolute;right:1rem;top:1rem;height:11rem;filter:drop-shadow(0 .5rem .6rem #00112444)}
+.auto20 b{font-size:3.8rem;font-weight:550}
+.auto20 small{display:block;margin-top:2.4rem;font-size:1.32rem;white-space:nowrap}
+
+.wave20{font-size:1rem;letter-spacing:.06rem}.main20 .map20 #route20{display:block}.main20 .map20>svg:first-child{padding:.35rem}

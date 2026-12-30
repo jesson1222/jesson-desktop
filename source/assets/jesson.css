@@ -1,0 +1,1287 @@
+/* Jesson 桌面 · 「夜航」未来科技主题
+ * 严格兼容 Android 9 WebView：不使用 backdrop-filter、inset、aspect-ratio、flex gap、:is()/:where() 及空格 rgb() 语法
+ */
+
+body.jessonUI{
+ background:#040812;
+ color:#edf6ff;
+}
+
+/* ==================== 全局设计变量与深空座舱基底 ==================== */
+#screenView.jesson{
+ --fg:#edf6ff;
+ --muted21:#84a3c4;
+ --tint:#22e5ff;
+ --lit:#22e5ff;
+ --accent:#22e5ff;
+ --sea21:#22e5ff;
+ --violet:#8b6bff;
+ --amber:#ffb020;
+ --soft:rgba(34,229,255,0.12);
+ --paper:#091426;
+ --base21:#071020;
+ --face21:rgba(14,29,52,0.84);
+ --hair:rgba(34,229,255,0.18);
+ --edge21:rgba(34,229,255,0.28);
+ --chip21:rgba(16,36,64,0.76);
+ --rule21:rgba(34,229,255,0.20);
+ --wash:linear-gradient(135deg,#050a16 0%,#081428 52%,#050c1a 100%);
+ --glass21:linear-gradient(150deg,rgba(15,31,56,0.90),rgba(7,15,30,0.95));
+ --j-surface:linear-gradient(152deg,rgba(16,33,60,0.88) 0%,rgba(7,15,31,0.94) 100%);
+ --j-corner:rgba(34,229,255,0.88);
+ --j-edge:inset 0 1px 0 rgba(168,245,255,0.22),inset 0 -1px 0 rgba(34,229,255,0.08),0 1rem 2.6rem rgba(0,4,14,0.62);
+ color:#edf6ff;
+ background-color:#050a16;
+}
+
+/* 首页未设自定义壁纸时：深空星海 + 科技工程网格 + 地平线青蓝极光 */
+#screenView.jesson[data-screen=""]:not(.photo21),
+#screenView.jesson.night[data-screen=""]:not(.photo21),
+#screenView.jesson.ocean20[data-screen=""]:not(.photo21),
+#screenView.jesson[data-layout="云端"]:not(.photo21),
+#screenView.jesson.night[data-layout="云端"]:not(.photo21){
+ background-color:#050a16 !important;
+ background-image:
+  radial-gradient(ellipse 68% 42% at 50% 102%,rgba(34,229,255,0.17) 0%,rgba(14,76,130,0.09) 42%,transparent 72%),
+  radial-gradient(ellipse 46% 36% at 86% 12%,rgba(139,107,255,0.14) 0%,transparent 68%),
+  radial-gradient(ellipse 42% 34% at 14% 22%,rgba(0,168,214,0.12) 0%,transparent 65%),
+  repeating-linear-gradient(90deg,rgba(34,229,255,0.032) 0,rgba(34,229,255,0.032) 1px,transparent 1px,transparent 4.8rem),
+  repeating-linear-gradient(0deg,rgba(34,229,255,0.028) 0,rgba(34,229,255,0.028) 1px,transparent 1px,transparent 4.8rem),
+  linear-gradient(175deg,#040814 0%,#071226 48%,#091a32 100%) !important;
+ background-size:auto !important;
+ background-position:center !important;
+}
+
+/* 屏蔽 rc21.css 给白天模式叠的浅色遮罩 */
+#screenView.jesson.carLayout:not(.photo21):not(.night):before{
+ display:none !important;
+}
+
+/* ==================== 顶部状态栏与 JESSON 品牌字标 ==================== */
+#screenView.jesson>header{
+ color:#dceeff !important;
+ text-shadow:none !important;
+}
+#screenView.jesson>header button{
+ background:rgba(16,35,62,0.58) !important;
+ border:1px solid rgba(34,229,255,0.22);
+ color:#dceeff !important;
+}
+#screenView.jesson>header button:active{
+ background:rgba(34,229,255,0.20) !important;
+}
+#screenView.jesson>header .owner{
+ display:flex;
+ align-items:center;
+ padding:0 1.2rem 0 .85rem !important;
+ height:3.3rem;
+ border-radius:2rem;
+ background:linear-gradient(120deg,rgba(14,32,58,0.82),rgba(8,20,38,0.72)) !important;
+ border:1px solid rgba(34,229,255,0.30);
+ box-shadow:0 0 1.2rem rgba(34,229,255,0.12);
+}
+#screenView.jesson>header .owner svg{
+ color:#22e5ff;
+}
+#screenView.jesson>header .owner:after{
+ content:"J E S S O N";
+ font:680 1.22rem/1 Manrope,Inter,sans-serif;
+ letter-spacing:.14rem;
+ margin-left:.65rem;
+ color:#eaf8ff;
+ transform:none;
+ text-shadow:0 0 .8rem rgba(34,229,255,0.45);
+}
+#screenView.jesson .status small{
+ color:#22e5ff;
+ letter-spacing:.08em;
+}
+#screenView.jesson>header.inner21{
+ color:#dceeff !important;
+ right:8.6rem !important;
+}
+#screenView.jesson>header.inner21 .owner{
+ display:none !important;
+}
+
+/* ==================== 首页超大科技时钟与日期 ==================== */
+#screenView.jesson .clock21{
+ color:#f2f9ff !important;
+ text-shadow:none !important;
+}
+#screenView.jesson .clock21:before{
+ display:none !important;
+}
+#screenView.jesson #clock{
+ font-family:Manrope,Inter,sans-serif;
+ font-weight:280 !important;
+ color:#f4faff !important;
+ letter-spacing:-.04em !important;
+ font-variant-numeric:tabular-nums;
+ text-shadow:0 0 2.6rem rgba(34,229,255,0.28),0 .15rem .6rem rgba(0,8,20,0.65) !important;
+}
+#screenView.jesson .date21{
+ color:#98b6d6 !important;
+ letter-spacing:.06em;
+}
+#screenView.jesson .date21 div:first-child span{
+ color:#22e5ff !important;
+ font-weight:600;
+ text-shadow:0 0 1rem rgba(34,229,255,0.35);
+}
+#screenView.jesson .date21 div:first-child sup{
+ color:#b8d4f0 !important;
+ font-weight:500;
+ margin-left:.35rem;
+}
+#screenView.jesson .date21 div:last-child span{
+ color:#dceeff !important;
+ font-variant-numeric:tabular-nums;
+}
+
+/* ==================== 天气 HUD 悬浮胶囊 ==================== */
+#screenView.jesson .forecast,
+#screenView.jesson.carLayout .forecast,
+#screenView.jesson.night .forecast,
+#screenView.jesson.ocean20:not(.night) .forecast,
+#screenView.jesson.carLayout[data-layout="云端"] button.forecast{
+ background-color:rgba(10,22,42,0.84) !important;
+ background-image:
+  linear-gradient(90deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(0deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(90deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(0deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(145deg,rgba(18,38,68,0.86),rgba(8,18,34,0.92)) !important;
+ background-size:1rem .14rem,.14rem 1rem,1rem .14rem,.14rem 1rem,100% 100% !important;
+ background-position:0 0,0 0,100% 100%,100% 100%,0 0 !important;
+ background-repeat:no-repeat !important;
+ border:1px solid rgba(34,229,255,0.26) !important;
+ border-radius:1.4rem !important;
+ box-shadow:var(--j-edge) !important;
+ color:#edf6ff !important;
+ text-shadow:none !important;
+}
+#screenView.jesson .forecast b,
+#screenView.jesson .forecast #outside{
+ color:#f2f9ff !important;
+ border-left-color:rgba(34,229,255,0.24) !important;
+ font-variant-numeric:tabular-nums;
+}
+#screenView.jesson .forecast small,
+#screenView.jesson .forecast #city18{
+ color:#8fb0d2 !important;
+ border-left-color:rgba(34,229,255,0.24) !important;
+}
+#screenView.jesson .forecast svg{
+ color:#22e5ff;
+}
+
+/* ==================== 首页中部三张核心卡片（取景框四角角标 + 霓虹微光） ==================== */
+#screenView.jesson[data-layout]:not([data-layout=""]) .main20,
+#screenView.jesson.night .main20{
+ --surface21:var(--j-surface) !important;
+ --rule21:rgba(34,229,255,0.20) !important;
+}
+
+#screenView.jesson .main20 .panMini,
+#screenView.jesson .main20 .stack20,
+#screenView.jesson .main20 .auto20{
+ background-color:rgba(10,21,40,0.90) !important;
+ background-image:
+  linear-gradient(90deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(0deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(90deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(0deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(90deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(0deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(90deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(0deg,var(--j-corner),var(--j-corner)),
+  linear-gradient(90deg,transparent 14%,rgba(34,229,255,0.45) 50%,transparent 86%),
+  var(--j-surface) !important;
+ background-size:
+  1.15rem .15rem,.15rem 1.15rem,
+  1.15rem .15rem,.15rem 1.15rem,
+  1.15rem .15rem,.15rem 1.15rem,
+  1.15rem .15rem,.15rem 1.15rem,
+  100% 1px,100% 100% !important;
+ background-position:
+  0 0,0 0,
+  100% 0,100% 0,
+  0 100%,0 100%,
+  100% 100%,100% 100%,
+  0 0,0 0 !important;
+ background-repeat:no-repeat !important;
+ border:1px solid rgba(34,229,255,0.25) !important;
+ border-radius:1.35rem !important;
+ box-shadow:var(--j-edge) !important;
+ color:#edf6ff !important;
+}
+
+/* 「静界」三卡合体模式兼容 */
+#screenView.jesson[data-layout="静界"][data-screen=""] .main20{
+ background:var(--j-surface) !important;
+ border:1px solid rgba(34,229,255,0.28) !important;
+ border-radius:1.6rem !important;
+ box-shadow:var(--j-edge) !important;
+}
+#screenView.jesson[data-layout="静界"] .main20 .panMini,
+#screenView.jesson[data-layout="静界"] .main20 .stack20,
+#screenView.jesson[data-layout="静界"] .main20 .auto20{
+ background:none !important;
+ border:0 !important;
+ border-radius:0 !important;
+ box-shadow:none !important;
+}
+#screenView.jesson[data-layout="静界"] .stack20{
+ border-left:1px solid rgba(34,229,255,0.18) !important;
+ border-right:1px solid rgba(34,229,255,0.18) !important;
+}
+
+/* 左卡：音乐播放器 */
+#screenView.jesson .panMini{
+ --tint:#22e5ff;
+}
+#screenView.jesson .panMini .flowSource{
+ color:#6fe8ff !important;
+}
+#screenView.jesson .panMini .flowName strong{
+ color:#f4faff !important;
+ text-shadow:none !important;
+}
+#screenView.jesson .panMini .flowName span{
+ color:#88a8cb !important;
+ text-shadow:none !important;
+}
+#screenView.jesson .panMini #vinyl21{
+ box-shadow:0 0 0 .16rem rgba(34,229,255,0.48),0 0 1.8rem rgba(34,229,255,0.22),0 .4rem 1.2rem rgba(0,4,14,0.65) !important;
+}
+#screenView.jesson .panMini #progress{
+ background:rgba(130,165,205,0.20) !important;
+}
+#screenView.jesson .panMini #progress::-webkit-slider-runnable-track{
+ background:linear-gradient(90deg,#22e5ff 0%,#8b6bff var(--pct,30%),rgba(130,165,205,0.22) var(--pct,30%)) !important;
+ height:.34rem;
+ border-radius:1rem;
+}
+#screenView.jesson .panMini #progress::-webkit-slider-thumb{
+ background:#edfaff !important;
+ box-shadow:0 0 .7rem #22e5ff !important;
+}
+#screenView.jesson .panMini .flowKeys button{
+ color:#dceeff !important;
+}
+#screenView.jesson .panMini .flowKeys button.flowPlay,
+#screenView.jesson .panMini .flowKeys button:nth-child(2){
+ background:linear-gradient(135deg,#22e5ff 0%,#0891b2 100%) !important;
+ color:#04111f !important;
+ box-shadow:0 0 1.4rem rgba(34,229,255,0.42) !important;
+}
+#screenView.jesson .panMini .flowKeys button:nth-child(2) svg{
+ color:#04111f !important;
+ fill:#04111f;
+ stroke:#04111f;
+}
+
+/* 中卡：导航与短剧 */
+#screenView.jesson .stack20 .card{
+ background:none !important;
+ border:0 !important;
+ box-shadow:none !important;
+ color:#edf6ff !important;
+}
+#screenView.jesson .stack20 .show20{
+ border-top:1px solid rgba(34,229,255,0.18) !important;
+ color:#edf6ff !important;
+}
+#screenView.jesson .main20 .nav20 .map20{
+ color:#f2f9ff !important;
+}
+#screenView.jesson .main20 .trip20 button{
+ background:rgba(16,38,68,0.72) !important;
+ border:1px solid rgba(34,229,255,0.24) !important;
+ border-radius:1rem !important;
+ color:#dceeff !important;
+ box-shadow:inset 0 1px 0 rgba(168,245,255,0.12);
+}
+#screenView.jesson .main20 .trip20 button svg{
+ color:#22e5ff !important;
+}
+#screenView.jesson .main20 .trip20 button:active{
+ background:rgba(34,229,255,0.20) !important;
+}
+
+/* 右卡：车辆状态 + 分段式 HUD 仪表条 + VV5 夜视车型与青色底盘光晕 */
+#screenView.jesson .main20 .auto20{
+ padding:1.25rem 1.85rem !important;
+ justify-content:space-between !important;
+}
+#screenView.jesson .main20 .auto20>span{
+ font-size:1.24rem;
+ letter-spacing:.08em;
+ color:#7fdfff;
+ font-weight:560;
+}
+#screenView.jesson .main20 .auto20>div:first-of-type{
+ line-height:1.08;
+ margin-top:-.15rem;
+ color:#7fb4d8;
+}
+#screenView.jesson .main20 .auto20 #range20{
+ font:520 3.55rem/1.05 Manrope,Inter,sans-serif !important;
+ letter-spacing:-.04em !important;
+ font-variant-numeric:tabular-nums;
+ color:#f5fbff !important;
+ text-shadow:0 0 1.6rem rgba(34,229,255,0.34);
+}
+#screenView.jesson .main20 .auto20 .sensors{
+ margin-top:.45rem !important;
+ padding-top:.65rem !important;
+ border-top:1px solid rgba(34,229,255,0.18) !important;
+ width:56%;
+ position:relative;
+ z-index:2;
+}
+#screenView.jesson .main20 .auto20 .sensors label{
+ color:#84a3c4 !important;
+ font-size:1.12rem !important;
+ flex:1;
+}
+#screenView.jesson .main20 .auto20 .sensors label+label{
+ margin-left:1.1rem !important;
+ padding-left:1.1rem !important;
+ border-left:1px solid rgba(34,229,255,0.18) !important;
+}
+#screenView.jesson .main20 .auto20 .sensors strong{
+ color:#edf6ff !important;
+ font:600 1.46rem/1.35 Manrope,Inter,sans-serif !important;
+ font-variant-numeric:tabular-nums;
+}
+
+/* 分段式 LED 仪表条 */
+#screenView.jesson .j-seg{
+ display:flex;
+ align-items:center;
+ position:relative;
+ z-index:2;
+}
+#screenView.jesson .j-range-bar{
+ width:54%;
+ height:.44rem;
+ margin:.38rem 0 .2rem;
+}
+#screenView.jesson .j-range-bar i{
+ flex:1;
+ height:100%;
+ margin-right:.24rem;
+ border-radius:.16rem;
+ background:rgba(120,165,205,0.18);
+}
+#screenView.jesson .j-range-bar i:last-child{margin-right:0}
+#screenView.jesson .j-sub-bar{
+ width:100%;
+ max-width:6.8rem;
+ height:.30rem;
+ margin-top:.28rem;
+}
+#screenView.jesson .j-sub-bar i{
+ flex:1;
+ height:100%;
+ margin-right:.18rem;
+ border-radius:.12rem;
+ background:rgba(120,165,205,0.18);
+}
+#screenView.jesson .j-sub-bar i:last-child{margin-right:0}
+#screenView.jesson .j-seg i.on{
+ background:linear-gradient(90deg,#12b8e6,#22e5ff);
+ box-shadow:0 0 .55rem rgba(34,229,255,0.58);
+}
+#screenView.jesson .j-seg.warn i.on{
+ background:linear-gradient(90deg,#f59e0b,#ffb020);
+ box-shadow:0 0 .55rem rgba(255,176,32,0.58);
+}
+#screenView.jesson .j-seg.idle i:nth-child(1),
+#screenView.jesson .j-seg.idle i:nth-child(2){
+ background:rgba(34,229,255,0.28);
+}
+
+/* 车型图：全主题日夜统一显示白色 VV5（vvB），在夜航模式下叠加柔和青色底盘雷达光晕 */
+#screenView .vvB,
+#screenView.night .vvB,
+#screenView.jesson .vvB{display:block !important}
+#screenView .vvF,
+#screenView.night .vvF,
+#screenView.jesson .vvF{display:none !important}
+#screenView.jesson .vvModel{
+ filter:drop-shadow(0 0 .9rem rgba(34,229,255,0.34)) drop-shadow(0 .8rem 1rem rgba(0,4,14,0.8)) !important;
+}
+#screenView.jesson .auto20 .vvModel:before{
+ content:"";
+ position:absolute;
+ left:-18%;
+ right:-18%;
+ top:6%;
+ bottom:6%;
+ border-radius:50%;
+ background:radial-gradient(ellipse at center,rgba(34,229,255,0.34) 0%,rgba(14,116,180,0.14) 48%,transparent 74%);
+ z-index:0;
+ pointer-events:none;
+ animation:jessonPulse 4.5s ease-in-out infinite;
+}
+#screenView.jesson .auto20 .vvModel svg{
+ position:relative;
+ z-index:1;
+}
+
+@keyframes jessonPulse{
+ 0%,100%{opacity:.62}
+ 50%{opacity:1}
+}
+
+/* ==================== 底部 Dock 栏 ==================== */
+#screenView.jesson>footer,
+#screenView.jesson.carLayout>footer,
+#screenView.jesson.carLayout.night>footer{
+ background:linear-gradient(180deg,rgba(11,23,44,0.95) 0%,rgba(5,11,23,0.99) 100%) !important;
+ border-top:1px solid rgba(34,229,255,0.26) !important;
+ box-shadow:inset 0 1px 0 rgba(168,245,255,0.20),0 -.6rem 2rem rgba(0,5,16,0.65) !important;
+ color:#dceeff !important;
+ border-radius:0 !important;
+}
+#screenView.jesson>footer button{
+ color:#c7dff5;
+ font-variant-numeric:tabular-nums;
+}
+#screenView.jesson>footer .selected,
+#screenView.jesson>footer .on,
+#screenView.jesson>footer .slim21{
+ color:#22e5ff !important;
+ text-shadow:0 0 .9rem rgba(34,229,255,0.45);
+}
+#screenView.jesson>footer .selected:after{
+ background:#22e5ff !important;
+ box-shadow:0 0 .8rem #22e5ff,0 0 1.4rem rgba(34,229,255,0.65);
+}
+#screenView.jesson>footer .deck18:before,
+#screenView.jesson>footer .deck18:after{
+ border-left-color:rgba(34,229,255,0.20) !important;
+}
+
+/* ==================== 子页面统一夜航美学 ==================== */
+#screenView.jesson .panel,
+#screenView.jesson.carLayout .panel:not(.studio),
+#screenView.jesson.carLayout.night .panel:not(.studio),
+#screenView.jesson .panel.studio,
+#screenView.jesson:not([data-screen=""]){
+ background-color:#060d1c !important;
+ background-image:
+  radial-gradient(ellipse 55% 40% at 85% 0%,rgba(34,229,255,0.11) 0%,transparent 65%),
+  radial-gradient(ellipse 45% 40% at 10% 100%,rgba(139,107,255,0.09) 0%,transparent 65%),
+  repeating-linear-gradient(90deg,rgba(34,229,255,0.024) 0,rgba(34,229,255,0.024) 1px,transparent 1px,transparent 4.8rem),
+  repeating-linear-gradient(0deg,rgba(34,229,255,0.022) 0,rgba(34,229,255,0.022) 1px,transparent 1px,transparent 4.8rem),
+  linear-gradient(160deg,#050a16 0%,#081428 55%,#050b18 100%) !important;
+ color:#edf6ff !important;
+}
+#screenView.jesson .panel h2,
+#screenView.jesson .panel h3{
+ color:#f2f9ff !important;
+}
+#screenView.jesson .panel>.row>button{
+ background:rgba(18,38,68,0.72);
+ border:1px solid rgba(34,229,255,0.25);
+ color:#dceeff;
+}
+#screenView.jesson .panel button.primary{
+ background:linear-gradient(135deg,#22e5ff 0%,#0891b2 100%) !important;
+ color:#04111f !important;
+ border:0 !important;
+ font-weight:600;
+ box-shadow:0 0 1.2rem rgba(34,229,255,0.34);
+}
+#screenView.jesson .sheet,
+#screenView.jesson .weatherBox,
+#screenView.jesson .wNow,
+#screenView.jesson .wDays,
+#screenView.jesson .wHours,
+#screenView.jesson .health21>div:first-child,
+#screenView.jesson button.link20,
+#screenView.jesson .garageGrid>div>div,
+#screenView.jesson .telemetry .summary,
+#screenView.jesson .telemetry .reading,
+#screenView.jesson .oem21 button,
+#screenView.jesson .diagEntry{
+ background:var(--j-surface) !important;
+ border:1px solid rgba(34,229,255,0.22) !important;
+ color:#edf6ff !important;
+ box-shadow:inset 0 1px 0 rgba(168,245,255,0.14) !important;
+}
+#screenView.jesson .telemetry .summary span,
+#screenView.jesson .garage21 .spec21 strong,
+#screenView.jesson .telemetry .reading b{
+ color:#f4faff !important;
+ font-variant-numeric:tabular-nums;
+}
+#screenView.jesson .garage21 .spec21 svg{
+ color:#22e5ff !important;
+}
+#screenView.jesson .carPad{
+ border-left:1px solid rgba(34,229,255,0.20) !important;
+ border-right:1px solid rgba(34,229,255,0.20) !important;
+ background:radial-gradient(ellipse 68% 58% at center,rgba(34,229,255,0.16) 0%,rgba(10,36,68,0.10) 55%,transparent 78%) !important;
+}
+
+/* ==================== 空调页（保持与经典/琉璃一致的结构，仅同步深色变量） ==================== */
+#screenView.jesson.carLayout .panel.air-shell{
+ --lit:var(--tint);
+ --tint:var(--tint);
+}
+#screenView.jesson #cab21{
+ --accent:var(--tint,#22e5ff);
+ --ink:#edf6ff;
+ --well:var(--face21);
+ --sub:#86a6c7;
+ background:none !important;
+ color:#edf6ff;
+}
+#screenView.jesson #cab21 .airtop:before{
+ background-image:url(vv5-night.png);
+ mix-blend-mode:normal;
+}
+#screenView.jesson .hv{
+ --accent:var(--tint,#22e5ff);
+ --ink:#f0f6ff;
+ --base:#081224;
+ --glass:rgba(255,255,255,0.07);
+ --line:rgba(174,207,234,0.20);
+ color:#f0f6ff;
+ background:
+  radial-gradient(ellipse at 48% -25%,var(--j-bg-glow,rgba(34,229,255,0.18)),transparent 64%),
+  radial-gradient(ellipse at 100% 70%,rgba(18,51,55,0.34),transparent 45%),
+  #081224;
+}
+
+/* ==================== 音乐中心 & 正在播放 & 应用中心 ==================== */
+#screenView.jesson .record21{
+ background:
+  radial-gradient(ellipse 60% 50% at 25% 50%,rgba(34,229,255,0.14),transparent 65%),
+  radial-gradient(ellipse 50% 45% at 80% 25%,rgba(139,107,255,0.12),transparent 65%),
+  linear-gradient(160deg,#050a16 0%,#081428 100%) !important;
+ color:#edf6ff !important;
+}
+#screenView.jesson .record21 .flowKeys button:nth-child(2){
+ background:linear-gradient(135deg,#22e5ff,#0891b2) !important;
+ color:#04111f !important;
+ box-shadow:0 0 1.6rem rgba(34,229,255,0.45);
+}
+#screenView.jesson #shelfRoot input{
+ background:rgba(12,26,48,0.86) !important;
+ border:1px solid rgba(34,229,255,0.28) !important;
+ color:#edf6ff !important;
+}
+#screenView.jesson #shelfRoot .shelfItem{
+ background:var(--j-surface) !important;
+ border:1px solid rgba(34,229,255,0.18) !important;
+ color:#edf6ff !important;
+}
+
+/* ==================== 设置页与「Jesson 夜航」主题卡 ==================== */
+#screenView.jesson .prefs21 nav{
+ border-right-color:rgba(34,229,255,0.18) !important;
+}
+#screenView.jesson .prefs21 nav .active{
+ background:rgba(34,229,255,0.14) !important;
+ color:#22e5ff !important;
+ box-shadow:inset 0 0 0 1px rgba(34,229,255,0.34);
+}
+#screenView.jesson .seg21{
+ background:rgba(10,22,42,0.86) !important;
+ border:1px solid rgba(34,229,255,0.18);
+}
+#screenView.jesson .seg21 button.active{
+ background:rgba(34,229,255,0.18) !important;
+ color:#22e5ff !important;
+ box-shadow:inset 0 0 0 1px rgba(34,229,255,0.45) !important;
+}
+#screenView.jesson .bool21 i{
+ background:rgba(110,145,180,0.34) !important;
+}
+#screenView.jesson .bool21.enabled i{
+ background:linear-gradient(90deg,#0ea5e9,#22e5ff) !important;
+ box-shadow:0 0 .8rem rgba(34,229,255,0.45);
+}
+#screenView.jesson .place21 input{
+ background:rgba(10,22,42,0.88) !important;
+ border:1px solid rgba(34,229,255,0.28) !important;
+ color:#edf6ff !important;
+}
+
+/* 主题空间中「Jesson 夜航」缩略卡片（所有主题下均可见） */
+#screenView .stylePick.jesson{
+ background-color:#050b18 !important;
+ background-image:
+  radial-gradient(ellipse 80% 70% at 85% 90%,rgba(34,229,255,0.34),transparent 65%),
+  radial-gradient(ellipse 55% 55% at 15% 15%,rgba(139,107,255,0.24),transparent 65%),
+  repeating-linear-gradient(90deg,rgba(34,229,255,0.09) 0,rgba(34,229,255,0.09) 1px,transparent 1px,transparent 1.6rem),
+  linear-gradient(135deg,#050b18 0%,#0b1e3a 100%) !important;
+ border:1px solid rgba(34,229,255,0.40);
+ color:#eaf8ff !important;
+ letter-spacing:.04em;
+}
+#screenView .stylePick.jesson.selectedStyle{
+ box-shadow:inset 0 0 0 .26rem #22e5ff,0 0 1.4rem rgba(34,229,255,0.35) !important;
+}
+
+/* ==================== 下拉快捷栏 #shade20 ==================== */
+#shade20[data-jesson="1"]{
+ --glass:rgba(8,18,35,0.97);
+ --fg:#edf6ff;
+ --lite:rgba(18,37,66,0.88);
+ --teal:#22e5ff;
+ --mute:#88a8cb;
+}
+#shade20[data-jesson="1"] #tray20{
+ border:1px solid rgba(34,229,255,0.26);
+ border-top:0;
+ box-shadow:0 1.4rem 3.2rem rgba(0,4,14,0.75);
+}
+#shade20[data-jesson="1"] #tray20 .row20 button{
+ border:1px solid rgba(34,229,255,0.18);
+}
+#shade20[data-jesson="1"] #tray20 .row20 button.current,
+#shade20[data-jesson="1"] #tray20 #follow20.system{
+ background:linear-gradient(135deg,#22e5ff,#0891b2);
+ color:#04111f;
+ font-weight:600;
+}
+#shade20[data-jesson="1"] #tray20 .row20 button.current svg{
+ color:#04111f;
+}
+#shade20[data-jesson="1"] #tray20 input::-webkit-slider-runnable-track{
+ background:linear-gradient(to right,#22e5ff var(--pct),rgba(130,170,210,0.26) var(--pct));
+}
+#shade20[data-jesson="1"] #tray20 input::-webkit-slider-thumb{
+ border-color:#22e5ff;
+ box-shadow:0 0 .8rem rgba(34,229,255,0.65);
+}
+
+/* Toast 提示条 */
+#screenView.jesson #note:not(:empty){
+ background:rgba(8,20,38,0.95) !important;
+ border:1px solid rgba(34,229,255,0.36);
+ color:#eaf8ff !important;
+ box-shadow:0 .6rem 2rem rgba(0,4,14,0.68);
+}
+
+/* ==================== 1280x720 (16:9 / 100rem x 56.25rem) 视觉黄金比例适配 ==================== */
+#screenView.jesson>section.clock21{
+ margin-top:1.5rem;
+}
+#screenView.jesson .forecast,
+#screenView.jesson.carLayout .forecast{
+ top:6.2rem;
+}
+#screenView.jesson[data-layout]:not([data-layout=""]) .main20,
+#screenView.jesson.carLayout .main20,
+#screenView.jesson .main20{
+ height:19.2rem;
+ bottom:8.8rem;
+}
+#screenView.jesson .panMini .miniDisc21{
+ width:17rem;
+ height:17rem;
+}
+#screenView.jesson .auto20 .vvModel{
+ width:8.3rem;
+ height:16.5rem;
+}
+#screenView.jesson[data-layout="云端"] .panMini{
+ top:6.4rem;
+ height:18.6rem;
+}
+#screenView.jesson[data-layout="云端"] .auto20{
+ top:26.4rem;
+ height:18.6rem;
+}
+#screenView.jesson[data-layout="云端"] .stack20{
+ bottom:8.8rem;
+}
+#screenView.jesson .prefs21{
+ height:38rem;
+}
+#screenView.jesson .studio .space14{
+ height:39rem;
+}
+#screenView.jesson .health21,
+#screenView.jesson .weather21{
+ height:37.8rem;
+}
+#screenView.jesson .garageGrid{
+ margin-top:1.6rem;
+}
+#screenView.jesson .carPad{
+ height:37.5rem;
+}
+
+/* 中卡（去红果短剧后高德导航独占，垂直居中舒展） */
+#screenView.jesson .main20 .stack20 .nav20{
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ height:100%;
+ padding:1.4rem 1.6rem !important;
+}
+#screenView.jesson .main20 .nav20 .map20{
+ height:6rem !important;
+ font-size:1.85rem !important;
+}
+#screenView.jesson .main20 .nav20 .trip20{
+ margin-top:1.2rem;
+}
+#screenView.jesson .main20 .nav20 .trip20 button{
+ height:5.1rem !important;
+ font-size:1.6rem !important;
+}
+
+/* ==================== 自选音乐应用 & 内置实时车辆数据页 ==================== */
+.musicPick24,.vdata24{
+ display:flex;
+ flex-direction:column;
+ height:38rem;
+}
+.mpBar24,.vdHead24{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:1.2rem;
+ padding:1rem 1.4rem;
+ border-radius:1.2rem;
+ background:var(--face21);
+ border:1px solid var(--edge21);
+}
+.mpBar24 b,.vdHead24 b{
+ color:var(--tint);
+ font-size:1.6rem;
+}
+.vdHead24 small{
+ display:block;
+ margin-top:.3rem;
+ color:var(--muted21);
+ font-size:1.25rem;
+}
+.mpBar24 input{
+ width:28rem;
+ height:4.2rem;
+ padding:0 1.2rem;
+ border-radius:1rem;
+ border:1px solid var(--edge21);
+ background:rgba(8,18,35,0.82);
+ color:var(--fg);
+ font:inherit;
+ font-size:1.42rem;
+}
+.mpList24{
+ flex:1;
+ overflow:auto;
+ touch-action:pan-y;
+}
+.mpRow24{
+ display:flex;
+ align-items:center;
+ margin-bottom:.8rem;
+ padding:.4rem .8rem;
+ border-radius:1.2rem;
+ background:var(--face21);
+ border:1px solid var(--hair);
+}
+.mpRow24.chosen{
+ border-color:var(--tint);
+ box-shadow:inset 0 0 0 1px rgba(34,229,255,0.38);
+}
+.mpMain24{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ text-align:left;
+ padding:.8rem 1rem;
+ color:var(--fg);
+}
+.mpMain24 span b{
+ font-size:1.58rem;
+ margin-right:.7rem;
+}
+.mpMain24 span em{
+ font-style:normal;
+ font-size:1.15rem;
+ padding:.15rem .55rem;
+ border-radius:.5rem;
+ background:rgba(34,229,255,0.16);
+ color:var(--tint);
+}
+.mpMain24 span small{
+ display:block;
+ margin-top:.25rem;
+ font-size:1.2rem;
+ color:var(--muted21);
+}
+.mpMain24 strong{
+ font-size:1.38rem;
+ color:var(--tint);
+ white-space:nowrap;
+ margin-left:1rem;
+}
+.mpOpen24{
+ padding:.85rem 1.4rem;
+ margin-left:.6rem;
+ border-radius:.95rem;
+ border:1px solid var(--edge21);
+ background:rgba(18,38,68,0.76);
+ color:var(--fg);
+ font-size:1.38rem;
+ white-space:nowrap;
+}
+.vdGrid24{
+ flex:1;
+ overflow:auto;
+ touch-action:pan-y;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ grid-gap:1.2rem;
+ align-content:start;
+}
+.vdCard24{
+ padding:1.3rem 1.6rem;
+ border-radius:1.3rem;
+ background:var(--face21);
+ border:1px solid var(--edge21);
+}
+.vdGroup24{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding-bottom:.75rem;
+ margin-bottom:.4rem;
+ border-bottom:1px solid var(--hair);
+}
+.vdGroup24 b{font-size:1.56rem;color:var(--fg)}
+.vdGroup24 em{font-style:normal;font-size:1.25rem;color:var(--tint)}
+.vdRow24{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:.55rem 0;
+ border-bottom:1px solid rgba(34,229,255,0.08);
+ font-size:1.38rem;
+}
+.vdRow24:last-child{border-bottom:0}
+.vdRow24 span{color:var(--muted21)}
+.vdRow24 strong.has{color:var(--fg);font-variant-numeric:tabular-nums}
+.vdRow24 strong.empty{color:rgba(132,163,196,0.48);font-weight:400}
+
+/* ==================== 首页悬浮双行实时歌词条 ==================== */
+#screenView #deskLyric24.deskLyric24{
+ position:absolute;
+ left:26rem;
+ right:26rem;
+ top:18.4rem;
+ z-index:3;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ padding:.9rem 2rem;
+ border-radius:1.4rem;
+ background:rgba(255,255,255,0.62);
+ border:1px solid rgba(255,255,255,0.55);
+ color:#132a42;
+ text-align:center;
+ min-height:6.6rem;
+}
+#screenView.night #deskLyric24.deskLyric24{
+ background:rgba(12,26,46,0.64);
+ border-color:rgba(170,210,245,0.22);
+ color:#eef6ff;
+}
+#screenView[data-layout="静界"] #deskLyric24.deskLyric24{
+ left:20rem;
+ right:20rem;
+ top:19.2rem;
+}
+#screenView[data-layout="云端"] #deskLyric24.deskLyric24{
+ left:3rem;
+ right:43rem;
+ top:auto;
+ bottom:18.8rem;
+ align-items:flex-start;
+ text-align:left;
+}
+#screenView #deskLyric24 .dlNow24{
+ display:block;
+ max-width:100%;
+ font-size:2.05rem;
+ font-weight:580;
+ line-height:1.35;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+#screenView #deskLyric24 .dlNext24{
+ display:block;
+ max-width:100%;
+ font-size:1.35rem;
+ line-height:1.3;
+ margin-top:.32rem;
+ opacity:.68;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+#screenView #deskLyric24 .dlNext24:empty{
+ display:none;
+}
+#screenView #deskLyric24.empty .dlNow24{
+ font-size:1.52rem;
+ font-weight:480;
+ opacity:.72;
+}
+
+/* 「Jesson 夜航」主题专属 HUD 霓虹歌词条 */
+#screenView.jesson #deskLyric24.deskLyric24{
+ background-color:rgba(8,19,38,0.74);
+ background-image:
+  linear-gradient(90deg,transparent 10%,rgba(34,229,255,0.48) 50%,transparent 90%),
+  linear-gradient(155deg,rgba(16,35,64,0.78) 0%,rgba(7,16,32,0.86) 100%);
+ background-size:100% 1px,100% 100%;
+ background-position:0 0,0 0;
+ background-repeat:no-repeat;
+ border:1px solid rgba(34,229,255,0.24);
+ box-shadow:inset 0 1px 0 rgba(168,245,255,0.18),0 .8rem 2.2rem rgba(0,4,14,0.52);
+ color:#f2fbff;
+}
+#screenView.jesson #deskLyric24.deskLyric24:active{
+ transform:scale(.98);
+ border-color:rgba(34,229,255,0.55);
+}
+#screenView.jesson #deskLyric24 .dlNow24{
+ font-size:2.15rem;
+ color:#f4fbff;
+ letter-spacing:.03em;
+ text-shadow:0 0 1.4rem rgba(34,229,255,0.42);
+}
+#screenView.jesson #deskLyric24 .dlNext24{
+ color:#7fa6cc;
+ opacity:.85;
+}
+#screenView.jesson #deskLyric24.empty{
+ background-image:linear-gradient(155deg,rgba(12,26,48,0.56) 0%,rgba(7,15,30,0.68) 100%);
+ border-color:rgba(34,229,255,0.15);
+}
+#screenView.jesson #deskLyric24.empty .dlNow24{
+ color:#88a8cb;
+ text-shadow:none;
+}
+
+/* ==================== 全局自定义颜色按钮与调色盘（三主题通用） ==================== */
+#screenView .openTint21{
+ display:flex;
+ width:100%;
+ align-items:center;
+ gap:0;
+ padding:0 1.3rem;
+ height:4.5rem;
+ margin-bottom:1rem;
+ border-radius:1.1rem;
+ background:var(--soft);
+ border:1px solid var(--hair);
+ color:var(--fg);
+ font-size:1.5rem;
+}
+#screenView .openTint21 i{
+ margin-right:1rem;
+ flex-shrink:0;
+}
+#screenView #tintDialog21>div{
+ gap:0;
+ align-items:stretch;
+ max-width:92%;
+}
+#screenView:not(.crystal) #tintDialog21>div{
+ background:var(--paper);
+ border:1px solid var(--edge21);
+ box-shadow:0 2rem 5rem rgba(0,4,16,0.55);
+}
+#screenView #tintDialog21 section{
+ margin-left:2.4rem;
+}
+#screenView #tintDialog21 .tintSample{
+ gap:0;
+}
+#screenView #tintDialog21 .tintSample i{
+ margin-right:1rem;
+ flex-shrink:0;
+}
+#screenView #tintDialog21 .palette21{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:0;
+ margin:0;
+}
+#screenView #tintDialog21 .palette21 button{
+ flex:none;
+ padding:0;
+ min-width:0;
+ width:3.2rem;
+ height:3.2rem;
+ border-radius:50%;
+}
+#screenView #tintDialog21 .tintActions{
+ display:flex;
+ gap:0;
+}
+#screenView #tintDialog21 .tintActions button{
+ flex:1;
+ min-width:0;
+ height:4.5rem;
+ padding:0 .6rem;
+ white-space:nowrap;
+ font-size:1.52rem;
+ border-radius:1.05rem;
+ background:var(--soft);
+ color:var(--fg);
+}
+#screenView #tintDialog21 .tintActions button+button{
+ margin-left:.8rem;
+}
+#screenView:not(.crystal) #tintDialog21 .tintActions button:last-child{
+ background:var(--tint);
+ color:#ffffff;
+ font-weight:600;
+}
+#screenView.jesson #tintDialog21>div{
+ background:var(--j-surface);
+ border:1px solid var(--edge21);
+}
+#screenView.jesson #tintDialog21 .tintActions button:last-child{
+ background:var(--j-btn-grad,linear-gradient(135deg,#22e5ff,#0891b2));
+ color:#04111f;
+ font-weight:600;
+}
+
+/* 补齐普通预览模式（无 carLayout）下琉璃与经典的自定义换色可见性 */
+#screenView.crystal[data-palette="custom"]{
+ --base21:var(--tintBase);
+ --veil21:linear-gradient(120deg,var(--tintBase),var(--tintWash));
+ --accent:var(--tintLight);
+ --tone21:var(--tintLight);
+ --tint:var(--tintLight);
+ --soft:var(--tintSoft);
+ --pane:var(--tintPane);
+ --paper:var(--tintBase);
+}
+#screenView.crystal[data-palette="custom"] .panel{
+ background:var(--veil21),var(--wave) center/cover,var(--tintWave) !important;
+ background-blend-mode:normal,luminosity !important;
+}
+#screenView.crystal[data-palette="custom"] .prefs21 nav .active,
+#screenView.crystal[data-palette="custom"] .seg21 button.active{
+ color:var(--tintLight) !important;
+}
+#screenView.crystal[data-palette="custom"] .bool21.enabled i{
+ background:var(--tintLight) !important;
+}
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"] .panel{
+ background:var(--wash) !important;
+}
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"]>footer{
+ background:var(--base21) !important;
+}
+
+/* ==================== Jesson 夜航自定义颜色实时联动 ==================== */
+#screenView.jesson[data-palette="custom"][data-screen=""]:not(.photo21),
+#screenView.jesson[data-palette="custom"].night[data-screen=""]:not(.photo21),
+#screenView.jesson[data-palette="custom"][data-layout="云端"]:not(.photo21){
+ background-image:
+  radial-gradient(ellipse 68% 42% at 50% 102%,var(--j-bg-glow) 0%,transparent 72%),
+  radial-gradient(ellipse 46% 36% at 86% 12%,var(--j-glow-soft) 0%,transparent 68%),
+  repeating-linear-gradient(90deg,rgba(255,255,255,0.03) 0,rgba(255,255,255,0.03) 1px,transparent 1px,transparent 4.8rem),
+  repeating-linear-gradient(0deg,rgba(255,255,255,0.026) 0,rgba(255,255,255,0.026) 1px,transparent 1px,transparent 4.8rem),
+  linear-gradient(175deg,#040814 0%,#071226 48%,#091a32 100%) !important;
+}
+#screenView.jesson[data-palette="custom"]>header .owner{
+ border-color:var(--edge21);
+ box-shadow:0 0 1.2rem var(--j-glow-soft);
+}
+#screenView.jesson[data-palette="custom"]>header .owner svg,
+#screenView.jesson[data-palette="custom"] .status small,
+#screenView.jesson[data-palette="custom"] .date21 div:first-child span,
+#screenView.jesson[data-palette="custom"] .forecast svg,
+#screenView.jesson[data-palette="custom"] .panMini .flowSource,
+#screenView.jesson[data-palette="custom"] .main20 .trip20 button svg,
+#screenView.jesson[data-palette="custom"] .main20 .auto20>span,
+#screenView.jesson[data-palette="custom"] .garage21 .spec21 svg,
+#screenView.jesson[data-palette="custom"] .prefs21 nav .active,
+#screenView.jesson[data-palette="custom"] .seg21 button.active,
+#screenView.jesson[data-palette="custom"]>footer .selected,
+#screenView.jesson[data-palette="custom"]>footer .on,
+#screenView.jesson[data-palette="custom"]>footer .slim21{
+ color:var(--tint) !important;
+}
+#screenView.jesson[data-palette="custom"] #clock,
+#screenView.jesson[data-palette="custom"] .main20 .auto20 #range20,
+#screenView.jesson[data-palette="custom"] #deskLyric24 .dlNow24{
+ text-shadow:0 0 2rem var(--j-glow) !important;
+}
+#screenView.jesson[data-palette="custom"] .main20 .panMini,
+#screenView.jesson[data-palette="custom"] .main20 .stack20,
+#screenView.jesson[data-palette="custom"] .main20 .auto20,
+#screenView.jesson[data-palette="custom"] .forecast,
+#screenView.jesson[data-palette="custom"] #deskLyric24.deskLyric24{
+ border-color:var(--edge21) !important;
+}
+#screenView.jesson[data-palette="custom"] .panMini #vinyl21{
+ box-shadow:0 0 0 .16rem var(--j-glow),0 0 1.8rem var(--j-glow-soft),0 .4rem 1.2rem rgba(0,4,14,0.65) !important;
+}
+#screenView.jesson[data-palette="custom"] .panMini #progress::-webkit-slider-runnable-track{
+ background:linear-gradient(90deg,var(--tint) 0%,var(--tint) var(--pct,30%),rgba(130,165,205,0.22) var(--pct,30%)) !important;
+}
+#screenView.jesson[data-palette="custom"] .panMini .flowKeys button:nth-child(2),
+#screenView.jesson[data-palette="custom"] .record21 .flowKeys button:nth-child(2),
+#screenView.jesson[data-palette="custom"] .panel button.primary,
+#screenView.jesson[data-palette="custom"] .bool21.enabled i{
+ background:var(--j-btn-grad) !important;
+ box-shadow:0 0 1.2rem var(--j-glow) !important;
+}
+#screenView.jesson[data-palette="custom"] .j-seg i.on{
+ background:var(--tint) !important;
+ box-shadow:0 0 .55rem var(--j-glow) !important;
+}
+#screenView.jesson[data-palette="custom"] .auto20 .vvModel:before{
+ background:radial-gradient(ellipse at center,var(--j-glow) 0%,var(--j-glow-soft) 48%,transparent 74%);
+}
+#screenView.jesson[data-palette="custom"]>footer{
+ border-top-color:var(--edge21) !important;
+}
+#screenView.jesson[data-palette="custom"]>footer .selected:after{
+ background:var(--tint) !important;
+ box-shadow:0 0 .8rem var(--tint),0 0 1.4rem var(--j-glow) !important;
+}
+#screenView.jesson[data-palette="custom"] #cab21,
+#screenView.jesson[data-palette="custom"] .hv{
+ --accent:var(--tint);
+}
+
+/* ==================== 经典主题自定义颜色实时联动 ==================== */
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"] .bool21.enabled i,
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"]>footer .selected:after{
+ background:var(--tint) !important;
+}
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"] .prefs21 nav .active,
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"] .seg21 button.active,
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"]>footer .selected{
+ color:var(--tint) !important;
+}
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"] #cab21,
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"] .hv{
+ --accent:var(--tint);
+}
+#screenView:not(.crystal):not(.jesson)[data-palette="custom"] .main20{
+ --surface21:var(--glass21) !important;
+}
+
+/* ==================== 软件更新推送弹窗 #updateModal24 ==================== */
+#updateModal24{
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ z-index:998;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:rgba(2,8,20,0.68);
+ color:var(--fg);
+}
+#updateModal24 .umCard24{
+ width:48rem;
+ max-width:90%;
+ padding:2.4rem 2.6rem;
+ border-radius:1.8rem;
+ background:var(--paper);
+ border:1px solid var(--edge21);
+ box-shadow:0 2rem 5rem rgba(0,4,16,0.58);
+ text-align:left;
+}
+#screenView.jesson #updateModal24 .umCard24{
+ background:var(--j-surface);
+ border:1px solid var(--edge21);
+ box-shadow:0 0 2rem var(--j-glow-soft,rgba(34,229,255,0.22)),0 2rem 5rem rgba(0,4,16,0.72);
+}
+#updateModal24 h3{
+ margin:0 0 .6rem;
+ font-size:2.1rem;
+ color:var(--fg);
+}
+#updateModal24 p{
+ margin:0 0 1.2rem;
+ font-size:1.42rem;
+ color:var(--muted21);
+ line-height:1.5;
+}
+#updateModal24 .umNotes24{
+ max-height:13rem;
+ overflow:auto;
+ padding:1.1rem 1.3rem;
+ margin-bottom:1.4rem;
+ border-radius:1.1rem;
+ background:var(--soft);
+ border:1px solid var(--hair);
+ font-size:1.38rem;
+ line-height:1.58;
+ white-space:pre-line;
+ color:var(--fg);
+}
+#updateModal24 .umBar24{
+ height:.75rem;
+ border-radius:1rem;
+ background:rgba(130,170,210,0.22);
+ overflow:hidden;
+ margin:0 0 1.6rem;
+}
+#updateModal24 .umBar24 i{
+ display:block;
+ height:100%;
+ border-radius:1rem;
+ background:var(--tint);
+ box-shadow:0 0 .8rem var(--tint);
+ transition:width .2s linear;
+}
+#updateModal24 .umActs24{
+ display:flex;
+ justify-content:flex-end;
+}
+#updateModal24 .umActs24 button{
+ min-width:11rem;
+ height:4.4rem;
+ padding:0 1.6rem;
+ border-radius:1.1rem;
+ font-size:1.5rem;
+ background:var(--soft);
+ color:var(--fg);
+}
+#updateModal24 .umActs24 button+button{
+ margin-left:1rem;
+}
+#updateModal24 .umActs24 button.primary{
+ background:var(--tint);
+ color:#ffffff;
+ font-weight:600;
+}
+#screenView.jesson #updateModal24 .umActs24 button.primary{
+ background:var(--j-btn-grad,linear-gradient(135deg,#22e5ff,#0891b2));
+ color:#04111f;
+}
+
+@media(prefers-reduced-motion:reduce){
+ #screenView.jesson .auto20 .vvModel:before{animation:none}
+}

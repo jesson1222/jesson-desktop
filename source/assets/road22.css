@@ -1,0 +1,14 @@
+#screenView.carLayout:not(.crystal):not(.night)[data-layout="云端"] button.forecast{background:rgba(244,249,255,.90);text-shadow:none;color:#132943}
+#screenView.carLayout:not(.crystal):not(.night)[data-layout="云端"] button.forecast span{color:#132943;text-shadow:none}
+#screenView.carLayout.night:not(.crystal)[data-layout="云端"] button.forecast{background:rgba(4,20,42,.72);color:white}
+#screenView.carLayout.crystal[data-layout="云端"]:not(.photo21) button.forecast{background:transparent;text-shadow:none;color:var(--fg)}
+#screenView.crystal>footer:before,#screenView.crystal #shelfRoot .shelfLogo:before{top:0;bottom:0;left:0;right:0}
+#screenView.crystal .styleRow{grid-gap:1rem}
+#screenView.crystal .openTint21 i,#tintDialog21 .tintSample i{margin-right:1rem}
+#tintDialog21 section{margin-left:1rem}
+#tintDialog21 .tintActions button+button{margin-left:1rem}
+#screenView #vinyl21{will-change:transform;backface-visibility:hidden}
+#screenView .miniDisc21 canvas,#screenView #flowStack canvas{transform:translateZ(0)}
+#screenView .main20 .map20:hover,#screenView .main20 .show20:hover{background-color:transparent}
+#screenView .main20 .map20,#screenView .main20 .show20,#screenView .shelfItem{-webkit-tap-highlight-color:transparent}
+@media(prefers-reduced-motion:reduce){#screenView #vinyl21{animation:none!important}}

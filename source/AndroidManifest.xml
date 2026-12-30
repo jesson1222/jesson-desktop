@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.vv5.shanlan" android:versionCode="40" android:versionName="1.0">
+<uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28"/>
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/><uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/><uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/><uses-permission android:name="android.permission.BIND_APPWIDGET"/>
+
+<uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES"/><uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+<application android:icon="@drawable/jesson" android:label="Jesson桌面" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar.Fullscreen">
+<receiver android:name=".Main$Boot" android:directBootAware="true" android:exported="false"><intent-filter><action android:name="android.intent.action.LOCKED_BOOT_COMPLETED"/><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.QUICKBOOT_POWERON"/></intent-filter></receiver><receiver android:name=".VehicleReceiver" android:exported="true"><intent-filter><action android:name="com.yu.vv.ACTION_VEHICLE_DATA_UPDATE"/></intent-filter></receiver><service android:name=".Main$Listener" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service><activity android:name=".Main" android:launchMode="singleTask" android:screenOrientation="landscape" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.HOME"/><category android:name="android.intent.category.DEFAULT"/></intent-filter></activity><provider android:name=".ApkFileProvider" android:authorities="cn.vv5.shanlan.updateprovider" android:exported="false" android:grantUriPermissions="true"/></application></manifest>
+
+
+
+

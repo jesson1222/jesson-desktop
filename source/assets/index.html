@@ -1,0 +1,602 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Jesson桌面 · WEY VV5</title>
+<link rel="stylesheet" href="fonts.css"><style>
+*{box-sizing:border-box;user-select:none}body{margin:0;background:#101720;display:flex;align-items:center;justify-content:center;height:100vh;font:1.6rem "Microsoft YaHei",sans-serif;color:#172439}
+main{position:relative;width:100rem;height:56.25rem;background:url(lake.jpg) center/cover;overflow:hidden;touch-action:manipulation}
+button{font:inherit;border:none;color:inherit;background:none;cursor:pointer;padding:.55rem .85rem;border-radius:1rem}button:hover{background:#509df321}button:active{transform:scale(.96)}svg{width:2.25rem;height:2.25rem;vertical-align:middle;stroke-width:1.8}header,footer,.row{display:flex;align-items:center;justify-content:space-between}
+header{padding:1.1rem 2.4rem;font-size:1.4rem}header button{background:#ffffff54}footer{position:absolute;bottom:0;width:100%;height:6rem;background:#f7faff;padding:0 1.7rem;font-size:2rem}
+#clock{font:6rem Arial;letter-spacing:-.3rem}section{margin-left:4rem}article{position:absolute;bottom:7.4rem;left:1.5rem;right:1.5rem;display:grid;grid-template-columns:42fr 30fr 25fr;grid-gap:1rem;height:16rem}
+.card{background:rgba(247,250,255,.91);border:1px solid #ffffffab;border-radius:1.6rem;padding:1.6rem;box-shadow:0 .5rem 2rem #1733530a;text-align:left}
+.cover{width:12rem;height:12rem;border-radius:1rem;background:url(lake.jpg) 90% center/cover;display:grid;place-items:center;color:white}.cover svg{width:4rem;height:4rem}
+h2{margin:.3rem 0;font-size:2.3rem;font-weight:600}small{font-size:1.25rem;opacity:.76}.grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:1rem}.grid b{font-size:2rem;font-weight:500}.blue,.on{color:#086bc9}.on{background:#d6ebff}
+.links button{display:flex;align-items:center;justify-content:space-between;width:100%;height:50%;font-weight:bold}.links button+button{border-top:1px solid #929fa844;border-radius:0}
+.panel{background:linear-gradient(125deg,#e0efff,#fafcff);position:absolute;inset:0;top:0;left:0;width:100%;height:calc(100% - 6rem);padding:2rem 4rem}
+.panel .card{padding:2rem}.panel button{padding:1.3rem}input{width:65%;accent-color:#1884ef}#note{position:absolute;top:12rem;left:50%;transform:translateX(-50%);background:#14263eef;color:white;padding:1.3rem 2rem;border-radius:1rem;pointer-events:none}#note:empty{display:none}
+.night{background-image:linear-gradient(#0b183798,#03112ae6),url(lake.jpg);color:white}.night .card,.night footer,.night .panel{background:#172a41}.night .panel{background:#0d1929}.night .on,.night .blue{color:#78cbff}.night .on{background:#204870}
+footer,.night footer{background:linear-gradient(110deg,#121726,#20283a 55%,#101521);color:#f4f7ff;font-size:1.65rem;padding:0 1.5rem}
+footer button{min-width:4rem;height:5rem;position:relative;padding:.4rem;white-space:nowrap}
+footer svg{width:2.55rem;height:2.55rem;stroke-width:2.6}
+footer i{height:2rem;width:1px;background:#ffffff26}
+footer .selected:after{content:"";position:absolute;bottom:.05rem;left:28%;width:44%;height:.26rem;background:#2cdadb;border-radius:1rem}
+footer .on,footer .air,footer .selected,.night footer .on{color:#45e1df;background:transparent}
+footer .air svg{width:2.1rem}
+.tile{display:inline-grid;place-items:center;vertical-align:middle;width:2.9rem;height:2.9rem;border-radius:.83rem;color:white;box-shadow:inset 0 1px 2px #ffffff55,0 .2rem .5rem #05113424}
+.tile svg{width:2.3rem;height:2.3rem;stroke-width:2.4}
+.links .tile{width:3.25rem;height:3.25rem}
+.hv{position:absolute;top:0;left:0;width:100%;height:calc(100% - 6rem);--accent:#0069bb;--ink:#152943;--base:#eff4fa;--glass:#ffffffae;--line:#45618522;color:var(--ink);background-color:var(--base);}
+.night .hv{--accent:#5cf1e3;--ink:#f0f6ff;--base:#0c1421;--glass:#ffffff0c;--line:#aecfea25;}
+.hv button{position:relative;min-width:5rem;height:5.6rem;font:500 1.9rem Arial;vertical-align:middle}
+.hv svg{width:3.1rem;height:3.1rem;stroke-width:2.15}
+.hv .top{padding:.3rem 2rem}.top small{letter-spacing:.21rem;font:500 1.07rem Arial}.top svg{width:2.5rem}
+.hv .lit{color:var(--accent)}.hv .heat.lit{color:#f66a40}.hv .cool.lit{color:#279fff}
+.side{position:absolute;top:6.5rem;width:24rem;text-align:center;border-radius:3rem;height:27rem}
+.s0{left:3rem}.s1{right:3rem}.digits{font:300 6.5rem/1.25 'Segoe UI',sans-serif;letter-spacing:-.35rem}.digits sup{font-size:3.7rem;vertical-align:top;line-height:1.6}
+.step,.seats,.modes{display:flex;justify-content:space-evenly;align-items:center}
+.step{margin:1.1rem auto 2.4rem;width:16rem;background:var(--glass);border-radius:5rem;box-shadow:0 0 0 1px var(--line)}
+.step button{font-size:3rem;width:50%;border-radius:3rem;height:4.7rem}.step button:first-child{color:var(--accent)}.step button:last-child{color:#e86b4a}
+.seats{margin:auto;width:18rem}.seats button{width:8rem;height:7rem}.seats i{display:inline-block;height:.28rem;width:.85rem;border-radius:1rem;background:currentColor;margin:0 .14rem}.seats svg{width:3.7rem;height:3.7rem}
+.modes{position:absolute;left:32rem;top:20rem;width:36rem;height:6rem;border-radius:4rem;background:var(--glass);box-shadow:0 0 0 1px var(--line)}.modes button{width:8rem;border-radius:3rem;height:5rem}.modes .lit{background:var(--accent);color:var(--base)}
+.speed{position:absolute;left:29rem;width:42rem;top:27rem}.speed button{min-width:0;flex:1;padding:.23rem}.speed em{display:block;height:.7rem;border-radius:2rem;background:#8299af4a}.lit em{background:currentColor}.speed button:first-child svg{width:2rem}
+.strip{position:absolute;bottom:1.6rem;left:5rem;width:90rem;border-radius:2rem;padding:.75rem 2rem;background:var(--glass);box-shadow:0 0 0 1px var(--line)}
+.strip button{width:10rem}.strip .lit:after{content:'';width:1.8rem;height:.25rem;background:currentColor;position:absolute;bottom:0;left:4.1rem;border-radius:1rem}
+
+main:not(.night) footer{background:#eff5fc;color:#22304a}main:not(.night) footer i{background:#152b5033}main:not(.night) footer .air,main:not(.night) footer .selected,main:not(.night) footer .on{color:#007fbd}
+.night .card{border-color:#ffffff0c;background:#171f30ed}.night .panel{background:linear-gradient(140deg,#17253b,#090e19)}.night .panel .on{background:#123c4b;color:#59ebdb}.night .blue{color:#5deadf}
+
+body,#clock,.hv button,.hv .top small,.digits{font-family:Inter,"Noto Sans SC Variable",sans-serif;font-variant-numeric:tabular-nums;font-synthesis:none}
+#clock{font-weight:500;letter-spacing:-.28rem}body{font-weight:450}footer button{font-weight:540}.links button,h2,b{font-weight:580}
+.hv{--ink:#202a35;--base:#f3f5f7;--accent:#007b86;--line:#24314316;--glass:#fff}
+.night .hv{--base:#11161e;--ink:#ecf1f7;--accent:#59dcd3;--glass:#1c232e}
+.hv .top small{font-size:1rem;letter-spacing:.2rem;opacity:.55}
+.digits{font-size:6.25rem;font-weight:510;line-height:1.3;letter-spacing:-.29rem;padding-left:1rem}
+.digits sup{font-size:3.3rem;font-weight:450;line-height:1.75;margin-left:.14rem}
+.side{top:6rem;width:27rem}.s0{left:2rem}.s1{right:2rem}
+.hv .level{position:absolute;top:6rem;left:30rem;width:40rem;height:8rem;display:flex;align-items:center;justify-content:center}
+.level b{font-size:4.7rem;font-weight:510;margin-left:1.15rem}
+.level svg{width:3.6rem;height:3.6rem;color:var(--accent)}
+.hv .modes{top:22.5rem;height:6.4rem;border-radius:2rem;background:transparent;box-shadow:none}
+.hv .modes button{border-radius:1.6rem;height:6rem;width:7.4rem}
+.hv .speed{top:14.8rem;left:31rem;width:38rem}
+.step{margin:1rem auto 2.45rem}.step button{font-weight:400}
+.hv .strip{background:var(--glass);box-shadow:none;bottom:2rem}
+.hv .strip button{font-weight:570;letter-spacing:-.04rem}
+.hv .seats svg{width:3.4rem;height:3.4rem}
+.hv .seats i{margin-top:.5rem}
+.hv .top svg{stroke-width:1.85}
+.hv+footer{background:var(--base);border-top:1px solid #8898aa26}
+main:not(.night) .hv+footer{background:#f3f5f7;color:#202a35}
+.night .hv+footer{background:#11161e}
+
+#clock,.digits,.level b,.grid b,footer button,.forecast b,.days{font-family:Manrope,Inter,"Noto Sans SC Variable",sans-serif;font-variant-numeric:tabular-nums}
+#clock{font-size:5.5rem;font-weight:490;letter-spacing:-.24rem}.digits{font-weight:460;letter-spacing:-.2rem}.digits sup{font:430 3.2rem/1.75 Manrope}.level b{font-weight:480}
+.hv,.panel{background:radial-gradient(ellipse at 48% -25%,#cce4f784,transparent 60%),radial-gradient(ellipse at 100% 75%,#d7e9ef77,transparent 45%),#f6f7f9}
+.night .hv,.night .panel{background:radial-gradient(ellipse at 48% -25%,#24405b99,transparent 64%),radial-gradient(ellipse at 100% 70%,#12333755,transparent 45%),#10151e}
+header{height:6.2rem;padding:0 3rem}header button{background:none}header svg{height:1.85rem;width:1.85rem;stroke-width:2}
+.owner,.status,.forecast,.userRow{display:flex;align-items:center}.owner strong{font-size:1.45rem;font-weight:530;margin:0 .45rem 0 1rem}.owner svg{width:1.35rem}
+.mark{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(145deg,#3c5066,#0b1320);color:white;border-radius:50%;width:3.65rem;height:3.65rem;font:600 .66rem Inter;letter-spacing:.08rem;box-shadow:0 0 0 1px #ffffff90}
+.mark b{height:1.58em;width:.43em;background:linear-gradient(90deg,#8592a5,#fff,#aebad2);margin-bottom:.35em;clip-path:polygon(0 15%,100% 0,100% 85%,0 100%)}
+.status small{font:550 1.05rem Inter;letter-spacing:.09rem}.status button{padding:.95rem .65rem}.status svg{margin:0 .32rem}.status .quick{border-left:1px solid #7d94aa66;border-radius:0}
+.forecast{position:absolute;top:7.1rem;right:4rem;text-align:left;border:1px solid #ffffff70;background:#f6fbffad;border-radius:1.75rem;padding:1rem 2rem;width:23.5rem;height:9rem;justify-content:space-between;font-size:1.45rem}
+.forecast b{font-weight:520;font-size:3.35rem;line-height:1.2}.forecast svg{width:5.5rem;height:5.5rem;stroke-width:1.45;color:#2f6095}.forecast svg circle{fill:#ffc55e}.forecast svg path:last-child{fill:#fff}.night .forecast{background:#142336aa;border-color:#ffffff30}.night .forecast svg{color:#9ad7ff}
+.hub{display:grid;grid-template-columns:23rem 1fr;grid-gap:3rem;margin-top:1rem}.hub nav button{width:100%;text-align:left;height:6.2rem;margin-bottom:.35rem}.hub nav .active{background:#12839e19;color:#00748b}.night .hub nav .active{color:#68eae2}
+.sheet,.weatherBox{padding:2rem 3rem;background:#ffffffa6;border-radius:2rem}.night .sheet,.night .weatherBox{background:#ffffff09}.sheet h2{font-size:2rem;margin-bottom:1rem}.sheet .setting{display:flex;align-items:center;justify-content:space-between;width:100%;height:6.6rem;border-top:1px solid #8593aa33;border-radius:0;padding:0}.setting span+span{opacity:.7;font-size:1.35rem}.setting svg{width:1.7rem}
+.userRow{height:9rem}.userRow .mark{width:6rem;height:6rem;font-size:1rem;margin-right:2rem}.days{padding:4rem 1rem;text-align:center}.days svg{margin:2rem;width:4rem;height:4rem}
+
+header{height:5rem;padding:0 2.9rem}
+.owner{height:4.6rem;min-width:7rem;justify-content:flex-start;padding-left:1.15rem}
+.owner .mark{width:2.55rem;height:2.55rem;font-size:.53rem;letter-spacing:.04rem}
+.owner strong,.owner>svg{display:none}
+.status button{height:4.6rem;min-width:4.4rem;padding:0 .38rem;font-size:1.1rem}
+.status svg{width:1.58rem;height:1.58rem;stroke-width:2;margin:0 .42rem}
+.status .quick{border:0}.status small{font-size:.93rem;opacity:.65}
+.forecast{top:6.1rem;width:17.6rem;height:6.65rem;border-radius:1.35rem;padding:.5rem 1.25rem;font-size:1.2rem;background:#f1f8ff80;border-color:#ffffff50}
+.forecast svg{width:3.85rem;height:3.85rem;stroke-width:1.65}
+.forecast small{font-size:1.02rem}.forecast b{font-size:2.48rem}
+#clock{font-size:4.95rem;line-height:1.28;letter-spacing:-.18rem}
+section{padding-top:.35rem;font-size:1.36rem}
+footer svg{width:2.18rem;height:2.18rem;stroke-width:2.4}
+footer svg[viewBox="0 0 24 24"]{width:1.89rem;height:1.89rem;stroke-width:1.95}
+footer button[aria-label="主页"] svg,footer button[aria-label="首页"] svg{stroke-width:2.65}
+footer button[aria-label="车辆信息"] svg{width:2.32rem;height:2.32rem;stroke-width:2.25}
+footer button[aria-label="车辆设置"] svg{width:1.98rem;height:1.98rem;stroke-width:1.85}
+footer .air svg{width:1.89rem;height:1.89rem}
+footer .tile,.links .tile{width:2.32rem;height:2.32rem;border-radius:.64rem;box-shadow:inset 0 1px 2px #ffffff55,0 .1rem .25rem #0a1c3314}
+footer .tile svg,.links .tile svg{width:1.86rem;height:1.86rem;stroke-width:2.45}
+.links .tile{width:2.64rem;height:2.64rem;border-radius:.74rem}.links .tile svg{width:2.12rem;height:2.12rem}
+.links button>svg,.setting svg{width:1.75rem;height:1.75rem;stroke-width:1.9}
+footer .selected:after{width:1.35rem;left:calc(50% - .675rem);bottom:.48rem;height:.23rem}
+footer button{font-size:1.5rem}
+.hv .strip svg,.hv .modes svg{width:2.95rem;height:2.95rem;stroke-width:2.1}
+.hv .seats svg{width:3.15rem;height:3.15rem;stroke-width:2}
+.hv .top svg,.panel svg[viewBox="0 0 24 24"]{width:2rem;height:2rem;stroke-width:1.85}
+.panel .days svg{width:3.8rem;height:3.8rem}
+.hub nav svg{width:2.35rem;height:2.35rem;stroke-width:2.2}
+.hv .strip button{font-size:1.7rem}
+
+main{--tint:#007781;--paper:#f8fbffed;--soft:#e3edf3;--hair:#2444561c;--fg:#192c40;color:var(--fg)}
+main.night{--tint:#66dfd4;--paper:#142131ee;--soft:#223447;--hair:#aecfea25;--fg:#e1eaf4;color:var(--fg);background-image:url(dusk.jpg)}
+header{padding:0 2.15rem}section{margin-left:3.25rem;padding-top:.64rem}
+#clock{font-size:5.4rem;line-height:1.15;font-weight:480}
+#clock+div{margin-top:.7rem}
+.forecast{right:3.25rem;top:5.9rem;height:6.55rem;border:0;background:#ffffff59}
+.night .forecast{background:#e1eeff12}
+article{left:3rem;right:3rem;bottom:8.1rem;grid-template-columns:42fr 32fr 22fr;grid-gap:1.35rem;height:16.7rem;grid-template-rows:minmax(0,1fr)}
+main article .card{background:var(--paper);border:0;box-shadow:0 .4rem 1.6rem #0014260d;border-radius:1.8rem;padding:1.65rem}
+main article .deck{display:flex;align-items:center;background:linear-gradient(115deg,#ffefe780,transparent 87%),var(--paper)}
+main.night article .deck{background:linear-gradient(115deg,#da824521,transparent 85%),var(--paper)}
+.artwork{width:12.4rem;height:12.4rem;border-radius:1.15rem;background:url(sail.jpg) center/cover;box-shadow:0 .45rem 1rem #0001}
+.artwork.art1{filter:hue-rotate(35deg)}.artwork.art2{filter:grayscale(.8)}.artwork.blank{background:var(--soft)}
+.track{flex:1;margin-left:1.7rem;min-width:0}
+.track h2{font-size:2.12rem;line-height:1.3;margin:0;letter-spacing:.03rem}
+.byline,.byline button{color:inherit;font-size:1.22rem;white-space:nowrap}
+.byline{opacity:.76;line-height:3.3rem}.byline button{padding:.2rem}.byline svg{transform:rotate(90deg);width:1.4rem}
+.trackline{height:.28rem;border-radius:1rem;background:var(--hair);margin:.4rem 0 .85rem;overflow:hidden}
+.trackline i{display:block;background:var(--tint);height:100%}
+.transport button{width:4.35rem;height:4.35rem;padding:0;border-radius:50%}
+.transport button:nth-child(2){background:var(--fg);color:var(--paper)}
+.transport button:nth-child(2) svg{width:2.5rem;height:2.5rem}
+.range{font-size:1.44rem}.range .row>svg{width:1.75rem}
+.range b,.mileage,output{font-family:Manrope,"Noto Sans SC Variable",sans-serif;font-variant-numeric:tabular-nums}
+.mileage{margin:.24rem 0 .63rem;line-height:4.5rem}.mileage b{font-size:3.35rem;font-weight:540;letter-spacing:-.1rem;margin-left:.5rem}
+.stats{border-top:1px solid var(--hair);padding-top:.65rem;line-height:1.9rem}
+.range small{font-size:1.15rem;opacity:.72}.stats b{font-size:1.66rem;font-weight:560}.stats b+small{font-size:.98rem}
+.links button{padding:0;font-size:1.5rem;font-weight:540}
+.links button+button{border-color:var(--hair)}
+.links button>svg{opacity:.56}
+.panel{color:var(--fg)}.panel>.row h2{font-size:2.1rem}.panel>.row small{font-size:1.12rem;opacity:.58}
+.hub{margin-top:0;grid-template-columns:22rem 1fr;grid-gap:4rem}
+.hub nav{border-right:1px solid var(--hair);padding-right:2rem}
+.hub nav button{height:4.65rem;margin:0 0 .2rem;padding:0 1.3rem;font-size:1.48rem}
+.hub nav .active,.night .hub nav .active,.choices .active{color:var(--tint);background:var(--soft)}
+.hub .sheet,.night .hub .sheet{padding:1.15rem 2rem 0 0;background:none}
+.sheet>h2{font-size:2.5rem;margin:0 0 2rem}.sheet .setting{height:7.25rem;border-top:0;border-bottom:1px solid var(--hair)}
+.sheet .setting:hover{color:var(--tint)}.version{color:var(--tint);margin-top:4rem;font-size:1.4rem}
+.choices{margin:1rem 0 3rem}.choices button{margin-right:1rem}
+.control,.switches{display:grid;grid-template-columns:1fr 1fr;grid-gap:1.35rem}
+.switches button,.adjustments,.notices{background:var(--paper);border-radius:1.7rem}
+.switches button{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center;padding:1.75rem 2rem}
+.switches button span{grid-row:2;grid-column:1/3;align-self:end;font-size:1.6rem}
+.switches button[aria-pressed=true]{color:var(--tint)}
+.switches i{width:3.5rem;height:2rem;border-radius:2rem;background:#879aad60;padding:.28rem}
+.switches i:before{display:block;content:"";background:white;width:1.44rem;height:1.44rem;border-radius:100%}
+.switches [aria-pressed=true] i{background:var(--tint)}.switches [aria-pressed=true] i:before{margin-left:1.5rem}
+.adjustments{padding:1.15rem 2.6rem}.adjustments label{display:block;padding-top:1.6rem;height:10.5rem}
+.adjustments input{-webkit-appearance:none;height:4.9rem;margin:.45rem 0 0;width:100%;background:transparent;cursor:pointer}
+.adjustments input::-webkit-slider-runnable-track{height:1.05rem;background:linear-gradient(90deg,var(--tint) var(--pct),var(--soft) var(--pct));border-radius:1rem}
+.adjustments input::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-.6rem;width:2.25rem;height:2.25rem;background:white;border:.34rem solid var(--tint);border-radius:50%;box-shadow:0 .2rem .75rem #0002}
+.notices{margin-top:1.5rem;padding:.65rem 1rem;height:7.35rem}
+.digits span{font-size:.69em;font-weight:460;letter-spacing:-.08rem}.digits sup{margin-left:.3rem;font-size:2.95rem}
+.hv .side{mask-image:none;-webkit-mask-image:none}.hv .level b{font-size:4rem}
+.hv .speed button:first-child,.hv .speed button:last-child{font-size:2.5rem;font-weight:420}
+.hv .seats i{height:.32rem;width:1rem}
+main .panel .grid>.card{background:var(--paper);border:0;padding:2rem}
+.panel .grid>.card .tile{margin-right:1rem}
+main .panel .grid>.card:hover,.range:hover,.switches button:hover{box-shadow:inset 0 0 0 .14rem var(--tint)}
+footer .tile,.links .tile{box-shadow:none}
+footer button:focus-visible,.panel button:focus-visible{outline:.18rem solid var(--tint)}
+
+.hv:before{content:"";position:absolute;inset:0;width:100%;height:100%;top:0;left:0;pointer-events:none;background:radial-gradient(ellipse 25% 52% at 15% 38%,var(--left),transparent),radial-gradient(ellipse 25% 52% at 85% 38%,var(--right),transparent)}.hv .strip svg,.hv .modes svg{stroke-width:2.15}.hv .seats svg{stroke-width:1.9}.artwork.blank svg{width:5rem;height:5rem;color:var(--tint)}.artwork.blank{background:linear-gradient(140deg,#2098ae29,#8498bc1c)}.mileage b{white-space:nowrap}.status svg{stroke-width:1.9}.days .tile{background:transparent}.hv .modes{left:34rem;width:32rem;top:22.3rem;height:7.3rem;justify-content:space-between}
+.hv .modes button,.hv .seats button{width:8.4rem;height:7.1rem;padding:0;display:flex;align-items:center;flex-direction:column;justify-content:center;border-radius:1.85rem}
+.hv .seats{width:18.8rem;justify-content:center;gap:1.5rem}
+.hv .modes svg,.hv .seats svg{width:3.9rem;height:3.9rem;stroke-width:2.85}
+.hv .modes button.lit{background:#007e8c12;color:var(--accent)}
+.night .hv .modes button.lit{background:#59dcd31a}
+.hv .modes i,.hv .seats div{display:flex;align-items:center;height:.35rem;margin-top:.75rem}
+.hv .modes i{width:1.9rem;border-radius:1rem}.hv .modes button.lit i{background:currentColor}
+.hv .seats i{margin:0 .13rem;background:#8390a74d;width:.94rem;height:.35rem}
+.hv .seats i.filled{background:currentColor}
+.hv .s1 .seat svg{transform:scaleX(-1)}
+.hv .heat.lit{background:#fe783615;color:#ca5020}.night .hv .heat.lit{color:#ff9765}
+.hv .cool.lit{background:#237ded14;color:#136cc7}.night .hv .cool.lit{color:#68bdff}
+.hv .strip svg[viewBox="0 0 48 48"]{width:3.55rem;height:3.55rem;stroke-width:2.85}
+.hv .strip svg[viewBox="0 0 32 32"]{stroke-width:2.05}
+footer button svg[viewBox="0 0 48 48"]{width:2.65rem;height:2.65rem;stroke-width:3.1}
+.hv .strip .lit:after{bottom:.25rem}
+.hv .modes button:hover,.hv .seat:hover{box-shadow:inset 0 0 0 .12rem #7897ab60}
+.hv button:focus-visible,footer button:focus-visible{outline:.2rem solid var(--tint)}
+.hv .speed button:active,.hv .strip button:active{background:#87adca25}
+.hv .digits{letter-spacing:-.13rem}
+.hv .strip{bottom:2.15rem}
+.hv .top small{letter-spacing:.18rem}
+#note{top:2rem;font-size:1.38rem}
+
+.telemetry,.library,.readings{display:grid;gap:1.35rem;grid-gap:1.35rem}
+.telemetry{grid-template-columns:30% 1fr;height:29.7rem}
+.summary,.readings,.library button{background:var(--paper);border-radius:1.8rem;padding:2rem 2.6rem}
+.summary{background:linear-gradient(145deg,#1789981e,transparent),var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.summary .reading{align-self:stretch}.summary>span{font:600 1.35rem Manrope;color:var(--tint);letter-spacing:.1rem}
+.readings{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);grid-column-gap:3rem}
+.reading{align-self:center;line-height:1.6;min-width:0}
+.reading b{font:530 2.65rem Manrope;font-variant-numeric:tabular-nums}
+.reading small{font-size:1.36rem}
+.summary .reading:first-of-type b{font-size:4.3rem;letter-spacing:-.12rem}
+.readings .reading:nth-child(n+3){border-top:1px solid var(--hair);padding-top:.65rem}
+.receipt{margin:1.1rem .35rem;font-size:1.2rem;opacity:.68}
+.library{grid-template-columns:repeat(3,1fr)}
+.library button{display:grid;grid-template-columns:6.7rem 1fr;grid-template-rows:1fr 1fr;height:14rem;align-items:center;text-align:left;border:1px solid transparent}
+.library button.chosen{border-color:var(--tint)}
+.library button:hover{background:var(--soft)}
+.library .tile,.panel .library button>svg{width:5.15rem;height:5.15rem;grid-row:1/3;border-radius:1.35rem}
+.library .tile>svg{width:4rem;height:4rem}
+.library strong{align-self:end;font-size:1.85rem;font-weight:550}
+.library small{align-self:start;margin-top:.5rem}
+.chosen small{color:var(--tint);opacity:1}
+.track .seek{appearance:none;-webkit-appearance:none;width:100%;margin:0;height:1.55rem;display:block;background:transparent;cursor:pointer}
+.seek::-webkit-slider-runnable-track{height:.32rem;border-radius:1rem;background:linear-gradient(90deg,var(--tint) var(--pct),var(--hair) var(--pct))}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;width:.88rem;height:.88rem;background:var(--tint);border-radius:50%;margin-top:-.28rem}
+.track .transport{margin-top:.3rem}
+
+.diagEntry{height:4.5rem}.panel .diagEntry button{color:var(--tint);font-size:1.35rem;padding:.6rem}.diagnosis nav button{height:5.15rem}.results,.rawList{height:33rem;overflow:auto}.diagSummary{padding:1rem 1rem}.diagStats{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:1rem;margin:2rem 0}.diagStats div{background:var(--paper);padding:1.4rem;border-radius:1.3rem}.diagStats b,.rawRow small{display:block;margin-top:.35rem}.diagStats b{font:520 2.1rem Manrope}.panel .primary{background:var(--tint);color:var(--paper)}.scanRow,.rawRow{display:flex;align-items:center;justify-content:space-between;width:100%;height:5.45rem;border-bottom:1px solid var(--hair)}.rawRow b{color:var(--tint);max-width:16rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rawRow>div{width:33rem}.rawRow small{font-size:1.13rem}.scanRow small{max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sheet .setting{height:6.35rem}.rawList{touch-action:pan-y}
+
+main.carLayout footer,main.carLayout.night footer{width:30rem;left:3rem;background:var(--paper);border-radius:2rem;bottom:.85rem;height:5.3rem;padding:0 .9rem;z-index:1}
+.carLayout footer button{height:4.7rem;min-width:4.5rem}
+.carLayout footer .selected:after{bottom:.1rem}
+.carLayout .forecast{height:4.5rem;justify-content:center;width:16rem;font-size:1.4rem}
+.carLayout .fallback .mini{display:grid;place-items:center;width:2.64rem;height:2.64rem;border-radius:.74rem;background:#15977d;color:white}
+.carLayout .fallback button+button .mini{background:none}
+.carLayout .panel{height:100%}
+.carLayout .diagEntry{justify-content:flex-end;gap:1rem}
+.carLayout .diagEntry .receipt{margin-right:auto}
+.carPreview{overflow:hidden}
+ .quickgrid{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:1rem;max-height:32rem;overflow:auto}.quickgrid button{height:7rem;background:var(--soft);display:flex;align-items:center;justify-content:flex-start;padding:1rem;font-size:1.55rem}.quickgrid svg{margin-right:1rem;color:var(--tint)}.track h2,.byline,.stage h2{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.byline{min-width:0}.origin{font-size:1.22rem;white-space:nowrap;color:var(--tint);padding:.5rem;flex-shrink:0}.stage{display:grid;grid-template-columns:38% 1fr;grid-gap:5rem;padding:0 6rem;text-align:center}.stage>div{min-width:0}.stage .artwork{width:22rem;height:22rem;margin-bottom:1rem}.stage .words{height:12rem;display:grid;place-items:center;opacity:.68}.stage .transport{margin:1rem 0 2rem}.stage input{width:100%}.deck .artwork{padding:0;overflow:hidden;flex-shrink:0}.clean svg{stroke-width:2}.sheet p{font-size:1.6rem;line-height:1.8}.hub .sheet{max-height:34rem;overflow:auto}
+main.carLayout footer,main.carLayout.night footer{left:3rem;width:calc(100% - 6rem);height:6.3rem;bottom:.35rem;display:flex;justify-content:space-around}
+main.carLayout footer button{height:6rem;flex:1;display:flex;align-items:center;justify-content:center;font-size:1.45rem}
+main.carLayout footer button svg,main.carLayout footer button .tile{width:3rem;height:3rem}
+main.carLayout footer button:after{pointer-events:none}
+main.carLayout footer button span.caption{margin-left:.9rem}
+.stage{align-items:center;padding:2rem 7rem}.stage .words{opacity:1;height:13rem;overflow:hidden}.stage .words>div{width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stage .artwork{width:26rem;height:26rem;background-size:cover;display:block}.stage .transport button{width:5.7rem;height:5.7rem}.stage input{accent-color:var(--tint)}.care{text-align:center;padding:6rem}.care button{font-size:1.8rem;padding:1.8rem 3rem}
+
+main.carLayout footer,main.carLayout.night footer{width:84rem;max-width:96%;left:50%;transform:translateX(-50%);bottom:0;height:6.7rem;background:transparent;border:none;box-shadow:none}
+main.carLayout footer button span.caption{display:none}
+main.carLayout footer button svg,main.carLayout footer button .tile{width:2.45rem;height:2.45rem;stroke-width:1.85}
+main.carLayout footer button{height:6.4rem;border-radius:1.4rem}
+main.carLayout footer .selected:after{width:1.5rem;height:.22rem;bottom:.75rem}
+main.carLayout footer i{opacity:.5;height:1.9rem}
+main.carLayout.night footer{color:#ecf3ff}
+main.carLayout.night .card{background:linear-gradient(125deg,#263c56f7,#192a42f7);border:1px solid #ffffff12;box-shadow:0 .6rem 1.4rem #04112418}
+main.carLayout .card{border-radius:1.7rem}
+main.carLayout .links button{font-weight:500}
+main.carLayout.night .forecast{background:#13263c70}
+main.carLayout .deck .artwork{border-radius:1rem}
+.songtimes{display:flex;justify-content:space-between;font:1.2rem Manrope;opacity:.7}
+.stage .artwork{margin:0 auto;padding:0;overflow:hidden;border-radius:1.6rem}
+.stage .songcaption h2{font-size:1.8rem;margin-top:1rem}
+.stage .songcaption .byline{font-size:1.28rem;opacity:.7}
+.stage .words{grid-template-columns:minmax(0,1fr)}
+.stage .words>div{min-width:0}
+.turn{position:relative;width:36rem;height:30rem;margin:auto}.disc{position:absolute;top:2rem;left:3rem;width:27rem;height:27rem;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 1.7rem,#0001 1.76rem,#ffffff12 1.84rem),conic-gradient(from 10deg,transparent,#ffffff0d,transparent,#00000008,transparent),var(--disc);box-shadow:0 .45rem 1.2rem #0003,0 0 .18rem #1117;display:grid;place-items:center}
+.disc .artwork{width:12.8rem;height:12.8rem;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.65rem var(--rim);animation:spin 24s linear infinite paused}
+@keyframes spin{to{transform:rotate(360deg)}}.running .disc .artwork{animation-play-state:running}
+.pivot,.arm:before{position:absolute;border-radius:50%;background:radial-gradient(circle,#acafba 23%,#fff 25%,#c2c6cb 50%,#888b9833 54%);width:4rem;height:4rem;box-shadow:.2rem .4rem 1rem #0002}.pivot{top:2rem;left:0}
+.arm{position:absolute;right:3rem;top:2rem;width:.65rem;height:20rem;background:linear-gradient(90deg,#777,#fff,#767782);transform-origin:50% 1rem;filter:drop-shadow(.3rem .4rem .35rem #0003);transition:transform .6s}.arm:before{content:"";left:-1.68rem;top:-1rem}.arm:after{content:"";position:absolute;bottom:-1rem;left:-.48rem;width:1.6rem;height:3rem;border-top:.8rem solid #ed6957;background:var(--disc);border-radius:.35rem;box-shadow:0 .1rem .2rem #0004}.running .arm{transform:rotate(23deg)}
+#words h2{font-size:3rem}#words small{font-size:1.65rem}.home .push{color:white}
+@media(prefers-reduced-motion:reduce){.disc .artwork{animation:none}}
+main article .deck.calendar{background:#fff;color:#1b1b20;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding:.75rem 1.75rem .95rem;box-shadow:0 .36rem 0 -.08rem #dedee4,0 .72rem 0 -.2rem #b9bac4}
+main.night article .deck.calendar{background:#282b34;color:#fafafa;box-shadow:0 .36rem 0 -.08rem #444754,0 .72rem 0 -.2rem #151927}
+.calendar .date13,.calendar .origin,.vinyl .origin{color:#da2034}
+.night .calendar .date13,.night .calendar .origin,.night .vinyl .origin{color:#ff6976}
+.date13{font-size:1.37rem;font-weight:600}.date13 strong{font:bold 2.85rem Arial;letter-spacing:-.12rem}
+.calendar .origin{height:4.1rem;min-width:7rem;padding:0;text-align:right}
+.phrase{font-size:1.86rem;font-weight:520;line-height:1.4}
+.calendar .artwork{width:4.55rem;height:4.55rem;border-radius:50%}
+.calendar .track{margin-left:1rem}.calendar .track h2{font-size:1.65rem}.calendar .byline{line-height:1.85rem}
+.calendar .transport{margin:0;gap:0}.calendar .transport button,.calendar .transport button:nth-child(2),.vinyl .transport button{background:transparent;color:inherit;padding:0;width:5.1rem;height:5.1rem}
+.calendar .transport button svg,.vinyl .transport button svg{width:2.6rem;height:2.6rem}
+.vinyl .transport button:nth-child(2) svg{width:4rem;height:4rem}
+.stage.vinyl{--disc:#f9fafb;--rim:#e6e7ea;padding:.5rem 5rem;grid-template-columns:36rem minmax(0,1fr);grid-gap:4rem;--tint:#d72538}
+.night .stage.vinyl{--disc:#20232a;--rim:#101117;--tint:#ff6976}
+.vinyl .disc{background-color:var(--disc)}.stage.vinyl .artwork{display:grid;place-items:center;padding:0;overflow:hidden}
+.vinyl .songcaption h2{margin:0;font-size:1.52rem}.vinyl .songcaption .byline{line-height:1.7rem}
+.vinyl .words h2{font-size:2.6rem}.vinyl .words .byline{font-size:1.6rem}
+.stage.vinyl .disc .artwork{width:12.8rem;height:12.8rem;border-radius:50%}
+main article .calendar button.artwork,.vinyl .disc button.artwork{border-radius:50%!important;overflow:hidden;padding:0;background:var(--soft);animation:none}
+.label13{display:grid;place-items:center;border-radius:50%;height:100%;width:100%;background:url(sail.jpg) center/cover}
+.blank .label13{color:white}
+.disc .label13{animation:spin 24s linear infinite paused}.running .disc .label13{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.disc .label13{animation:none}}
+
+.slots20,.pick20{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.slots20{grid-auto-flow:column;grid-template-rows:repeat(2,5.7rem)}
+.slots20 button,.pick20 button,.modes20 button{display:flex;align-items:center;gap:1rem;background:var(--soft);border-radius:1rem;padding:0 1.4rem;font-size:1.55rem}
+.slots20 button>svg{margin-left:auto;width:1.3rem}
+.sheet.pick20{grid-auto-rows:5.8rem;align-content:center;display:grid}
+.modes20{display:flex;gap:.6rem;margin-top:2rem}
+.modes20 button{flex:1;justify-content:center;height:4.7rem}
+.modes20 button.active{color:var(--tint);box-shadow:inset 0 0 0 .14rem currentColor}
+</style><link rel="stylesheet" href="center.css"><link rel="stylesheet" href="cabin16.css"><link rel="stylesheet" href="air18.css"><main id="screenView"></main><script src="icons.js"></script><script src="dock.js"></script><script src="symbols21.js"></script><script>
+const el=document.querySelector('main'),previewCar=(location.hash==='#car'||location.protocol==='file:'&&!window.VV)&&!window.VV,real=!!window.VV||previewCar,apps=['网易云音乐','QQ音乐','汽水音乐','高德地图','夸克网盘','贝贝音乐','红果短剧','原车媒体','蓝牙电话','夸克 TV'],songs=['山海之间','海岸公路','晨光'],fields=['remain_odometer','avg_fuel_consumption','coolant_temp','battery_voltage','vehicle_speed','engine_speed','total_odometer','remain_fuel'],labels=['续航','平均油耗','水温','电压','车速','转速','总里程','油量'],units=['km','L/100km','°C','V','km/h','rpm','km','L']
+let page='',source=0,track=0,playing=false,temp=[23,24],fan=3,flags=['A/C','蓝牙','Wi-Fi','电源'],level=[70,40],values=real?{}:[486,8.6,89,14.2,0,780,68213,42],timer
+if(previewCar)window.VV={open:()=>false,original:()=>false,status:()=>13,scanApps:()=>showScan(['','QQ 音乐 2.4.8.1','汽水音乐 6.0.0','高德 9.1','夸克网盘 10.13.5.127']),media:()=>toast('电脑预览'),}
+const I=k=>icons[k],B=(a,t,c='')=>`<button class="${c}" onclick="${a}">${t}</button>`,go=p=>{if(page==='壁纸预览'&&p!==page)pendingPhoto='';if(!shade20.hidden)hideShade20();if(!p)trail.length=0;else if(p!==page&&page){if(trail.length&&trail[trail.length-1][0]===p&&['Jesson音乐','正在播放'].includes(p))trail.pop();else trail.push([page,tab]);if(trail.length>8)trail.shift()}page=p;draw()},on=k=>flags.includes(k),toggle=k=>{flags=on(k)?flags.filter(x=>x!==k):flags.concat(k);if(k==='夜间模式')savePrefs();draw()},T=k=>B(`toggle('${k}')`,k,on(k)?'on':''),sim='模拟体验 · 不控制车辆'
+const trail=[]
+function back(){const closeTint=document.querySelector('#tintDialog21 .tintActions button');if(closeTint)return closeTint.click();if(!shade20.hidden)return hideShade20();if(page==='正在播放'&&flow.panel)return flowPanel('');if(page==='壁纸预览')pendingPhoto='';if(page==='车辆信息'&&get20('cab21')){
+ const pick=get20('pick'),editor=get20('sheet')
+ if(pick&&!pick.hidden){pick.hidden=true;return}
+ if(editor&&!editor.hidden&&get20('done')){get20('done').click();return}
+}
+if(page==='车辆信息'&&real&&cabin16.keys.armed>=0)return keyCmd16('cancel');if(page==='Jesson音乐'&&centerBack())return;const last=trail.pop();if(!last)return go('');[page,tab]=last;draw()}
+function resize(){document.documentElement.style.fontSize=Math.min(innerWidth/100,innerHeight/56.25)+'px'}onresize=resize;resize()
+function toast(t){clearTimeout(timer);document.querySelector('#note').textContent=t;timer=setTimeout(()=>document.querySelector('#note').textContent='',2600)}
+function launch(i){if(previewCar)return toast('预览 · 打开'+apps[i]);if(real&&!VV.open(i))return toast('未找到 '+apps[i]+'，请检查车机安装版本');if(i<3||i===5){source=i;go('')}if(!real)toast(apps[i]+' · 模拟入口，无音视频播放')}
+function music(k){if(!deviceMusic&&window.demoShelf)return demoShelf.key(k);if(real){if(!live.access)return go('歌曲信息授权');if(!live.pkg){if(k)return center(5);if(preferred===10)return bluetooth20();if(previewCar)return toast('尝试后台播放');VV.startMusic();return toast('正在连接默认播放器')}if(previewCar){if(k){track=(track+k+3)%3;live.title=songs[track];live.artist=['白屿','夏日来信','南岸'][track];lines=[];linked=''}playing=k?true:!playing;if(k)elapsed=0;draw();return}return VV.play(k)}if(k)elapsed=0;if(k)track=(track+k+3)%3;playing=k?true:!playing;draw()}
+function adjust(i,d){if(real&&page!=='空调')return go('空调');temp[i]=Math.min(32,Math.max(16,temp[i]+d));if(on('同步'))temp[1-i]=temp[i];draw()}
+function zone(i){return B('adjust('+i+',-1)',I('chevron-left'))+B("go('空调')",temp[i].toFixed(1)+'°C')+B('adjust('+i+',1)',I('chevron-right'))}
+function data(n){return '<div class="grid">'+labels.slice(0,n).map((l,i)=>`<div><small>${l}</small><br><b id="v${i}"></b> <small>${units[i]}</small></div>`).join('')+'</div>'}
+const catalog=[{"id":"car.basic.vehicle_speed","name":"车速","group":"车辆基础"},{"id":"car.basic.engine_speed","name":"发动机转速","group":"车辆基础"},{"id":"car.basic.engine_state","name":"发动机状态","group":"车辆基础"},{"id":"car.basic.gear_status","name":"档位","group":"车辆基础"},{"id":"car.basic.door_status","name":"车门状态","group":"车辆基础"},{"id":"car.basic.battery_voltage","name":"电池电压","group":"车辆基础"},{"id":"car.basic.coolant_temp","name":"冷却液温度","group":"车辆基础"},{"id":"car.basic.transmission_oil_temp","name":"变速箱油温","group":"车辆基础"},{"id":"car.basic.power_mode","name":"整车电源","group":"车辆基础"},{"id":"car.basic.total_odometer","name":"总里程","group":"车辆基础"},{"id":"car.basic.remain_odometer","name":"剩余续航","group":"车辆基础"},{"id":"car.basic.avg_fuel_consumption","name":"平均油耗","group":"车辆基础"},{"id":"car.basic.remain_fuel","name":"剩余油量","group":"车辆基础"},{"id":"car.basic.steering_wheel_angle","name":"方向盘转角","group":"车辆基础"},{"id":"car.basic.head_light_status","name":"大灯状态","group":"灯光"},{"id":"car.basic.low_light_status","name":"小灯状态","group":"灯光"},{"id":"car.basic.left_turn_light_status","name":"左转向灯","group":"灯光"},{"id":"car.basic.right_turn_light_status","name":"右转向灯","group":"灯光"},{"id":"car.comfort_setting.driver_seat_heating_level","name":"主驾加热","group":"空调"},{"id":"car.comfort_setting.driver_seat_ventilation_level","name":"主驾通风","group":"空调"},{"id":"car.comfort_setting.passenger_seat_heating_level","name":"副驾加热","group":"空调"},{"id":"car.hvac.left_temperature","name":"左区温度","group":"空调"},{"id":"car.hvac.right_temperature","name":"右区温度","group":"空调"},{"id":"car.hvac.fan_speed","name":"风扇风速","group":"空调"},{"id":"car.hvac.blower_mode","name":"风向","group":"空调"},{"id":"car.hvac.ac_enable","name":"AC 压缩机","group":"空调"},{"id":"car.hvac.cycle_mode","name":"循环模式","group":"空调"},{"id":"car.hvac.auto_enable","name":"自动模式","group":"空调"},{"id":"car.hvac.front_defrost_enable","name":"前除霜","group":"空调"},{"id":"car.configure.outside_temp","name":"车外温度","group":"车外与系统设置"},{"id":"sys.settings.audio.media_volume","name":"媒体音量","group":"车外与系统设置"},{"id":"sys.settings.audio.phone_volume","name":"通话音量","group":"车外与系统设置"},{"id":"sys.settings.audio.voice_volume","name":"语音音量","group":"车外与系统设置"},{"id":"sys.settings.display.brightness_level","name":"屏幕亮度","group":"车外与系统设置"}]
+;
+let diagTab=0,rawData=Object.create(null),seen=Object.create(null),lastPacket=0,bad=0,received=0,unknown=0,scanned=null,requestTime=0,requestError=false
+const groups=['概览','车辆基础','灯光','空调','车外与系统设置','应用检测']
+const printable=v=>typeof v==='number'&&Number.isFinite(v)||typeof v==='boolean'?String(v):typeof v==='string'&&!/^(null|undefined)$/i.test(v.trim())?v.trim().slice(0,48):''
+const clockText=t=>t?new Date(t).toTimeString().slice(0,8):'—'
+function setText(id,t){let node=document.getElementById(id);if(node&&node.textContent!==t)node.textContent=t}
+function clearSession(){
+ rawData=Object.create(null);seen=Object.create(null);received=unknown=bad=lastPacket=lastUpdate=requestTime=0;values={};scanned=null;requestError=false;update()
+}
+function badPacket(){bad++;refreshDiag()}
+function requestSent(success){requestTime=Date.now();requestError=!success;refreshDiag()}
+let pendingPaint22=0
+function update(d){
+ if(d!==undefined){
+  if(!d||typeof d!=='object'||Array.isArray(d))return badPacket()
+  const delta='dataId'in d||'dataValue'in d
+  if(delta&&(typeof d.dataId!=='string'||!('dataValue'in d)))return badPacket()
+  const parts=delta?[[d.dataId,d.dataValue]]:Object.entries(d)
+  const known=parts.filter(([k])=>catalog.some(f=>f.id===k))
+  if(!known.length){unknown++;refreshDiag();return}
+  const stamp=Date.now()
+  // Some vehicle builds emit sparse snapshots. Each field ages independently.
+  for(const [id,v] of known){
+   rawData[id]=printable(v);seen[id]=stamp
+   if(id==='car.basic.head_light_status')syncLamp20(v)
+   if(fields.some(k=>'car.basic.'+k===id))lastUpdate=stamp
+  }
+  received++;lastPacket=stamp
+  values=fields.map(k=>rawData['car.basic.'+k])
+  if(real){
+   if(!pendingPaint22)pendingPaint22=requestAnimationFrame(()=>{
+    pendingPaint22=0
+    receipt();refreshDiag();paintCabin16()
+    if(typeof paintMeters==='function')paintMeters()
+   })
+   return
+  }
+  receipt();refreshDiag()
+ }
+ if(real){paintCabin16();if(d&&typeof paintMeters==='function')paintMeters();return}
+ fields.forEach((k,i)=>{
+  const value=printable(values[i])
+  setText('v'+i,/^-?\d+(\.\d+)?$/.test(value)&&value.length<=8?value:'—')
+ })
+}
+function showScan(data){scanned=data;refreshDiag()}
+function scan(){
+ scanned=null;refreshDiag()
+ if(real&&VV.scanApps)VV.scanApps()
+}
+function retryData(){
+ if(!real){sample();return}refreshCar16()
+
+}
+function sample(){
+ const d={}
+ fields.forEach((k,i)=>d['car.basic.'+k]=[486,8.6,89,14.2,0,780,68213,42][i])
+ Object.assign(d,{'car.hvac.left_temperature':temp[0],'car.hvac.right_temperature':temp[1],'car.hvac.fan_speed':on('电源')?fan:0,'car.configure.outside_temp':18})
+ requestSent(true);update(d)
+}
+function diagJump(i){diagTab=i;draw();if(i===5)scan()}
+function diagnostics(){
+ let content=''
+ if(!diagTab)content=`<div class="diagSummary"><h2 id="linkState"></h2><small id="linkNote"></small>
+ <div class="diagStats">${['已收数据包','有效字段','最近接收','最近请求','未知数据包','格式异常'].map((t,i)=>`<div><small>${t}</small><b id="counter${i}"></b></div>`).join('')}</div>
+ <div class=row>${real?B('retryData()','重新请求','primary'):B('retryData()','载入示例数据','primary')}${B('diagJump(5)','检测应用 '+I('chevron-right'))}</div></div>`
+ else if(diagTab===5)content=`<div class=row><small>${real?'点击可尝试启动，未识别不代表没有安装':'电脑演示 · 不检测本机应用'}</small>${B('scan()','重新检测')}</div>`+apps.map((a,i)=>B('launch('+i+')',`<span>${a}</span><small id="pkg${i}"></small>`,'scanRow')).join('')
+ else content=`<div class="rawList">${catalog.map((f,i)=>f.group!==groups[diagTab]?'':`<div class="rawRow"><div>${f.name}<small>${f.id}</small></div><b id="raw${i}"></b><small id="ts${i}"></small></div>`).join('')}</div>`
+ return `<div class="hub diagnosis"><nav>${groups.map((g,i)=>B('diagJump('+i+')',i===4?'环境与系统':g,i===diagTab?'active':'')).join('')}</nav><div class="results">${content}</div></div>`
+}
+function refreshDiag(){
+ if(page!=='实车自检')return
+ const n=Object.keys(rawData).filter(k=>real?!!carValue16(k):!!rawData[k]).length
+ const stale=lastPacket&&Date.now()-lastPacket>30000
+ const waiting=requestTime&&Date.now()-requestTime>10000
+ setText('linkState',real?cabinTitle():'电脑模拟 · 示例数据')
+ setText('linkNote',deviceMusic?(cabin16.link+' · '+(cabin16.adapter?'适配服务可见':'未检测到适配服务')+' · 只读'):'示例数据仅用于界面演示')
+ ;[received,n+' / '+catalog.length,clockText(lastPacket),clockText(requestTime),unknown,bad].forEach((v,i)=>setText('counter'+i,String(v)))
+ catalog.forEach(({id},i)=>{setText('raw'+i,(real?carValue16(id):rawData[id])||'—');setText('ts'+i,clockText(seen[id]))})
+ apps.forEach((a,i)=>setText('pkg'+i,!real?'模拟入口':!scanned?'正在检查…':scanned[i]||'未识别'))
+}
+setInterval(()=>{if(page==='实车自检')refreshDiag()},1000)
+
+function light(){brightness20()}
+const entries=['车辆设置','系统设置','消息中心','个人中心','腾讯王卡'],symbols=['car','settings','bell','circle-user-round','credit-card']
+let tab=0,profile=0
+try{profile=localStorage.driver==='1'?1:0}catch(e){}
+const driver=()=>profile?'访客':'车主'
+const mark='<span class="mark"><b></b>WEY</span>'
+function choose(i){savePrefs();profile=i;loadPrefs();if(deviceMusic)VV.prefs(autoStart,preferred);if(followLamp20&&Date.now()-seen['car.basic.head_light_status']<60000)syncLamp20(rawData['car.basic.head_light_status']);loadShelf();leaveCenter();if(!live.pkg){playing=false;elapsed=0;track=0;}try{localStorage.driver=i}catch(e){}draw()}
+function jump(i){if(page==='设置'){tab=i;draw()}else{const old=tab;tab=i;go('设置');if(trail.length)trail[trail.length-1][1]=old}}
+function pickEntry(i){if(real&&VV.chooseEntry)VV.chooseEntry(i);else toast('电脑模拟 · 上车后可选择系统应用')}
+function original(i){if(!deviceMusic)return toast('电脑模拟 · 跳转至原车'+entries[i]+(i===0?' · VehicleCenter':i===1?' · CKX Settings':''));if(!VV.original(i)){if(i<2)pickEntry(i);else toast('未找到独立入口')}}
+function homeSettings(){if(!real||!VV.homeSettings)return toast('电脑模拟 · 由安卓系统选择默认桌面');if(!VV.homeSettings())toast('车机未开放默认桌面设置')}
+function statusBar(){
+return `<header><button class="owner ${profile?'guest':''}" aria-label="用户中心" onclick="jump(3)">${I('circle-user-round')}</button>
+<div class="status">${real?'<span id=actual></span>':`<small>SIM</small>${B("showShade20()",(on('蓝牙')?I('bluetooth'):'')+(on('Wi-Fi')?I('wifi'):'')+I('signal')+' 4G　'+I(level[1]?'volume-2':'volume-x'))}`}${B("showShade20()",I('settings-2'),'quick').replace('<button','<button aria-label="下拉快捷栏"')}</div></header>
+<button class="forecast" aria-label="天气" onclick="go('天气')">${real?'<span id=sky20></span><span id=outside></span><small id=city18></small>':`<span>${I('cloud-sun')}</span><div><b>18°</b>　多云<br><small>最高 22°　最低 12°</small></div>`}</button>`}
+function forecastPage(){
+if(real)return '<div class="sheet care"><h2>'+esc(previewCar?'设置城市':VV.weatherNow())+'</h2><p>网络天气 · Open-Meteo　与车外传感器分开显示</p><p>查询会发送城市名和城市坐标，不读取车辆定位。</p>'+B("if(previewCar)toast('长沙市 · 电脑演示');else VV.guangling()","长沙市","primary")+"　"+B("if(previewCar)toast('电脑演示');else VV.city()","选择城市 / 刷新","primary")+'</div>'
+return `<div class="weatherBox"><div class=row><h2>${I('cloud-sun')}　18°　多云</h2><small>示例预报 · 非实时</small></div><div class="row days">${['今天','明天','后天','第 4 天','第 5 天'].map((d,i)=>`<div>${d}<br>${I(['cloud-sun','sun','weatherCloud','cloud-rain','cloud-sun'][i])}<br>${[22,24,21,18,20][i]}° / ${[12,14,12,10,11][i]}°</div>`).join('')}</div></div>`}
+let elapsed=68
+function tick(){
+ cabinTick16();paintLyrics();tick18()
+ if(playing){elapsed+=Number(live.speed)||1;if(real&&live.duration)elapsed=Math.min(elapsed,live.duration/1000);if(!deviceMusic&&elapsed>=(live.duration||245000)/1000)music(1)}
+ const mini=document.getElementById('miniFill');if(mini)mini.style.width=(live.duration?Math.min(100,elapsed*100000/live.duration):0)+'%'
+ setText('songpos',musicTime(elapsed));const bar=document.querySelector('#progress')
+ if(bar&&!bar.matches(':active')){bar.value=elapsed;bar.style.setProperty('--pct',Math.min(100,elapsed/bar.max*100)+'%')}
+}
+setInterval(tick,1000)
+let followLamp20=true,customLight20=false,preferred=0
+function savePrefs(){
+ try{localStorage.setItem('vv5.user.'+profile,JSON.stringify({preferred,followLamp20,customLight20,night:on('夜间模式'),level}))}catch(e){}
+}
+function loadPrefs(){
+ let prefs={}
+ try{
+ const saved=localStorage.getItem('vv5.user.'+profile)
+ if(saved)prefs=JSON.parse(saved)||{}
+ else if(!profile)prefs={preferred:Number(localStorage.source),night:localStorage.vv5night==='1'}
+ }catch(e){}
+ followLamp20=prefs.followLamp20!==false
+ preferred=[0,10].includes(prefs.preferred)?prefs.preferred:0
+ source=preferred
+ customLight20=prefs.customLight20===true
+ level=[70,40].map((v,i)=>Array.isArray(prefs.level)&&Number.isFinite(prefs.level[i])?Math.min(100,Math.max(0,prefs.level[i])):v)
+ flags=flags.filter(k=>k!=='夜间模式')
+ if(prefs.night)flags.push('夜间模式')
+}
+function selectSource(i){preferred=i;source=i;if(real&&!previewCar)VV.prefs(autoStart,i);savePrefs();draw()}
+loadPrefs()
+function details(){
+ const stat=i=>`<div class="reading"><small>${labels[i]}</small><div><b id="v${i}"></b> <small>${units[i]}</small></div></div>`
+ return `<div class="telemetry"><div class="summary"><span>${I('car')}　WEY　VV5</span>${stat(0)}${stat(6)}</div><div class="readings">${[4,5,1,7,2,3].map(stat).join('')}</div></div><div class="row diagEntry"><div class="receipt" id="receipt">${real?'车辆数据未接入':'示例数据 · 未连接车辆'}</div>${B("diagTab=0;go('实车自检')",'实车自检 '+I('chevron-right'))}</div>`
+}
+let lastUpdate=0
+function receipt(){
+ const e=document.getElementById('receipt')
+ if(e&&real)e.textContent=lastUpdate?'最近收到数据　'+new Date(lastUpdate).toTimeString().slice(0,8):'车辆数据未接入'
+}
+</script><script src="shared15.js"></script><script src="music5.js"></script><script src="center.js"></script><link rel="stylesheet" href="flow.css"><script src="flow.js"></script><script src="cabin16.js"></script><script src="rc21.js"></script><script src="air18.js"></script><link rel="stylesheet" href="connect20.css"><script src="connect20.js"></script><link rel="stylesheet" href="shade20.css"><script src="shade20.js"></script><link rel="stylesheet" href="home20.css"><script src="home20.js"></script><script src="settings20.js"></script><link rel="stylesheet" href="apps.css"><script src="apps.js"></script><script src="final.js"></script><link rel="stylesheet" href="final.css"><link rel="stylesheet" href="rc21.css"><link rel="stylesheet" href="symbols21.css"><link rel="stylesheet" href="panorama.css"><link rel="stylesheet" href="themes21.css"><link rel="stylesheet" href="optics.css"><link rel="stylesheet" href="crystal.css"><link rel="stylesheet" href="road22.css"><link rel="stylesheet" href="finish23.css"><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="jesson.css"><script src="jesson.js"></script><script>function panel(){if(page==="壁纸预览")return photoPage();if(page==="设置")return settings();if(page==="选择音乐应用")return musicPickerPage24();if(page==="实时车辆数据")return vehicleDataPage24();if(page==="应用"||page==="应用市场")return apps20();if(page==="天气")return weather20();if(page==='主题包')return themePage20();if(page==="默认音乐来源")return chooseMusic20();if(page==="诊断")return previewReport20();if(['Wi-Fi','蓝牙配对','蓝牙音乐','网络设置','系统选项'].includes(page))return connectionPage20();const extra=extras();if(extra)return extra;if(page==='连接自检')return healthFinal();if(page==='设置')return settings();if(page==='天气')return forecastPage();if(page==='空调')return climate()
+if(page==='车辆信息')return details()
+if(page==='应用'||page==='音乐来源')return library()
+
+return climate()}
+function time(t=new Date()){
+ const c=document.getElementById('clock')
+ if(!c)return
+ const day=t.getDay(), parts=c.nextElementSibling.querySelectorAll('span,sup')
+ c.textContent=t.toTimeString().slice(0,5)
+ parts[0].textContent=['SUN','MON','TUE','WED','THU','FRI','SAT'][day]
+ parts[1].textContent='周'+'日一二三四五六'[day]
+ parts[2].textContent=(t.getMonth()+1)+'/'+t.getDate()
+ parts[3].textContent=festival20(t).replace('　·　','')
+}
+let vents=6,seats=[0,0,0]
+const acBtn=(label,action,body,active=false,kind='')=>`<button aria-label="${label}" class="${kind} ${active?'lit':''}" onclick="${action}">${body}</button>`
+const symbol48=body=>`<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`
+const pane='<path d="M4 14Q24 4 44 14L37 36Q24 32 11 36Z"/>'
+const glass=symbol48(pane+[17,24,31].map(x=>`<path d="M${x} 40c5-9-5-11 0-22m-3 4 3-4 3 4"/>`).join(''))
+const syncIcon=glyph('<path d="M13 11H9a5 5 0 0 0 0 10h4M19 11h4a5 5 0 0 1 0 10h-4M11 16h10"/>')
+const airName=()=>on('内循环')?'内循环':'外循环'
+const shell='M4 35V24Q4 21 8 20L14 12Q15 10 19 10H29Q32 10 34 13L39 20Q44 21 44 25V35H4'
+icons['内循环']=symbol48('<g stroke-width="3"><path d="'+shell+'"/><path d="M29 29H19a5 5 0 0 1 0-10h10q5 0 5 5M25 25l5 4-5 4" transform="translate(0 -2)"/></g>')
+icons['外循环']=symbol48('<g stroke-width="3"><path d="M5 30V35H44V25Q44 21 39 20L34 13Q32 10 29 10H19Q16 10 14 13L11 17"/><path d="M2 19Q9 26 19 26H31M26 21L31 26L26 31"/></g>')
+Object.assign(icons,symbols21)
+const occupant='<circle cx="36" cy="8" r="4.6" fill="currentColor" stroke="none"/><path d="M34 18l-5 11q-1 2-4 2H15l-6 11" stroke-width="5.2"/>'
+const outlets=[
+ symbol48(pane+'<path d="M17 28l-2-10-3 5m3-5 5 3m11 7 2-10 3 5m-3-5-5 3"/>'),
+ symbol48(occupant+'<path d="M5 17h18l-6-6m6 6-6 6" stroke-width="3.6"/>'),
+ symbol48(occupant+'<path d="M6 10l12 13h-8m8 0v-8" stroke-width="3.6"/>')
+]
+const seatShape='<path d="M9 7c-3 0-4 2-3 6l4 18q1 5 6 6h20q6 0 6-5t-6-4H20L14 11Q13 7 9 7ZM17 42h19"/>'
+const seatHeat=symbol48(seatShape+'<path d="M23 22c5-6-4-8 0-14m7 14c5-6-4-8 0-14m7 14c5-6-4-8 0-14"/>')
+const seatCool=symbol48(seatShape+`<g transform="translate(30 14)" fill="currentColor" stroke="none"><circle r="2.4"/>${[0,90,180,270].map(a=>`<path transform="rotate(${a})" d="M-1-3C-6-6-4-11 1-10Q8-9 2-3Z"/>`).join('')}</g>`)
+function rotateSeat(i){
+ seats[i]=(seats[i]+1)%4
+ if(i<2)seats[1-i]=0
+ draw()
+}
+function seatButton(i){
+ const name=['主驾加热','主驾通风','副驾加热'][i],n=seats[i]
+ return `<button class="seat ${i===1?'cool':'heat'} ${n?'lit':''}" aria-label="${name}" aria-pressed="${!!n}" aria-description="${n}挡" onclick="rotateSeat(${i})">${i===1?seatCool:seatHeat}<div>${[1,2,3].map(x=>`<i class="${x<=n?'filled':''}"></i>`).join('')}</div></button>`
+}
+function acSwitch(k){
+ if(k==='同步'&&!on(k))temp[1]=temp[0]
+ if(k!=='电源'&&!on('电源')){
+   flags.push('电源')
+   if(on(k))return draw()
+ }
+ toggle(k)
+}
+function manual(){
+ flags=flags.filter(k=>k!=='AUTO'&&k!=='电源')
+ flags.push('电源')
+}
+function airflow(bit){
+ const next=on('电源')?vents^bit:bit
+ if(!next)return toast('请至少保留一路送风，或关闭空调电源')
+ manual();vents=next;draw()
+}
+function speed(n){fan=Math.max(1,Math.min(7,n));manual();draw()}
+function climate(){
+const power=on('电源')
+const modes=['玻璃送风','中控台送风','脚下送风'].map((k,i)=>{
+ const active=power&&!!(vents&(1<<i))
+ return `<button class="${active?'lit':''}" aria-label="${k}" aria-pressed="${active}" onclick="airflow(${1<<i})">${outlets[i]}<i></i></button>`
+}).join('')
+
+const side=i=>`<div class="side s${i}"><div class="digits">${Math.floor(temp[i])}<span>.${temp[i]%1?5:0}</span><sup>°</sup></div><div class="step">${[-1,1].map(d=>acBtn((i?'副驾':'主驾')+(d>0?'升温':'降温'),`adjust(${i},${d})`,d>0?'+':'−')).join('')}</div><div class="seats">${i?seatButton(2):seatButton(0)+seatButton(1)}</div></div>`
+const buttons=['电源','AUTO','A/C','同步','内循环','前除霜','叶片'].map((k,i)=>acBtn(i===4?airName():k,`acSwitch('${k}')`,[glyph('<path d="M16 3V15M9 7a12 12 0 1 0 14 0"/>'),k,k,syncIcon,I(airName()),glass,glyph('<path d="M7 25Q3 10 26 5Q29 24 11 24M4 28L21 12"/>')][i],on(k)&&(power||!i))).join('')
+return `<div class="hv" style="--left:${power?(temp[0]>24?'#ee995422':'#50b9f01c'):'transparent'};--right:${power?(temp[1]>24?'#ee995422':'#50b9f01c'):'transparent'}"><div class="row top">${acBtn('关闭',"back()",I('x'))}<small>SIM</small>${acBtn('切换主题',"toggle('夜间模式')",I(on('夜间模式')?'sun':'moon'))}</div>
+${side(0)+side(1)}
+<div class="level">${I("fan")}<b>${power?fan:0}</b></div><div class="modes">${modes}</div>
+<div class="row speed">${acBtn('减风量','speed(fan-1)','−')}${Array.from({length:7},(_,i)=>acBtn('风量'+(i+1),'speed('+(i+1)+')','<em></em>',power&&fan>i)).join('')}${acBtn('加风量','speed(fan+1)','+')}</div>
+<div class="row strip">${buttons}</div></div>`}
+
+function draw(){
+if(page==="实车自检")page="连接自检"
+if(real&&page==='空调'){cabin16.tab=1;page='车辆信息'}
+if(!page)cityCheck16=0
+el.className=(on('夜间模式')?'night ':'')+(real?'carLayout ':'')+(previewCar?'carPreview':'')
+el.classList.toggle('crystal',glass21());document.body.classList.toggle('glassUI',glass21());
+el.classList.toggle('jesson',jesson21());document.body.classList.toggle('jessonUI',jesson21());
+if(page!=='Jesson音乐'&&page!=='正在播放')leaveCenter()
+if(page!=='正在播放')flowReset()
+el.innerHTML=(page?page==='正在播放'?player(true):real&&page==='车辆信息'?(cabin16.tab===0?garageFinal():cabin16Screen()):page==='Jesson音乐'?musicCenter():page==='空调'?climate():`<div class=panel><div class=row><h2>${page}</h2><small></small>${acBtn('关闭', "back()",I('x'))}</div><br>${panel()}</div>`:
+`${statusBar()}
+<section class="clock21"><div id=clock></div><div class="date21"><div><span></span><sup></sup></div><div><span></span><sup></sup></div></div></section>
+${deskLyricMarkup24()}
+${dashboard20()}`)+
+`<footer>${dock()}</footer><div id=note></div>`
+if(real&&page&&el.querySelector('.panel')){
+ const bar=statusBar().split('</header>')[0]+'</header>'
+ el.insertAdjacentHTML('beforeend',bar.replace('<header>', '<header class="inner21">'))
+}
+update();receipt();refreshDiag();time();light();statusUpdate();paintLyrics();if(page==='Jesson音乐')startCenter();if(page==='正在播放')flowMount();else if(!page){const ring=document.querySelector('.miniDisc21');if(ring)mountDisc21(ring,flow.rows[flow.index]||{})}placeWidget();cabinAfter16();paintHome20();finalPaint()}
+setInterval(()=>{if(!document.hidden)statusUpdate()},5000);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)return
+ time();statusUpdate();homeData20()
+ const canvas=el.querySelector('#flowStack canvas,.miniDisc21 canvas')
+ if(canvas&&canvas.resume23)canvas.resume23()
+});
+onkeydown=e=>{if(e.key==='Escape')back();if(e.target.tagName==='INPUT'||e.repeat)return;if(!deviceMusic&&['MediaTrackPrevious','MediaTrackNext','MediaPlayPause'].includes(e.key)){e.preventDefault();music(e.key==='MediaTrackNext'?1:e.key==='MediaTrackPrevious'?-1:0)}};setInterval(()=>{if(real&&!previewCar&&!page){cityCheck16=0;paintOutside16()}},60000);setInterval(time,10000);if(previewCar)refreshCar16();draw();if(previewCar&&location.hash==='#connect')showShade20();if(previewCar&&location.hash==='#settings')jump(0)
+</script><style>
+html body *{-webkit-tap-highlight-color:transparent}
+html body button,html body button *,html body [role=button]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+html.slPointer body :focus,html.slPointer body button:active{outline:none!important}
+html.slKeys body button:focus,html.slKeys body [tabindex]:focus,html.slKeys body input:focus{outline:.2rem solid var(--accent,var(--tint,#7394ca))!important;outline-offset:-.3rem}
+</style><script>
+(function(){
+ var root=document.documentElement
+ function pointer(){root.classList.remove('slKeys');root.classList.add('slPointer')}
+ function keys(){root.classList.remove('slPointer');root.classList.add('slKeys')}
+ pointer()
+ document.addEventListener('pointerdown',pointer,true)
+ document.addEventListener('touchstart',pointer,{capture:true,passive:true})
+ document.addEventListener('mousedown',pointer,true)
+ document.addEventListener('keydown',function(e){if(/^(Tab|Arrow|Enter|Home|End|Page| )/.test(e.key)||[9,13,32,37,38,39,40].indexOf(e.keyCode)>=0)keys()},true)
+ document.addEventListener('contextmenu',function(e){if(e.target.closest('button,[role=button]'))e.preventDefault()},true)
+})()
+</script><script src="survey.js"></script></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

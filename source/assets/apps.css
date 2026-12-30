@@ -1,0 +1,60 @@
+/* Application library and local market */
+#shelfRoot{height:30rem;width:100%;color:var(--fg);text-align:left}
+#shelfRoot button,#shelfRoot label,#shelfRoot nav,#shelfRoot .shelfStore,#shelfRoot .shelfActions,#shelfRoot .shelfTools,#shelfRoot .shelfDetail,#shelfRoot .shelfStore b{display:flex;align-items:center}
+#shelfRoot button,#shelfRoot label{font-size:1.5rem;font-weight:550;color:inherit;height:4.4rem;padding:0 1.45rem;border:0;border-radius:1.3rem;background:transparent;justify-content:center;white-space:nowrap}
+#shelfRoot svg{width:2.1rem;height:2.1rem;margin-right:.65rem;flex-shrink:0}
+#shelfRoot label,#shelfRoot nav,#shelfRoot .shelfManage,#shelfRoot .shelfShop{background:var(--soft);border-radius:1.4rem}
+#shelfRoot nav{padding:.28rem}
+#shelfRoot nav button{height:3.84rem;min-width:6.9rem;border-radius:1.16rem}
+#shelfRoot .sActive,#shelfRoot button.shelfShop{color:var(--tint);background:var(--paper);box-shadow:inset 0 0 0 .1rem var(--hair),0 .18rem .42rem #06182a0e}
+#shelfRoot label{margin:0 1rem 0 auto;width:22rem}
+#shelfRoot label svg{opacity:.7}
+#shelfRoot input{font:inherit;min-width:0;flex:1;color:inherit;border:0;padding:0;outline:0;background:transparent}
+#shelfRoot input::placeholder{color:inherit;opacity:.64}
+#shelfRoot .shelfTools>button+button{margin-left:1rem}
+#shelfRoot button.shelfShop{box-shadow:inset 0 0 0 .12rem var(--tint)}
+#shelfRoot .shelfLower{display:flex;height:24.4rem;margin-top:1.2rem}
+#shelfRoot .shelfList{flex:1;min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:12rem;align-content:start;overflow-x:hidden;overflow-y:auto;touch-action:pan-y}
+#shelfRoot .shelfList::-webkit-scrollbar{width:.36rem}
+#shelfRoot .shelfList::-webkit-scrollbar-thumb{background:var(--hair);border-radius:1rem}
+#shelfRoot .shelfItem{height:100%;max-width:100%;min-width:0;flex-direction:column;padding:0 .4rem}
+#shelfRoot .shelfName{font-size:1.5rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.8rem}
+#shelfRoot .shelfName small{font-size:1rem;font-weight:500;margin-left:.5rem;opacity:.7}
+#shelfRoot .shelfLogo{display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:3rem;color:white;width:6.2rem;height:6.2rem;border-radius:1.55rem;background:linear-gradient(150deg,#68adbc,#207b8d);box-shadow:0 .4rem 1rem #00122425}
+#shelfRoot .shelfLogo svg{width:75%;height:75%;margin:0}
+#shelfRoot .s-music{background:linear-gradient(150deg,#ff6159,#df0c2e)}
+#shelfRoot .s-map,#shelfRoot .s-nav,#shelfRoot .s-bluetooth{background:linear-gradient(150deg,#42a3ff,#124edf)}
+#shelfRoot .s-drama{background:linear-gradient(150deg,#ff973e,#ff3326)}
+#shelfRoot .s-radio,#shelfRoot .s-media{background:linear-gradient(150deg,#a8a0ff,#554fc8)}
+#shelfRoot .s-folder{background:linear-gradient(150deg,#ffd569,#e59114)}
+#shelfRoot .realLogo{background:none;box-shadow:none}
+#shelfRoot .realLogo img{width:100%;height:100%;object-fit:contain}
+#shelfRoot .sCompact{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:7.9rem}
+#shelfRoot .sCompact .shelfItem{flex-direction:row;justify-content:flex-start;padding:0 1rem}
+#shelfRoot .sCompact .shelfName{margin:0 0 0 .9rem;font-size:1.43rem}
+#shelfRoot .sCompact .shelfLogo,#shelfRoot .shelfDetail .shelfLogo{width:4.6rem;height:4.6rem;border-radius:1.12rem;font-size:2.3rem}
+#shelfRoot .sChosen,#shelfRoot button:active{background:var(--soft);color:var(--tint)}
+#shelfRoot .shelfSide{width:43rem;box-sizing:border-box;margin-left:1rem;padding:1.3rem 1.8rem;border-radius:1.85rem;background:var(--paper);box-shadow:inset 0 0 0 .1rem var(--hair)}
+#shelfRoot .shelfStore b{flex:1;overflow:hidden;white-space:nowrap;font-size:1.55rem;line-height:2.2rem}
+#shelfRoot .shelfStore b svg{color:var(--tint)}
+#shelfRoot .shelfSide button+button{margin-left:1rem}
+#shelfRoot .shelfDetail{margin-top:1.3rem;border-top:.1rem solid var(--hair);padding-top:1.3rem}
+#shelfRoot .shelfDetail>div{margin-left:1rem;min-width:0}
+#shelfRoot .shelfDetail b{font-size:1.7rem}
+#shelfRoot .shelfDetail b,#shelfRoot .shelfSide small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#shelfRoot .shelfSide small{opacity:.77;font-size:1.2rem;line-height:1.8rem;font-weight:500}
+#shelfRoot .shelfSide .shelfMeta{margin:.65rem 0 1.05rem}
+#shelfRoot .shelfActions button{flex:1}
+#shelfRoot .shelfEmpty,.shelfEmpty{display:flex;align-items:center;justify-content:center;grid-column:1/-1;min-height:18rem;font-size:1.6rem}
+
+#shelfRoot{position:relative}
+#shelfRoot .shelfItem{-webkit-touch-callout:none;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+#shelfRoot .unifiedMark svg{width:62%;height:62%;--detail21:currentColor}
+#shelfRoot #shelfNote{position:absolute;z-index:22;bottom:1rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;width:43rem;padding:1.45rem 1.9rem;border-radius:1.8rem;background:#f6f9ff;color:#16263b;box-shadow:0 .8rem 3rem #00132e38,inset 0 0 0 1px #879abb44;pointer-events:none}
+#screenView.night #shelfRoot #shelfNote{background:#202839;color:#f4f7ff}
+#shelfRoot #shelfNote .shelfLogo{width:4.6rem;height:4.6rem;margin-right:1.5rem;border-radius:1.2rem}
+#shelfNote div{min-width:0;overflow-wrap:anywhere}
+#shelfNote b{display:block;font-size:1.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shelfNote p{font-size:1.48rem;line-height:1.5;margin:.3rem 0 0}
+#shelfNote small{font-size:1.15rem;opacity:.76}
+#shelfRoot #shelfNote{pointer-events:auto}

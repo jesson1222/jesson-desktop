@@ -1,0 +1,109 @@
+#screenView .looks21,#screenView .themes20{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#screenView .look21,#screenView .sample20{background:linear-gradient(transparent 45%,#061527ed),var(--preview) center/cover;color:white}
+.look0,.t0{--preview:url(theme-cards/A-day.png)}
+.look1,.t1{--preview:url(theme-cards/B-day.png)}
+.look2,.t2{--preview:url(theme-cards/C-day.png)}
+.night .look0,.night .t0{--preview:url(theme-cards/A-night.png)}
+.night .look1,.night .t1{--preview:url(theme-cards/B-night.png)}
+.night .look2,.night .t2{--preview:url(theme-cards/C-night.png)}
+#screenView .look21.chosen{box-shadow:inset 0 0 0 .32rem #19c6bb}
+#screenView[data-layout]:not([data-layout=""]) .main20{left:3rem;right:3rem;bottom:8.55rem;height:17.4rem;grid-template-columns:39fr 26fr 35fr;grid-gap:1.35rem;--surface21:linear-gradient(125deg,#fffffff5,#e6f0f9f5);--rule21:#18375b22}
+#screenView.night .main20{--surface21:linear-gradient(125deg,#1e354df5,#102339f5)!important;--rule21:#ffffff24!important}
+#screenView .main20 :-webkit-any(.panMini,.stack20,.auto20){background:var(--surface21);border-radius:1.45rem;overflow:hidden;box-shadow:none}
+#screenView .stack20{grid-gap:0;grid-template-rows:1fr}
+#screenView .stack20 .card{background:none;box-shadow:none;border-radius:0}
+#screenView .stack20 .show20{border-top:1px solid var(--rule21)}
+#screenView .panMini .panArt,#screenView .panMini:before{display:none}
+#screenView .panMini .miniDisc21{left:2%;top:5%;height:90%;right:auto;background:none}
+#screenView .panMini .flowName{left:49%;width:47%;top:24%}
+#screenView .panMini .flowName strong{font-size:2rem}
+#screenView .panMini .flowName span{font-size:1.35rem}
+#screenView .panMini .flowSource{top:0;left:49%;height:24%;font-size:1.3rem}
+#screenView .panMini #progress{left:49%;width:45%;top:65%}
+#screenView .panMini .flowKeys{left:47%;right:4%;height:32%;width:auto;justify-content:space-between}
+#screenView .panMini .flowKeys button{width:3.95rem;height:3.95rem}
+#screenView[data-layout="静界"] .clock21{left:50%;top:4rem;transform:translateX(-50%);text-align:center}
+#screenView[data-layout="静界"] .clock21:before{display:none}
+#screenView[data-layout="静界"] #clock{font-size:9rem;font-weight:320}
+#screenView[data-layout="静界"] .date21{display:flex;justify-content:center;grid-gap:1rem;font-size:1.9rem}
+#screenView[data-layout="静界"][data-screen=""] .main20{background:var(--surface21);border-radius:2rem;grid-gap:0;grid-template-columns:39fr 28fr 33fr;box-shadow:0 1rem 3rem #001f3026}
+#screenView[data-layout="静界"] .main20 :-webkit-any(.panMini,.stack20,.auto20){background:none;border-radius:0}
+#screenView[data-layout="静界"] .stack20{border-inline:1px solid var(--rule21)}
+#screenView[data-layout="云端"]:not(.photo21){background:linear-gradient(90deg,transparent,#eee9df 86%),url(peak.jpg) -12rem center/100% 100%}
+#screenView.night[data-layout="云端"]:not(.photo21){background:linear-gradient(90deg,transparent,#142238 86%),url(moon.jpg) -12rem center/100% 100%}
+#screenView[data-layout="云端"] .main20{display:contents}
+#screenView[data-layout="云端"] .main20 :-webkit-any(.panMini,.auto20,.stack20){position:absolute;z-index:2}
+#screenView[data-layout="云端"] .panMini{right:3rem;top:5.5rem;width:38rem;height:17.3rem;--tint:#96521b}
+#screenView.night[data-layout="云端"] .panMini{--tint:#ffca89}
+#screenView[data-layout="云端"] .auto20{right:3rem;top:24.2rem;width:38rem;height:17.3rem}
+#screenView[data-layout="云端"] .stack20{left:3rem;bottom:8.5rem;width:54.5rem;height:8.7rem;display:flex}
+#screenView[data-layout="云端"] .nav20{display:flex;align-items:center;width:100%;padding:0 1.4rem}
+#screenView[data-layout="云端"] .map20{width:42%}
+#screenView[data-layout="云端"] .trip20{width:58%;height:5rem}
+#screenView[data-layout="云端"] .show20{width:24%;padding:0 .8rem;border:0;border-left:1px solid var(--rule21);font-size:1.5rem}
+#screenView[data-layout="云端"] :-webkit-any(.map20,.show20) svg:last-child{display:none}
+#screenView[data-layout="云端"] .forecast{left:4rem;right:auto;top:23rem;color:white;text-shadow:0 1px 5px #000}
+#screenView[data-layout="云端"] .clock21{top:5rem}
+#screenView[data-layout="云端"] .nav20{flex-direction:row;grid-gap:.55rem}
+#screenView[data-layout="云端"] .map20{font-size:1.55rem}
+#screenView[data-layout="云端"] .trip20 button{padding:0 .35rem;font-size:1.35rem}
+#screenView[data-layout="云端"] .trip20 span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#screenView[data-layout="云端"]:not(.night):not(.photo21) .forecast{color:#11263a;text-shadow:0 0 5px white}
+#screenView.ocean20:not(.night):not(.photo21)[data-layout="静界"] :-webkit-any(.clock21,.forecast,header,header button,#clock,.date21 span,.date21 sup,#outside,#city18){color:#19364c!important;text-shadow:none}
+/* VV5 Android 9 WebView: explicit bounds for absolute children and button contents. */
+#screenView .panMini .miniDisc21{width:15.66rem;height:15.66rem;top:50%;transform:translateY(-50%)}
+#screenView .record21 #flowStack{left:72%;top:50%;right:auto;bottom:auto}
+#screenView .record21.hasWords #flowStack{left:23%;top:52%}
+#screenView #flowStack canvas,#screenView .miniDisc21 canvas,#screenView #vinyl21 img,#screenView .panMini .panOpen,#screenView .vvModel svg{left:0;top:0}
+#screenView #vinyl21{position:absolute;top:18.5%;left:18.5%;width:63%;height:63%}
+#screenView #vinyl21.small img{top:27%;left:27%}
+#screenView #vinyl21:empty:after,#screenView #vinyl21.small:after{top:48%;left:48%;bottom:48%;right:48%}
+#screenView .auto20 .vvModel{width:7.65rem;height:15.2rem;top:6%;right:.9rem}
+#screenView .carPad .vvModel{width:16.6rem;height:33rem}
+#screenView .record21 .flowKeys button+button{margin-left:3rem}
+#screenView .record21 .flowKeys{grid-gap:0;gap:0}
+#screenView .record21 .flowTime span{margin:0 .7rem}
+#screenView.carLayout button.forecast{display:block;height:8rem;width:29rem;padding:0}
+#screenView .forecast #sky20,#screenView .forecast #outside,#screenView .forecast #city18{position:absolute;display:block;left:8.5rem;right:0;top:1.35rem;height:2.7rem;text-align:left}
+#screenView .forecast #city18{top:4.05rem}
+#screenView .forecast #sky20{top:0;left:0;width:8rem;height:8rem}
+#screenView.carLayout[data-layout="云端"] button.forecast{top:22.5rem;left:3rem;background:#11223899;color:white;text-shadow:none}
+#screenView.carLayout[data-layout="云端"] .clock21{text-shadow:0 .08rem .4rem #fff}
+#screenView.carLayout.night[data-layout="云端"] .clock21{ text-shadow:0 .08rem .4rem #000}
+
+.spaceTitle{font-size:1.6rem;margin:.6rem 0 .8rem;font-weight:550}
+.styleRow{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem}
+#screenView .stylePick{font-size:1.7rem;border-radius:1rem;height:5.6rem;color:white;background:linear-gradient(90deg,#001a32d9,#001a3222),url(peak.jpg) center/cover}
+#screenView .glass{background-image:linear-gradient(90deg,#001a32ce,transparent),url(glass-day.png)}
+#screenView.night .classic{background-image:linear-gradient(90deg,#001a32ce,transparent),url(moon.jpg)}
+#screenView.night .glass{background-image:linear-gradient(90deg,#001a32ce,transparent),url(glass-night.png)}
+#screenView .race{background:linear-gradient(130deg,#160910,#972224);opacity:.55}
+#screenView .selectedStyle{box-shadow:inset 0 0 0 .32rem #19c6bb}
+#screenView.crystal{
+ --wave:url(glass-day.png);--pane:linear-gradient(135deg,#ffffffbf,#f5fcff85 54%,#dbf4ffb8);
+ --edge:inset 0 1.5px 1px #fff,inset 1px 0 1px #ffffffee,inset -1px -1px 2px #ffffffc9,inset 0 -4px 9px #69b3cd26,0 .6rem 1.5rem #25496122;
+ --accent:#006884;--fg:#102d47;--wash:#ffffff52
+}
+#screenView.crystal.night{--wave:url(glass-night.png);--pane:linear-gradient(135deg,#36577c96,#071734ae 55%,#13284c96);--accent:#89edff;--fg:#eaf7ff;--wash:#9adfff20;--edge:inset 0 1px 1px #e8fbff96,inset 1px 0 1px #b5eaff42,inset -1px -1px 1px #8ccaff45,inset 0 -3px 10px #75dfff14,0 .5rem 1.5rem #01082533}
+#screenView.crystal[data-screen=""]:not(.photo21){background:var(--wave) center/cover!important}
+#screenView.crystal[data-screen=""] .main20{--surface21:var(--pane)!important}
+#screenView.crystal[data-screen=""] .main20 .panMini,#screenView.crystal[data-layout="静界"] .main20,#screenView.crystal[data-screen=""] footer,#screenView.crystal[data-screen=""] .main20 .auto20,#screenView.crystal[data-layout="静界"] .main20,#screenView.crystal[data-screen=""] footer,#screenView.crystal[data-screen=""] .main20 .stack20,#screenView.crystal[data-layout="静界"] .main20,#screenView.crystal[data-screen=""] footer{box-shadow:var(--edge);color:var(--fg);border:none;border-radius:2rem}
+#screenView.crystal[data-layout="静界"] .main20 .panMini,#screenView.crystal[data-layout="静界"] .main20 .auto20,#screenView.crystal[data-layout="静界"] .main20 .stack20{box-shadow:none;border-radius:0}
+#screenView.crystal[data-layout="静界"] .stack20{border-inline:1px solid var(--rule21)}
+#screenView.crystal[data-screen=""] footer{background:var(--pane);left:3rem;right:3rem;width:auto;bottom:.85rem;height:6.3rem;border-radius:3.2rem}
+#screenView.crystal[data-screen=""] .panMini{--tint:var(--accent)}
+#screenView.crystal .trip20 button{background:var(--wash);box-shadow:inset 0 1px 1px #ffffff55;border-radius:2rem}
+#screenView.crystal .flowName>*{text-shadow:none}
+#screenView.crystal .panMini #vinyl21{box-shadow:0 0 0 .18rem #ffffff68,0 .35rem 1rem #0519324d}
+#screenView.crystal .clock21,#screenView.crystal .forecast{color:var(--fg)}
+#screenView.crystal .clock21:before{display:none}
+#screenView.crystal[data-screen=""] footer{transform:none!important;width:94rem}
+#screenView.crystal[data-layout="雪境"] .main20 .auto20{box-shadow:var(--edge)}
+#screenView.crystal[data-screen="设置"]{background:linear-gradient(#edf6fbd9,#eef8fbd6),var(--wave) center/cover}
+#screenView.crystal.night[data-screen="设置"]{background:linear-gradient(#081329cc,#07192bcc),var(--wave) center/cover}
+.crystal .look0{--preview:url(theme-cards/g0day.png)}
+.crystal .look1{--preview:url(theme-cards/g1day.png)}
+.crystal .look2{--preview:url(theme-cards/g2day.png)}
+.crystal.night .look0{--preview:url(theme-cards/g0night.png)}
+.crystal.night .look1{--preview:url(theme-cards/g1night.png)}
+.crystal.night .look2{--preview:url(theme-cards/g2night.png)}

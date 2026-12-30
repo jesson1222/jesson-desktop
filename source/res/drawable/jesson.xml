@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="96"
+    android:viewportHeight="96">
+    <!-- 深蓝黑圆角底座 -->
+    <path
+        android:fillColor="#060E1F"
+        android:pathData="M24,2 H72 Q94,2 94,24 V72 Q94,94 72,94 H24 Q2,94 2,72 V24 Q2,2 24,2 Z" />
+    <!-- 顶部微光面 -->
+    <path
+        android:fillColor="#0C1F3D"
+        android:pathData="M24,4 H72 Q92,4 92,24 V44 Q64,34 48,40 Q24,48 4,42 V24 Q4,4 24,4 Z" />
+    <!-- 外圈青蓝描边 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1D5C82"
+        android:strokeWidth="2.4"
+        android:pathData="M24,3.5 H72 Q92.5,3.5 92.5,24 V72 Q92.5,92.5 72,92.5 H24 Q3.5,92.5 3.5,72 V24 Q3.5,3.5 24,3.5 Z" />
+    <!-- 地平线科技弧光 -->
+    <path
+        android:fillColor="#0E3454"
+        android:pathData="M14,76 Q48,66 82,76 Q48,73 14,76 Z" />
+    <!-- 电光紫高光切角点缀 -->
+    <path
+        android:fillColor="#8B6BFF"
+        android:pathData="M24,22 H40 L35,30 H24 Z" />
+    <!-- 霓虹青几何字母 J 主体 -->
+    <path
+        android:fillColor="#22E5FF"
+        android:pathData="M43,22 H72 L67,31 H59 V56 Q59,74 41,74 Q26,74 21,62 L30,57 Q33,64 41,64 Q49,64 49,55 V31 H38 Z" />
+    <!-- 冰白高光内棱 -->
+    <path
+        android:fillColor="#D9FAFF"
+        android:pathData="M53,31 H56 V55 Q56,62 50,65 Q53,61 53,55 Z" />
+    <!-- 右上能量圆点 -->
+    <path
+        android:fillColor="#22E5FF"
+        android:pathData="M71,44 a4,4 0,1 1,8 0 a4,4 0,1 1,-8 0 Z" />
+</vector>

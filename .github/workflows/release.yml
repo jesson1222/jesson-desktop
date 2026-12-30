@@ -1,0 +1,65 @@
+name: Build and Release Jesson Desktop
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Ensure Android SDK Platform 34 & Build-Tools 34.0.0
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if [ ! -f "$SDK/platforms/android-34/android.jar" ] || [ ! -x "$SDK/build-tools/34.0.0/aapt" ]; then
+            yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platforms;android-34" "build-tools;34.0.0"
+          fi
+
+      - name: Restore Release Signing Keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "${RUNNER_TEMP}/release.jks"
+            echo "KEYSTORE_PATH=${RUNNER_TEMP}/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::未配置 KEYSTORE_B64，将使用临时测试密钥（可能导致无法覆盖旧版安装）"
+          fi
+
+      - name: Build & Sign APK
+        run: |
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
+            export RELEASE_TAG="${GITHUB_REF_NAME}"
+          fi
+          chmod +x tools/build-mac.sh
+          bash tools/build-mac.sh com.jesson.desktop
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="$(python3 -c 'import json; print(json.load(open("dist/latest.json"))["tag"])')"
+          NOTES="$(python3 -c 'import json; print(json.load(open("dist/latest.json"))["notes"])')"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/Jesson-desktop.apk dist/latest.json --clobber
+            gh release edit "$TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" dist/Jesson-desktop.apk dist/latest.json \
+              --title "Jesson桌面 $TAG" \
+              --notes "$NOTES"
+          fi

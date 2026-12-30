@@ -1,0 +1,41 @@
+main .panel.cabin16{padding:0 3.6rem;background:linear-gradient(125deg,#edf4fa,#f9fbfd 68%,#edf4f8);--ink:#007780;--muted:#53697e;--pane:#ffffffda;--line:#1d566117;--chip:#deefef;overflow:hidden}
+main.night .panel.cabin16{background:radial-gradient(ellipse at 80% 0%,#1a3044,transparent 70%),#101a27;--ink:#60e2d8;--muted:#aec1d5;--pane:#203144bf;--line:#c6e6ff21;--chip:#183e47}
+.cabin16 .bar16,.under16,.keyBar16,.save16{display:flex;align-items:center}
+.cabin16 .bar16{height:7.6rem;border-bottom:1px solid var(--line)}
+main .cabin16 button{height:5.3rem;min-width:5rem;padding:0 1.6rem;font-size:1.63rem;font-weight:540;white-space:nowrap}
+main .cabin16 .bar16 button{font-size:1.8rem}
+.cabin16 .bar16 span{margin-left:auto;color:var(--muted);font-size:1.32rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.cabin16 .bar16 button:nth-last-child(2){color:var(--ink);font-size:1.5rem}
+.cabin16 button.focus16{background:var(--chip);color:var(--ink)}
+.cabin16 .read16,.cabin16 .sum16,.cabin16 .keys16{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:1.35rem}
+.cabin16 .read16{margin:2rem 0 .5rem;height:24.6rem}
+.cabin16 .read16>div,.sum16>div,.save16,.cabin16 .keys16 button{background:var(--pane);border-radius:1.55rem;border:1px solid var(--line);padding:1.9rem 2rem;box-shadow:0 .65rem 1.65rem #14374e06}
+.cabin16 .read16>div,.sum16>div{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.cabin16 .read16 span,.sum16 span,.under16 span,.keyBar16 span,.save16 p{font-size:1.55rem;color:var(--muted)}
+.cabin16 .read16 strong,.sum16 b{display:flex;align-items:center;font-size:2.35rem;min-width:0;line-height:1.4;margin-top:.7rem;font-weight:560;font-variant-numeric:tabular-nums}
+.cabin16 .read16 strong b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:570}
+.cabin16 #cycleIcon16 svg{width:3.25rem;height:3.25rem;color:var(--ink);margin-right:.7rem}
+.cabin16 .read16>div:first-child strong,.cabin16 .read16>div:nth-child(2) strong{color:var(--ink)}
+.cabin16 .under16{height:8rem}
+.cabin16 .under16 span,.keyBar16 span{margin-right:auto;max-width:55rem}
+.cabin16 .under16 button{margin-left:.85rem;background:var(--pane);border:1px solid var(--line)}
+main .cabin16 button.accent16{background:var(--ink);color:var(--paper);border:0;padding:0 2rem}
+.cabin16 .keyBar16{height:7.5rem}
+.cabin16 .keyBar16 span{margin-left:auto;margin-right:0;font-size:1.48rem}
+.cabin16 .keys16{height:19rem}
+main .cabin16 .keys16 button{min-width:0;padding:0 .7rem;height:8.8rem;background:var(--pane);font-weight:500}
+.keys16 button b,.keys16 button small{display:block;font-size:1.56rem;font-weight:560}
+.keys16 button small{color:var(--muted);margin-top:.65rem;font-size:1.32rem;font-weight:440}
+main .keys16 button.armed16{background:var(--chip);box-shadow:inset 0 0 0 .2rem var(--ink)}
+main .keys16 button.ok16 small{color:var(--ink)}
+main .keys16 button.clear16{color:var(--muted);background:none}
+main .cabin16 .sum16{grid-template-columns:repeat(3,minmax(0,1fr));margin:2.5rem 0 1.5rem}
+.sum16>div{height:13rem;padding:2.4rem}
+.sum16 b{font-size:3.3rem;color:var(--ink)}
+.cabin16 .save16{height:13rem;justify-content:space-between;padding:2.4rem}
+.save16 b{font-size:2rem}
+.save16 p{margin:.6rem 0 0;font-size:1.42rem}
+main button.selected16:focus{outline:.28rem solid #0dbeb1;outline-offset:-.32rem;background-color:#32c8c52b}
+main.night button.selected16:focus{outline-color:#74fff3}
+main .cabin16 button:active{filter:brightness(.92)}
+

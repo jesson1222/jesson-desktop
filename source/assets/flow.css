@@ -1,0 +1,47 @@
+.flow{position:absolute;inset:0 0 6.6rem;color:#fafafa;background:#090c12;overflow:hidden;text-align:center;--tint:#fff;--hair:#ffffff38}
+#flowLight{position:absolute;inset:0;background:#62748b;opacity:.42;mask-image:radial-gradient(ellipse 74% 70% at 50% 22%,black,transparent);-webkit-mask-image:radial-gradient(ellipse 74% 70% at 50% 22%,black,transparent)}
+.flow button{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:inherit;border:none;padding:0;width:5rem;height:5rem;border-radius:50%}
+.flow button:active{background:#ffffff20}
+.flowTop,.flowKeys,.flowTime{display:flex;align-items:center;position:absolute;justify-content:center;left:0;right:0}
+.flowTop{top:.45rem;padding:0 1.8rem;z-index:5;pointer-events:none}
+.flowTop button{pointer-events:auto}
+.flowTop div{flex:1}
+.flow .flowSource{width:5.5rem}
+.flowSource svg+svg{width:1.2rem;transform:rotate(90deg)}
+#flowStack{position:absolute;top:2.3rem;height:20.5rem;width:100%;touch-action:none}
+.flow button.flowCover{position:absolute;left:50%;margin-left:-10.25rem;width:20.5rem;height:20.5rem;border-radius:1rem;overflow:hidden;background:linear-gradient(150deg,#546576,#131721);box-shadow:0 1.3rem 2.2rem #0008;flex-direction:column;grid-gap:1rem}
+.flowCover img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.flowCover:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .09rem #ffffff38}
+.flowName{position:absolute;top:24rem;width:100%}
+.flowName>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:auto;max-width:78%}
+.flowName strong{font-size:2.55rem;line-height:3.4rem;letter-spacing:.08rem}
+.flowName span{color:#c2c6cd;font-size:1.48rem;line-height:2.5rem}
+.flowTime{top:30.5rem;grid-gap:1.4rem;height:3rem;font-size:1.22rem;font-variant-numeric:tabular-nums;color:#ced1d5}
+.flowTime span{width:5rem}
+.flow .seek{appearance:none;-webkit-appearance:none;background:none;width:44rem;height:3rem;margin:0}
+.flowKeys{top:34.3rem;grid-gap:5.5rem}
+.flowKeys button{width:6rem;height:6rem}
+.flowKeys svg{width:2.65rem;height:2.65rem}
+.flowKeys button:nth-child(2){background:#f3f6fa;color:#10151d}
+.flowKeys button:nth-child(2):active{opacity:.75}
+.flowShade,.flowDrawer{position:absolute;inset:0;background:#0007;z-index:9}
+.flowDrawer{left:auto;width:40rem;background:#141922;text-align:left;padding:1rem 2rem}
+.flowList{position:relative;height:calc(100% - 5rem);overflow:auto}
+.flow .flowList button{display:flex;width:100%;height:6rem;justify-content:space-between;border-radius:.7rem;text-align:left;padding:0 1.4rem;grid-gap:1rem;font-size:1.6rem}
+.flowList button span,.flowList small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flowList small{display:block;opacity:.7;margin-top:.3rem}
+.flowList .current{color:#84e4d6;background:#ffffff0c}
+.flowList #words{line-height:2;text-align:center;padding-top:5rem}
+.flowList .lineSide{opacity:.55}
+.flowList .sharedText{white-space:pre-line}
+#screenView .flow~footer{background:#0e1219;border-top:1px solid #ffffff12;border-radius:0}
+#screenView .flow~footer button{color:#c3cedc}
+#screenView .flow~footer button *{color:inherit}
+.flow{left:0;top:0;right:0;bottom:6.6rem}
+#flowLight,.flowShade,.flowDrawer,.flowCover:after{top:0;bottom:0;right:0}
+#flowLight,.flowShade,.flowCover:after{left:0}
+.flow .flowList .sources14{display:block;padding:0}
+.flow .sources14 button{justify-content:flex-start}
+.flow .sources14 button svg{color:#c3cedc}
+.flow .sources14 button svg:last-child{margin-left:auto}
+.flowCover span{max-width:85%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

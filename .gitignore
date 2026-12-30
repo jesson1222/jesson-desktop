@@ -1,0 +1,9 @@
+dist/
+APK/
+*.apk
+*.jks
+*.keystore
+*.log
+*.zip
+.DS_Store
+tmp/

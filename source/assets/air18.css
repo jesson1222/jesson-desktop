@@ -1,0 +1,231 @@
+main.carLayout footer,main.carLayout.night footer{width:96rem;max-width:98%;background:var(--paper);border-radius:1.6rem 1.6rem 0 0;padding:0 1rem;box-shadow:0 -1px 0 #94b1c520}
+main.carLayout footer>button{flex:1 1 0;min-width:0}
+main.carLayout .forecast{flex-direction:column;align-items:center;height:auto;min-height:4.6rem;padding:.8rem 1.15rem;width:auto;max-width:28rem}
+#city18{display:block;font-size:1.23rem;opacity:.86;margin-top:.23rem;line-height:1.35}
+#city18:empty{display:none}
+main .cabin16 .road18{display:grid;grid-gap:1.2rem;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));height:24.8rem;margin:1.8rem 0 .45rem}
+.road18>div{position:relative;inset:auto;top:auto;left:auto;display:flex;flex-direction:column;align-items:stretch;justify-content:center;background:var(--pane);border:1px solid var(--line);border-radius:1.7rem;padding:1.25rem 1.6rem;width:auto;height:auto;margin:0;overflow:hidden}
+.road18 span{font-size:1.52rem;color:var(--muted);font-weight:500}
+.road18 b{font-size:2.55rem;font-weight:580;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main .cabin16 .road18{grid-template-columns:1.2fr 1fr 1fr 1fr}
+.road18 b{margin-top:.75rem;font-size:2.05rem}
+.road18>div:first-child{background:linear-gradient(115deg,#086c75,#178c88);color:white}
+.road18>div:first-child span{color:#c4fff1}
+.road18>div:first-child b{font-size:2.6rem;z-index:1}
+.ridge18,.ridge18 svg{position:absolute;width:100%;height:6rem;bottom:0;left:0}
+.ridge18 svg{stroke:none}
+.drag19{position:fixed;z-index:99999;pointer-events:none;transform:translateX(-50%);padding:1rem 2rem;border-radius:1.3rem;background:#102838;color:#fff;font-size:2.45rem;font-weight:550;box-shadow:0 .6rem 2rem #10283838;white-space:nowrap}
+.drag19 small{display:block;color:#86e5de;font-size:1.3rem;text-align:center;margin-bottom:.25rem}
+
+main.carLayout footer .deck18{display:flex;align-items:center;flex:0 0 40rem;height:5.7rem;width:40rem;border-radius:1.6rem;background:#7895ac16;margin:0 .7rem}
+main.carLayout footer .deck18 button{position:relative;flex:1 1 0;height:100%;padding:0;min-width:0;font-size:2.25rem;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap;touch-action:none}
+.deck18 button *{pointer-events:none}
+main.carLayout footer .deck18 .fan18{color:#08797d;background:#00939b13;border-radius:1.5rem}
+main.carLayout.night footer .deck18 .fan18{color:#68decf}
+.fan18 b{font-weight:550;margin-left:.45rem}
+main.carLayout footer .deck18 .fan18 svg{width:2.1rem;height:2.1rem}
+.deck18 button:before,.deck18 button:after{content:"";position:absolute;width:.46rem;height:.46rem;border:solid currentColor;border-width:0 .115rem .115rem 0;opacity:.46}
+.zone18:before{top:.62rem;transform:rotate(225deg)}
+.zone18:after{bottom:.62rem;transform:rotate(45deg)}
+.fan18:before{left:1.2rem;transform:rotate(135deg)}
+.fan18:after{right:1.2rem;transform:rotate(-45deg)}
+main.carLayout .air-shell.panel.cabin16{padding:0 2.8rem}
+main.carLayout .air-shell .bar16{height:5.1rem;border:none}
+main.carLayout .air-shell .bar16 strong{font-size:1.86rem;font-weight:590}
+main.carLayout .air-shell .bar16 button{height:4.8rem}
+#cab21 button,#cab21 select,#cab21 input{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#cab21 button{min-width:0;height:auto;display:flex;align-items:center;justify-content:center;grid-gap:.6em;padding:0;transition:background .2s,box-shadow .2s}
+#cab21 button:disabled{opacity:.4;cursor:default}
+#cab21 button:focus-visible{outline:2px solid #46bbff}
+#cab21 button:active{filter:brightness(1.15)}
+#cab21 svg{display:block;width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+
+#cab21{--ink:#f1f7ff;--sub:#b4c6d7;--line:#e1edff21;--panel:#ffffff0c;--accent:#67f2b6;position:relative;font-size:1.44rem;width:100%;height:100%;border-radius:2rem;padding:0 3rem 2.6rem;overflow:hidden;color:var(--ink);background:radial-gradient(ellipse at 50% -45%,#345774,transparent 67%),linear-gradient(120deg,#162537,#101b2b);user-select:none;box-shadow:0 18px 60px #0003}
+
+#cab21.day{--ink:#122f47;--sub:#446178;--panel:#ffffff8c;--line:#23466520;--accent:#006959;background:linear-gradient(153deg,#e0eef7,#fafaf7)}
+
+#cab21 header,#cab21 .airrow,#cab21 nav,#cab21 .bar,#cab21 footer{display:flex;align-items:center;justify-content:space-between}
+#cab21 header{height:7rem}
+#cab21 h1,#cab21 h2,#cab21 p{margin:0}
+#cab21 h1{font-size:1.95rem;font-weight:580;letter-spacing:.06em;display:flex;align-items:center;grid-gap:1rem}
+#cab21 h1 svg{color:var(--accent)}
+#cab21 small{font-size:1.24rem;color:var(--sub)}
+#cab21 nav{grid-gap:.9rem}
+#cab21 nav button,#cab21 .soft{padding:0 1.45rem;background:var(--panel);height:3.85rem;border-radius:3rem;font-size:1.32rem}
+#cab21 nav button:hover,#cab21 .soft:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+
+#cab21 #grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,8.7rem);grid-gap:1rem}
+
+#cab21 .scene{isolation:isolate;position:relative;overflow:hidden;text-align:left;display:flex;align-items:flex-start;flex-direction:column;grid-gap:.54rem;padding-left:1.85rem;border-radius:1.42rem;background:linear-gradient(115deg,var(--base),var(--end));box-shadow:inset 0 0 0 1px #ffffff14;color:white}
+
+#cab21 .scene:hover{box-shadow:inset 0 0 0 1px #fff9}
+#cab21 .scene.selected{box-shadow:inset 0 0 0 .19rem var(--tint)}
+#cab21 .scene b{font-size:1.86rem;letter-spacing:.035em;font-weight:550;display:flex;grid-gap:.5em;align-items:center}
+#cab21 .scene small{color:#eef6fff0;font-size:1.22rem}
+#cab21 .scene .art{position:absolute;right:0;bottom:0;height:100%;width:100%;stroke:none;z-index:-1}
+#cab21 .selected b:after{content:"✓";display:grid;place-items:center;width:1.45rem;height:1.45rem;font-size:1rem;background:var(--tint);color:#182838;border-radius:100%}
+
+#cab21 .scene .glyph{position:absolute;right:2.1rem;top:1.65rem;color:var(--tint);width:3.45rem;height:3.45rem;stroke-width:1.4}
+
+
+#cab21 #sheet{position:absolute;inset:0;z-index:4;background:inherit;background-color:#152537;padding:0 3rem}
+#cab21 #sheet[hidden],#cab21 section[hidden]{display:none}
+#cab21.day #sheet{background:#e8f2f6}
+#cab21 #edit{padding:1rem 4rem}
+#cab21 #edit .airrow{grid-gap:1em;margin:1.75rem 0}
+#cab21 #edit input,#cab21 #edit select{background:var(--panel);padding:.8em;border-radius:1em;border:1px solid var(--line)}
+#cab21 option{color:#132537}
+#cab21 #opts{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:1rem;margin-bottom:1.5em}
+#cab21 #opts label{background:var(--panel);padding:1.3rem;cursor:pointer;border-radius:1em}
+#cab21 #opts input{accent-color:#0fa7a4;width:1.2em;height:1.2em}
+#cab21 #opts small{display:block;padding-left:2em}
+#cab21 #edit .airrow button{max-width:20rem}
+
+
+#cab21{padding:0 2.8rem;background:radial-gradient(ellipse at 50% 20%,#233c45,transparent 53%),linear-gradient(160deg,#16222c,#0b111c)}
+
+#cab21 .airtop{height:22.4rem;display:grid;grid-template-columns:26% 48% 26%;align-items:center}
+
+#cab21 .wing{display:flex;align-items:center;height:100%}
+#cab21 .right{flex-direction:row-reverse}
+
+#cab21 .airtrack{width:5rem;height:20rem;display:grid;place-items:center;touch-action:none;cursor:ns-resize}
+
+#cab21 .airtrack i{width:.42rem;height:86%;background:linear-gradient(#ff8657,#f4cebf 36%,#d3e7fb 60%,#40b6ff);border-radius:1em;position:relative}
+
+#cab21 .airtrack span{position:absolute;left:50%;transform:translate(-50%,-50%);width:2.45rem;height:.8rem;border-radius:1em;background:white;box-shadow:0 1px 8px #122b4277}
+
+#cab21 .pair{flex:1;text-align:center}
+#cab21 .airtemp{font-size:5.3rem;letter-spacing:-.065em;font-weight:430;font-variant-numeric:tabular-nums;line-height:1.3;margin:0 0 1.25rem;touch-action:none;cursor:ns-resize}
+
+#cab21 .pair .airrow{justify-content:center;grid-gap:.85rem}
+#cab21 .pair button{flex-direction:column;width:7.7rem;height:7.55rem;background:var(--well);border-radius:1.55rem;grid-gap:.65rem;color:var(--sub)}
+
+#cab21 .pair svg{height:3.85rem;width:4.65rem;stroke-width:2.5}
+
+#cab21 .level{display:flex;grid-gap:.32rem}
+#cab21 .level i{width:1.18rem;height:.38rem;border-radius:.3em;background:var(--dim)}
+#cab21 .level i.on{background:currentColor}
+
+#cab21{--dim:#51606d;--well:#0c151f;--cold:#63cdff;--hot:#ffa16c}
+
+#cab21.day{--dim:#b3c2cb;--well:#dce6ee;--cold:#037bbf;--hot:#ce5023}
+
+#cab21 .pair .enabled{color:var(--hot);background:#efa06d21}
+
+#cab21 .pair .cool.enabled{color:var(--cold);background:#46baf624}
+
+#cab21 #flowbody{position:relative;width:100%;height:16.7rem}
+
+#cab21 #flowbody>svg{width:100%;height:100%;stroke:none}
+
+#cab21 #flowbody button{position:absolute;left:0;width:71%;height:33.33%;border-radius:5em}
+
+#cab21 #flowbody button:hover{background:#8ad4f509}
+
+#cab21 #flowbody g.off{color:var(--dim)}
+#cab21 #flowbody g.on{color:var(--accent)}
+
+#cab21 #flowbody .off .beam{opacity:0}
+#cab21 #flowbody g .beam{transition:opacity .22s}
+
+#cab21 #fanrow{display:flex;align-items:center;justify-content:center;grid-gap:1rem}
+
+#cab21 #fanrow button{width:4rem;height:4rem}
+#cab21 #fanrow svg{width:2.15rem;height:2.15rem}
+#cab21 #fanrow #plus svg{width:2.85rem;height:2.85rem}
+
+#cab21 #rail{width:27rem;display:flex;align-items:center;height:4rem;grid-gap:.58rem;cursor:ew-resize;touch-action:none}
+
+#cab21 #rail i{height:1.15rem;flex:1;background:var(--dim);border-radius:.23rem;transform:skew(-17deg)}
+#cab21 #rail i.on{background:var(--accent)}
+#cab21 #fan{font-size:1.9rem;min-width:1ch}
+
+#cab21 #strip{height:7.35rem;display:flex;align-items:center;grid-gap:.9rem;justify-content:center;padding-bottom:.75rem}
+
+#cab21 #strip button{background:var(--well);border-radius:3em;height:4.5rem;flex:1;font-size:1.5rem;font-weight:550}
+
+#cab21 #strip svg{width:2.5rem;height:2.5rem}
+
+#cab21 #strip .on,#cab21 #edit .on{background:var(--accent);color:#0c3126}
+
+#cab21.day #strip .on,#cab21.day #edit .on{color:#fff}
+
+#cab21 #strip .tool{flex:.62;background:none;color:var(--sub)}
+
+#cab21 #strip .tool svg{width:1.98rem}
+
+#cab21 #strip button:hover,#cab21 .pair button:hover{box-shadow:inset 0 0 0 1px var(--sub)}
+
+#cab21 .scene small{letter-spacing:.16em;font-size:1.03rem;font-weight:500;color:var(--tint)}
+
+#cab21 .scene .glyph{top:2.25rem;width:3.8rem;height:3.8rem}
+
+#cab21 .scene.selected{box-shadow:inset 0 0 0 .2rem #67f2b6}
+
+#cab21 .scene.selected b:after{background:#67f2b6}
+
+#cab21 #sheet{background:#132132}
+#cab21 #edit .on{padding:.4em}
+#cab21 #sheet header{display:flex;justify-content:space-between}
+
+#cab21 #strip button,#cab21 .pair button{transition:none}
+
+#cab21.day #strip button:not(.on):not(.tool){background:#d9e5ec}
+
+#cab21 #fanrow svg,#cab21 .cool svg path[transform]{fill:currentColor;stroke-width:.8}
+
+#cab21 #flowbody button:nth-of-type(1){width:69%;height:24%}
+
+#cab21 #flowbody button:nth-of-type(2){top:24%!important;height:38%}
+
+#cab21 #flowbody button:nth-of-type(3){top:62%!important;height:38%}
+
+
+#cab21{height:37.1rem;padding:0;box-shadow:none;border-radius:0;background:none;font-size:1.4rem;line-height:1.24}
+#cab21.day{background:none}
+#cab21 .airtop{height:16.4rem}
+#cab21 .airtrack{height:16.25rem}
+#cab21 .airtemp{font-size:4.45rem;line-height:1.25;margin:0 0 .7rem;letter-spacing:-.04em}
+#cab21 .pair button{height:6.7rem}
+#cab21 .pair svg{width:4.2rem;height:3.5rem}
+#cab21 #flowbody{height:11.85rem}
+#cab21 #flowbody>svg{margin:auto}
+#cab21 #flowbody button{background:none}
+#cab21 #fanrow{height:4.2rem}
+#cab21 #rail{width:26rem}
+#cab21 #strip{height:6.6rem;padding:.6rem 0 1rem}
+#cab21 #strip button{height:4.8rem}
+#cab21 #grid{grid-template-rows:repeat(2,6.55rem);grid-gap:.95rem}
+#cab21 .scene{grid-gap:.34rem;padding-left:1.8rem}
+#cab21 .scene b{line-height:1.25;font-size:1.77rem}
+#cab21 .scene small{font-size:1.03rem}
+#cab21 .scene .glyph{height:3.26rem;width:3.26rem;top:1.27rem}
+#cab21 .manual21{opacity:.58}
+#cab21 #strip .unknown21{color:var(--sub)}
+#cab21 #strip .unknown21 small{margin-left:-.55rem}
+#cab21 #strip #h.unknown21:after{content:'?';font-size:1.22rem}
+#cab21 #sheet{top:0;bottom:0;left:0;right:0;border-radius:1.6rem;overflow-y:auto}
+#cab21 #sheet header{position:static;padding:0;background:none;display:flex;height:5rem}
+#cab21 #edit{padding:0}
+#cab21 #edit .airrow{margin:.75rem 0}
+#cab21 #edit button,#cab21 #done{height:3.7rem;border-radius:1rem;padding:0 1.4rem;background:var(--well)}
+#cab21 #edit input,#cab21 #edit select{padding:.6rem 1.3rem;min-height:3.6rem;border-radius:1rem}
+#cab21 #edit input[type=checkbox]{min-height:0;margin:0}
+#cab21 #edit #save{background:var(--accent)}
+#cab21 #opts{grid-gap:.75rem;margin:1rem 0}
+#cab21 #opts label{padding:.68rem 1rem;font-size:1.46rem}
+#cab21 #opts label small{padding-left:2rem;font-size:1.23rem}
+#cab21 #editcaption{color:var(--sub);font-size:1.22rem}
+#cab21 #pick{position:absolute;top:0;left:0;width:100%;height:100%;background:#0a131dc0;display:flex;align-items:center;justify-content:center;z-index:5}
+#cab21 #pick[hidden]{display:none}
+#cab21 #pickbox{display:flex;flex-wrap:wrap;justify-content:center;background:var(--well);padding:2rem;border-radius:2rem;max-width:80rem}
+#cab21 #pickbox b{width:100%;text-align:center;margin-bottom:1.4rem}
+#cab21 #pickbox button{height:4.5rem;min-width:11rem;padding:0 1.2rem;margin:0 .4rem;background:var(--panel);border-radius:1rem}
+#cab21 button:active{opacity:.74}
+#cab21 .airtrack,#cab21 .airtemp,#cab21 #rail,.deck18{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#cab21 #flowbody g.on{background:none}
+
+#cab21 .factory236.pending236 .level i{visibility:hidden}
+#cab21 .factory236.pending236 .level{position:relative}
+#cab21 .factory236.pending236 .level:after{content:"—";position:absolute;left:0;right:0;text-align:center;top:50%;transform:translateY(-50%);opacity:.65}

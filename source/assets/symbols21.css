@@ -1,0 +1,39 @@
+
+html body main#screenView .panel.air-shell #cab21 .airtop:before{opacity:.46}
+html body main#screenView.night .panel.air-shell #cab21 .airtop:before{opacity:.46}
+html body main#screenView .panel.air-shell #cab21 .airtop:after{background:none}
+html body main#screenView .panel.air-shell #cab21 #grid{grid-gap:0;background:linear-gradient(120deg,#ffffff88,#ffffff40);border-radius:1.35rem;box-shadow:0 .2rem 2rem #366e9910,inset 0 1px #ffffff88}
+html body main#screenView.night .panel.air-shell #cab21 #grid{background:#ffffff06;box-shadow:inset 0 1px #ffffff12}
+html body main#screenView .panel.air-shell #cab21 #grid .scene{background:transparent;border-radius:1.35rem;color:var(--fg);grid-gap:.8rem;overflow:visible;box-shadow:none}
+html body main#screenView .panel.air-shell #cab21 #grid .scene b{font-size:1.4rem;font-weight:460}
+html body main#screenView .panel.air-shell #cab21 #grid .scene .glyph{stroke-width:1.35;width:2.65rem;height:2.65rem}
+html body main#screenView .panel.air-shell #cab21 #grid .scene.selected{color:var(--m);background:radial-gradient(ellipse 75% 100% at bottom,color-mix(in srgb,var(--light) 30%,transparent),transparent),color-mix(in srgb,var(--light) 8%,transparent)}
+html body main#screenView .panel.air-shell #cab21 #grid .scene.selected:after{content:'';display:block;position:absolute;bottom:0;height:.21rem;left:22%;width:56%;background:linear-gradient(90deg,transparent,var(--m),transparent);box-shadow:0 -.3rem 1.4rem var(--light)}
+html body main#screenView .panel.air-shell #cab21 #strip button.on{background:color-mix(in srgb,var(--m) 14%,transparent);color:var(--m)}
+html body main#screenView .panel.air-shell #cab21 #rail i.on{background:var(--m)}
+#cab21 .breeze{position:absolute;pointer-events:none;width:100%;height:16rem;left:0;top:0;stroke:none;overflow:visible}
+
+main{--detail21:#00898d;--blade21:#bde6e7}
+main.night{--detail21:#69d9d1;--blade21:#345960}
+.sl-icon{pointer-events:none}
+main .sl-icon>g{stroke-width:5.6}
+html body main#screenView .panel.air-shell{--m:#00888a;--light:#84d7d7;--lit:var(--m);--sky:#d7ebef;background:radial-gradient(ellipse 54% 48% at 50% 29%,var(--sky),transparent 95%),linear-gradient(#e7f2fa,#f7fbff)!important}
+html body main#screenView.night .panel.air-shell{--m:#68ddd5;--light:#6ae1da;--sky:#183843;background:radial-gradient(ellipse 57% 41% at 50% 34%,var(--sky),transparent 99%),linear-gradient(175deg,#0e1a28,#19202a 62%,#111c28)!important}
+html body main#screenView .panel.air-shell[data-tone=cold]{--m:#0079b8;--light:#8cdfff;--sky:#b9e5fb}
+html body main#screenView.night .panel.air-shell[data-tone=cold]{--m:#78d9ff;--sky:#123b54}
+html body main#screenView .panel.air-shell[data-tone=warm]{--m:#ac5320;--light:#ffab65;--sky:#ffe2c8}
+html body main#screenView.night .panel.air-shell[data-tone=warm]{--m:#ffbb75;--light:#ff9d4f;--sky:#50392f}
+#cab21{--detail21:currentColor;--blade21:transparent}
+#cab21 .selected,#cab21 .enabled,#cab21 .on,#cab21 #minus,#cab21 #plus{--detail21:var(--m);--blade21:var(--light)}
+#cab21 .breeze{opacity:.74}
+#cab21[data-still] .breeze{opacity:0}
+main .shelfLogo{--detail21:currentColor}
+
+#cab21 .pair .sl-icon{width:3.65rem;height:3.65rem}
+#cab21 .sl-icon>g{stroke-width:5}
+#cab21 .pair .enabled{--detail21:currentColor}
+main .air-shell #cab21 #strip .sl-icon{width:2.7rem;height:2.7rem}
+
+#screenView .photoLine i svg{width:2rem;height:2rem;color:var(--lit)}
+#screenView .sl-icon{--detail21:var(--lit,#00898d)}
+#screenView .panorama .sl-icon,#screenView .panMini .sl-icon,#screenView .shelfLogo .sl-icon,#screenView .flowKeys button:nth-child(2) .sl-icon,#screenView #cab21 .sl-icon,#screenView .map20 svg:first-child,#screenView .show20 svg:first-child{--detail21:currentColor}

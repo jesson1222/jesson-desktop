@@ -1,0 +1,400 @@
+/* RC21 · 琉璃. Geometry in screen rems (100 × 50). */
+#screenView.carLayout.crystal {
+ --base21:#f1f1f4;--fg:#202129;--muted21:#595d69;--hair:#393c501f;
+ --wash:radial-gradient(ellipse at 48% 22%,#fcfcfd,transparent 64%),linear-gradient(155deg,#e8e9f0,#f4f4f7 62%,#e2e5ec);
+ --sheet21:linear-gradient(127deg,#ffffff9e,#ffffff38 44%,#c1c6d12e 72%,#ffffff70);
+ --glint21:inset 0 .1rem .14rem #fffffffa,inset .1rem 0 .16rem #ffffffab,inset -.12rem -.12rem .18rem #ffffffdc,0 .48rem 1.3rem #24243810,0 .12rem .22rem #2125370e;
+ --lens21:linear-gradient(160deg,#ffffffbb,#cbccd3ae 40%,#d5d6dc9e 72%,#ffffffd4);
+ --lip21:inset .06rem .13rem .15rem #fff,inset -.1rem -.13rem .22rem #ffffffeb,inset 0 0 .56rem #83869266,0 .42rem .8rem #1d1f3420,0 .1rem .15rem #282c4324;
+ --paper:#fbfbfd;--soft:#dcdfe86b;--fill21:#ffffffa6;--edge21:#ffffffc4;
+ --accent:#494984!important;--cold21:#1c8ae2;--hot21:#e87423;--blade21:#d0d6e3;--sheetBase:#f4f5f9
+}
+#screenView.carLayout.crystal.night {
+ --base21:#202023;--fg:#f1f0f2;--muted21:#babcC4;--hair:#fffffe23;
+ --wash:radial-gradient(ellipse at 49% 14%,#343438,transparent 63%),linear-gradient(152deg,#232327,#1e1e21 75%,#19191c);
+ --sheet21:linear-gradient(138deg,#ffffff13,#ffffff07 40%,#ffffff0a 68%,#ffffff12);
+ --glint21:inset 0 1px 1px #ffffff40,inset 1px 0 1px #ffffff12,inset -1px -1px 1px #ffffff1f,0 .5rem 1.3rem #0002;
+ --lens21:linear-gradient(152deg,#ffffff3c,#ffffff1d 54%,#ffffff26);
+ --lip21:inset 0 1px 1px #ffffff60,inset -1px -1px 2px #ffffff30,inset 0 0 .72rem #ffffff10,0 .35rem .75rem #0002;
+ --paper:#343539;--soft:#ffffff0c;--fill21:#ffffff12;--edge21:#ffffff26;
+ --accent:#cacafb!important;--cold21:#86caff;--hot21:#ffb879;--blade21:#454854;--sheetBase:#28292e
+}
+#screenView.crystal.carLayout{--sea21:var(--accent);--lit:var(--accent);--tint:var(--accent)!important;--glass21:var(--sheet21);--face21:var(--fill21);--chip21:var(--soft)}
+#screenView.crystal.carLayout:not([data-screen=""]){--dockink:var(--fg);background:var(--wash)!important;color:var(--fg)}
+html body main#screenView.carLayout.crystal .panel{color:var(--fg);background:var(--wash)!important;--lit:var(--accent);--tint:var(--accent);--glass21:var(--sheet21)}
+#screenView.crystal:not([data-screen=""])>footer{background:linear-gradient(180deg,var(--soft),transparent),var(--base21);border-top:1px solid var(--hair)}
+#screenView.crystal>footer:before{opacity:.56;filter:grayscale(1)}
+#screenView.crystal.night>footer:before{opacity:.32}
+#screenView.crystal.carLayout footer>button.selected:after{content:'';position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:7.4rem;height:3.9rem;border-radius:4rem;background:var(--lens21)!important;box-shadow:var(--lip21);z-index:-1;pointer-events:none}
+#screenView.crystal.carLayout footer>button.selected{isolation:isolate;position:relative;color:var(--dockink)!important}
+#screenView.crystal.carLayout footer .deck18 .fan18,#screenView.crystal footer .deck18 b{color:var(--dockink)}
+#screenView.crystal footer .deck18{position:relative}
+#screenView.crystal.carLayout .panel button:not(.tool):not(.panOpen):active,#screenView.crystal.carLayout>footer button:active{opacity:.77;transition:opacity 90ms}
+#screenView.crystal .sl-icon{--detail21:currentColor}
+#screenView.crystal button:focus-visible{outline:2px solid var(--accent);outline-offset:-.22rem}
+
+/* Cabin: at rest only temperature and a three-rem temperature swatch are visible. */
+html body main#screenView.crystal.carLayout .panel.air-shell{
+ --m:var(--fg);--light:var(--fg);--lit:var(--fg);--tint:var(--fg);
+ background:radial-gradient(ellipse 60% 65% at 50% 26%,#fcfcfd,transparent),linear-gradient(165deg,#f0f0f2,#eeeef2)!important
+}
+html body main#screenView.crystal.carLayout.night .panel.air-shell{background:radial-gradient(ellipse 64% 58% at 48% 14%,#37373b,transparent),linear-gradient(#252528,#1e1e21)!important}
+html body main#screenView.crystal .panel.air-shell #cab21 .airtop:before{opacity:.34;filter:grayscale(1) brightness(1.08);mix-blend-mode:multiply}
+html body main#screenView.crystal.night .panel.air-shell #cab21 .airtop:before{opacity:.43;mix-blend-mode:normal;filter:grayscale(1) brightness(.48) contrast(1.65)}
+#screenView.crystal #cab21 .breeze{opacity:.16}
+#screenView.crystal #cab21[data-still] .breeze,#screenView.crystal #cab21.cabOff .breeze{display:none}
+#screenView.crystal #cab21 .pair{position:relative}
+#screenView.crystal #cab21 .pair .airtemp{font-weight:350;font-size:3.82rem;line-height:14rem;color:var(--fg);transition:transform .18s ease}
+#screenView.crystal #cab21 .airtemp:before{display:none}
+#screenView.crystal #cab21 .pair .airtemp:after{content:'';left:50%;transform:translateX(-50%);width:2.8rem;top:10.1rem;height:.32rem;border-radius:2rem;background:rgb(var(--thermal));opacity:.89;transition:opacity .12s}
+#screenView.crystal #cab21 .adjust .airtemp:after{opacity:0}
+#screenView.crystal #cab21 .adjust #lv{transform:translateX(1.8rem)}
+#screenView.crystal #cab21 .adjust #rv{transform:translateX(-1.8rem)}
+.thermLens{pointer-events:none;position:absolute;top:2.8rem;height:10.7rem;width:.88rem;opacity:0;border-radius:2rem;background:linear-gradient(to bottom,var(--soft) var(--tempY),rgb(var(--thermal)) var(--tempY));transition:opacity .15s;box-shadow:inset 0 1px 2px #0001}
+.thermLens.l{left:1.95rem}.thermLens.r{right:1.95rem}
+.adjust .thermLens{opacity:1}
+.thermLens b,#screenView.crystal #rail:after{
+ border-radius:6rem;pointer-events:none;position:absolute;box-sizing:border-box;
+ background:linear-gradient(135deg,#fff8,#fff1 31%,#8892ab26 70%,#ffffff65);
+ box-shadow:inset .1rem .15rem .22rem #fff,inset -.11rem -.12rem .23rem #ffffffc4,inset 0 0 .65rem #8690a553,0 .55rem .96rem #17162a30;
+ border:1px solid #ffffff80;transition:transform .2s cubic-bezier(.17,.9,.35,1.3),opacity .12s
+}
+.thermLens b{left:50%;top:var(--tempY);height:5.9rem;width:3.45rem;transform:translate(-50%,-50%) scale(.42)}
+.thermLens i{position:absolute;left:50%;top:var(--tempY);transform:translateX(-50%);height:min(2.9rem,calc(100% - var(--tempY)));width:1.13rem;background:rgb(var(--thermal));border-radius:.7rem .7rem .4rem .4rem;filter:blur(.06rem)}
+.adjust .thermLens b{transform:translate(-50%,-50%) scale(1)}
+#screenView.crystal #cab21 #rail{position:relative;overflow:visible;cursor:ew-resize}
+#screenView.crystal #cab21 #rail i{height:.5rem;background:#88889395}
+html body main#screenView.crystal .panel.air-shell #cab21 #rail i.on{background:var(--fg)}
+#screenView.crystal #cab21 #rail:after{content:'';left:var(--fanX);top:50%;width:5.85rem;height:3.15rem;transform:translate(-50%,-50%) scale(.44);opacity:0}
+#screenView.crystal #cab21 #rail.adjust:after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#screenView.crystal #cab21 #rail.adjust:before{content:'';position:absolute;left:0;right:0;top:50%;height:.6rem;transform:translateY(-50%);border-radius:2rem;background:linear-gradient(90deg,#818ad9 var(--fanX),#9495a350 var(--fanX))}
+#screenView.crystal #cab21 #rail.adjust i,#screenView.crystal #cab21.cabOff #rail i{opacity:0}
+#screenView.crystal #cab21 #flowbody{display:none}
+#screenView.crystal .air-shell #cab21 #strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding:0 .6rem .85rem;grid-gap:2.64rem;align-items:center;justify-items:center;position:relative;background:none}
+#screenView.crystal #cab21 #strip button:not(.tool){position:static!important;width:100%;height:3.88rem;margin:0;display:flex;justify-content:center;align-items:center;color:var(--fg);font-weight:480;font-size:1.65rem;border:0;border-radius:4rem;box-shadow:none;background:none}
+#screenView.crystal #cab21 #strip button:not(.tool) svg{height:2.64rem;width:2.64rem}
+html body main#screenView.crystal .panel.air-shell #cab21 #strip button:not(.tool)[aria-pressed=true],html body main#screenView.crystal .panel.air-shell #cab21 #grid .scene.selected{color:var(--fg);background:var(--lens21);box-shadow:var(--lip21)}
+#screenView.crystal #cab21.cabOff #strip button:not(#p),#screenView.crystal #cab21.cabOff #fanrow{opacity:.5}
+#screenView.crystal #cab21 #strip button:after,#screenView.crystal #cab21 #grid .scene.selected:after{display:none}
+#screenView.crystal #cab21 .pair .enabled.heat .level i.on{background:var(--hot21)}
+#screenView.crystal #cab21 .pair .enabled.cool .level i.on{background:var(--cold21)}
+#screenView.crystal #cab21 .pair .airrow button,#screenView.crystal #cab21 #fanrow button,#screenView.crystal #cab21 #fanrow{color:var(--fg)}
+#screenView.crystal #cab21 .pair .airrow button svg{height:3rem;width:3rem}
+#screenView.crystal #cab21 .level i{height:.36rem;width:1.26rem;background:#88889270}
+html body main#screenView.crystal .panel.air-shell #cab21 #grid{background:var(--sheet21);box-shadow:var(--glint21);border-radius:1.5rem}
+html body main#screenView.crystal .panel.air-shell #cab21 #grid .scene b{font-size:1.5rem;font-weight:480}
+#screenView.crystal #grid .scene:nth-child(1) svg,#screenView.crystal #grid .scene:nth-child(4) svg{color:var(--cold21)}
+#screenView.crystal #grid .scene:nth-child(2) svg,#screenView.crystal #grid .scene:nth-child(5) svg{color:var(--hot21)}
+/* Keep the rear window and link controls on the same baseline as the vents. */
+#screenView.crystal #cab21 #strip #h{grid-column:auto}
+#screenView.crystal #cab21 #strip .tool{display:none}
+#screenView.crystal #cab21 #grid .scene:not(.selected){background:transparent;color:var(--fg)}
+#screenView.crystal #cab21 #grid .scene .glyph{width:2.8rem;height:2.8rem;stroke-width:4}
+#screenView.crystal #grid .scene:nth-child(4) svg>g>path,#screenView.crystal #grid .scene:nth-child(5) svg>g>path{stroke:var(--fg)}
+#screenView.crystal #cab21 #fanrow svg.sl-icon{fill:none;stroke-width:4.3}
+#screenView.crystal #cab21 #minus svg.sl-icon{width:2.6rem;height:2.6rem}
+#screenView.crystal #cab21 #plus svg.sl-icon{width:3.2rem;height:3.2rem}
+#screenView.crystal .air-shell #cab21 .airtop:after{background:none}
+#screenView.crystal .air-shell #cab21{--ink:var(--fg);--line:var(--hair);--sub:var(--muted21);--well:var(--soft);--panel:var(--fill21);--accent:#54568b}
+#screenView.crystal.night .air-shell #cab21{--accent:#c9caf9}
+html body main#screenView.crystal.carLayout.night .panel.air-shell{--fg:#f1f0f2;--base21:#202023}
+#screenView.crystal #cab21 #sheet,#screenView.crystal #cab21 #pickbox{background:var(--sheet21),var(--sheetBase);box-shadow:var(--glint21);color:var(--fg)}
+#screenView.crystal #cab21 #edit #save{color:var(--base21);background:var(--accent)}
+#screenView.crystal #cab21 #edit select{color:var(--fg);background-color:var(--sheetBase)}
+#screenView.crystal #cab21 #edit input{accent-color:var(--accent)}
+#screenView.crystal #cab21 #strip button.unknown21{color:var(--muted21)}
+#screenView.crystal #cab21.cabOff #strip button:not(#p)[aria-pressed=true]{background:none;box-shadow:none}
+#screenView.crystal #cab21.cabOff .airtemp{opacity:.52}
+#screenView.crystal #cab21 #strip button:not(.tool):active,#screenView.crystal #cab21 #grid .scene:active{background:var(--lens21)}
+#screenView.crystal #cab21 #grid .scene b{max-width:10rem;line-height:1.24}
+#screenView.crystal #cab21 .pair .airtemp{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#screenView.crystal #cab21 .adjust .airtemp{color:var(--fg)}
+#screenView.crystal #cab21 #strip button:focus-visible{outline-offset:0}
+#screenView.crystal #cab21 .airtop .breeze{opacity:.045}
+#screenView.crystal #cab21 .thermLens{background:linear-gradient(to bottom,#87899833 var(--tempY),rgb(var(--thermal)) var(--tempY))}
+#screenView.crystal #cab21 .thermLens b:before{content:'';position:absolute;left:35%;width:30%;height:6%;background:rgb(var(--thermal));border-radius:1rem;top:47%;opacity:.88}
+#screenView.crystal #cab21 .thermLens b,#screenView.crystal #cab21 #rail.adjust:after{backdrop-filter:blur(.05rem) saturate(1.15)}
+
+/* Silver rims and broad, diffuse reflections. Only the home surface samples a full scene. */
+#screenView.crystal.carLayout{--veil21:linear-gradient(115deg,#f4f4f8ef,#f6f6f8e8 53%,#eaebf3d6);--shine21:#ffffff66;--on21:#fff;--tone21:#55588f;--dockink:#22283b}
+#screenView.crystal.carLayout.night{--veil21:linear-gradient(115deg,#202024f7,#232328f4 52%,#202027dd);--shine21:#ffffff10;--on21:#212135;--tone21:#cbcafa;--dockink:#f3f3fc}
+#screenView.crystal.carLayout:not([data-screen=""]){--dockink:var(--fg)}
+html body main#screenView.crystal.carLayout .panel:not(.air-shell){background:var(--veil21),var(--wave) center/cover,var(--base21)!important}
+#screenView.crystal.carLayout .trip20 button{background:var(--shine21);box-shadow:inset 0 1px 1px #fff7,inset 0 -1px 1px var(--edge21);color:var(--fg)}
+#screenView.crystal.carLayout .map20>svg:first-child,#screenView.crystal.carLayout .show20>svg:first-child{background:linear-gradient(145deg,#7dbeff,#4578ec 55%,#4b54a8);box-shadow:inset 0 .1rem .12rem #fff8,inset 0 -.15rem .2rem #1c168225,0 .2rem .5rem #11173614}
+#screenView.crystal.carLayout .show20>svg:first-child{background:linear-gradient(145deg,#ffa274,#ec5a48 55%,#bf3747)}
+#screenView.crystal.carLayout .main20 .auto20{border-radius:2rem!important}
+#screenView.crystal.carLayout[data-layout="静界"] .main20 .auto20{border-radius:0!important}
+#screenView.crystal.carLayout.photo21 .forecast,#screenView.crystal.carLayout.photo21 .clock21{color:#fff;text-shadow:0 .1rem .5rem #0009}
+#screenView.crystal.carLayout:not(.photo21) .forecast{color:var(--fg);text-shadow:none}
+#screenView.crystal.carLayout .main20 .panMini{--ink:var(--fg)}
+#screenView.crystal.carLayout:not(.optical) .main20 .auto20{background:var(--pane);box-shadow:var(--edge)!important}
+#screenView.crystal.carLayout[data-layout="静界"]:not(.optical) .main20 .auto20{background:none;box-shadow:none!important}
+#screenView.crystal.carLayout .main20 .panMini .flowKeys button:nth-child(2),
+#screenView.crystal.carLayout .record21 .flowKeys button:nth-child(2){background:var(--lens21);box-shadow:var(--lip21);color:var(--dockink)}
+#screenView.crystal .main20 .panMini .flowKeys button:nth-child(2){background-color:var(--shine21)}
+#screenView.crystal #liquidBase>[data-glass-host]:last-child{overflow:hidden;box-shadow:none}
+#screenView.crystal #liquidBase>[data-glass-host]:last-child canvas{transform:scale(1.04,1.17)}
+#screenView.crystal.carLayout>footer:before{opacity:1}
+#screenView.crystal.carLayout.night>footer:before{opacity:.51}
+#screenView.crystal.carLayout footer>button.selected:after{top:50%}
+#screenView.crystal.carLayout .panorama.record21{--paper:246,246,251;--ink:var(--fg);--tint:var(--tone21);--ring21:#b1b9f26b;background:radial-gradient(ellipse 48% 75% at 72% 48%,var(--ring21),transparent),var(--veil21),var(--wave) center/cover,var(--base21)}
+#screenView.crystal.carLayout.night .panorama.record21{--paper:36,36,43;--ring21:#6a6d9d52}
+#screenView.crystal.carLayout .record21.hasWords{background-position:center,center,center;background-image:radial-gradient(ellipse 46% 84% at 23% 52%,var(--ring21),transparent),var(--veil21),var(--wave)}
+#screenView.crystal .record21 .flowTop [aria-pressed=true],#screenView.crystal .record21 .flowList .current{background:var(--sheet21);box-shadow:var(--glint21);color:var(--fg)}
+#screenView.crystal .record21 .flowDrawer,#screenView.crystal .sheet{background:var(--sheet21),var(--sheetBase);box-shadow:var(--glint21);color:var(--fg)}
+#screenView.crystal .record21 #vinyl21{box-shadow:0 1.5rem 3.2rem #14162d40,0 0 0 .25rem var(--edge21),0 0 0 .41rem #32324940}
+#screenView.crystal #verse21 button.now{letter-spacing:.015em}
+#screenView.crystal #verse21 button:not(.now){opacity:.64}
+#screenView.crystal.carLayout .record21 .flowKeys{align-items:center}
+#screenView.crystal .record21 .flowTime{font-variant-numeric:tabular-nums}
+#screenView.crystal .record21 .flowShade{background:#09091755;backdrop-filter:blur(.45rem)}
+
+/* Instrument panels share the same edge treatment and depth as the cabin. */
+#screenView.crystal .garageGrid{grid-template-columns:1fr 24rem 1fr;padding:0 1rem;gap:2rem}
+#screenView.crystal .garageGrid .spec21{height:92%;padding:.75rem 2rem;border-radius:2rem}
+#screenView.crystal .garageGrid .carPad{background:radial-gradient(ellipse 49% 60%,var(--shine21),transparent)}
+#screenView.crystal .spec21:last-child svg{color:var(--fg)}
+#screenView.crystal .spec21:last-child>div+div,#screenView.crystal #line21_0{border-color:var(--hair)}
+#screenView.crystal .spec21,#screenView.crystal .wNow,#screenView.crystal .wHours,#screenView.crystal .wDays,
+#screenView.crystal .health21>div:first-child,#screenView.crystal .link20,#screenView.crystal .oem21 button,
+#screenView.crystal #shelfRoot .shelfSide,#screenView.crystal #shelfRoot .shelfShop,
+#screenView.crystal .prefs21 nav .active,#screenView.crystal .prefs21 .seg21 button.active,
+#screenView.crystal #shelfRoot nav .sActive,#screenView.crystal #shelfRoot .sChosen{
+ background:var(--sheet21);box-shadow:var(--glint21);border-color:transparent;color:var(--fg)
+}
+#screenView.crystal .wNow{background:radial-gradient(ellipse at 18% 5%,#97b8fe36,transparent 66%),var(--sheet21)}
+#screenView.crystal .weather21 .wDays i:after{background:linear-gradient(90deg,#719aef,#ada5e0 50%,#f3aa66)}
+#screenView.crystal .prefs21 .seg21,#screenView.crystal #shelfRoot nav,#screenView.crystal #shelfRoot label{background:var(--soft);box-shadow:inset 0 .1rem .2rem #15152312}
+#screenView.crystal .prefs21 nav button.active,#screenView.crystal .prefs21 .seg21 button.active,#screenView.crystal #shelfRoot nav .sActive{background:var(--lens21);box-shadow:var(--lip21);font-weight:560}
+#screenView.crystal .prefs21 .stylePick,#screenView.crystal .prefs21 .look21{border-radius:1.28rem}
+#screenView.crystal .prefs21 .selectedStyle,#screenView.crystal .prefs21 .look21.chosen{box-shadow:inset 0 0 0 .24rem var(--accent),inset 0 0 0 .36rem #ffffffba,0 .24rem .6rem #2526471f}
+#screenView.crystal .prefs21 .chosen:after{color:#484b7b}
+#screenView.crystal .prefs21 .bool21.enabled i,#screenView.crystal .panel .primary{background:var(--tone21);color:var(--on21)}
+#screenView.crystal .prefs21 .bool21.enabled i:before{background:var(--on21)}
+#screenView.crystal .prefs21 .photoLine i,#screenView.crystal .place21 input{background:var(--fill21);border-color:var(--hair);color:var(--fg)}
+#screenView.crystal .options21::-webkit-scrollbar-thumb{background:var(--hair);border-radius:1rem}
+#screenView.crystal .link20 svg:first-child,#screenView.crystal .link20 small{color:var(--muted21)}
+#screenView.crystal #shelfRoot .shelfLogo:not(.realLogo){box-shadow:inset .08rem .14rem .19rem #fff9,inset -.08rem -.14rem .25rem #2c254b28,0 .45rem 1rem #0a103325;filter:saturate(.78)}
+#screenView.crystal #shelfRoot .shelfLogo:not(.realLogo):before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(155deg,#ffffff52,transparent 48%,#fdfdff14);pointer-events:none}
+#screenView.crystal #shelfRoot .shelfLogo{position:relative}
+#screenView.crystal #shelfRoot .shelfActions button{background:var(--lens21);box-shadow:var(--lip21)}
+#screenView.crystal #shelfRoot .shelfTools button.shelfShop{color:var(--accent)}
+#screenView.crystal .panel .spaceTitle{color:var(--muted21);letter-spacing:.04em}
+#screenView.crystal #note:not(:empty){background:var(--sheetBase);color:var(--fg);box-shadow:var(--glint21)}
+
+/* Quick controls live outside the launcher root. */
+body.glassUI #shade20{--glass:#f3f3f6e8;--fg:#23242f;--lite:#ffffff64;--teal:#525584;--mute:#656674;--rim:inset 0 1px 1px #fff,inset 0 -1px 1px #fffd,0 .22rem .7rem #12132610;--on21:white}
+body.glassUI #shade20.night{--glass:#222329ed;--fg:#f0f0f6;--lite:#ffffff0d;--teal:#cdccf6;--mute:#b6b5c0;--rim:inset 0 1px 1px #fff4,inset 0 -1px 1px #ffffff14,0 .22rem .7rem #0001;--on21:#292a35}
+body.glassUI #tray20{backdrop-filter:blur(1.4rem);box-shadow:0 .8rem 2rem #11122233,var(--rim)}
+body.glassUI #tray20 .row20 button,body.glassUI #tray20 .light20{box-shadow:var(--rim)}
+body.glassUI #tray20 .row20 button.current,body.glassUI #tray20 #follow20.system{background:var(--teal);color:var(--on21)}
+body.glassUI #tray20 .row20 button.current svg{color:inherit}
+body.glassUI #tray20 #follow20{margin-left:1rem;border-radius:3rem}
+body.glassUI #tray20 input::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--teal) var(--pct),#87889540 var(--pct));height:.65rem}
+body.glassUI #tray20 input::-webkit-slider-thumb{width:3.85rem;height:2.3rem;margin-top:-.84rem;border:1px solid #fff9;border-radius:2.3rem;background:linear-gradient(150deg,#fffc,#ececf3af 49%,#f9f9ffdd);box-shadow:inset 0 1px 2px #fff,0 .3rem .6rem #13162735}
+body.glassUI #tray20 input:active::-webkit-slider-thumb{transform:scale(1.18);background:linear-gradient(145deg,#fffc,#ffffff55 52%,#fff9)}
+@media(prefers-reduced-motion:reduce){
+ #screenView.crystal .thermLens,#screenView.crystal .thermLens b,#screenView.crystal #rail:after,#screenView.crystal #cab21 .pair .airtemp{transition:none}
+}
+#screenView.crystal #cab21 #fanrow .sl-icon{--blade21:transparent}
+#screenView.crystal #cab21 #rail.adjust:before{background:linear-gradient(90deg,var(--tone21) var(--fanX),#92919950 var(--fanX))}
+#screenView.crystal #cab21 #rail.adjust:after{background:linear-gradient(153deg,#ffffffe0,#ffffff38 36%,#85849a22 70%,#ffffff90)}
+#screenView.crystal #cab21 #grid .scene.selected{margin:.38rem;border-radius:1.22rem}
+#screenView.crystal #grid .scene:nth-child(4) svg{color:var(--fg)}
+#screenView.crystal .bar16 button.tool:active{transform:translateY(-50%);opacity:.62}
+#screenView.crystal.carLayout:not(.glassCompact)>footer:before{transform:scaleX(1.34)}
+#screenView.crystal.carLayout.glassCompact>footer{display:grid;grid-template-columns:26% 18% 12% 18% 26%;justify-items:center}
+#screenView.crystal.carLayout.glassCompact>footer>button{height:100%;width:100%;padding-top:.4rem}
+#screenView.crystal.carLayout .panel.air-shell #cab21 #grid .scene.selected{box-shadow:inset .08rem .1rem .2rem var(--edge21),inset 0 -.1rem .28rem var(--edge21),0 .14rem .36rem #12152920}
+body.glassUI .drag19{background:linear-gradient(145deg,#ffffffed,#e4e5ecef);border-radius:3rem;color:#212131;font-weight:420;box-shadow:inset 0 .1rem .15rem #fff,0 .8rem 2rem #10102728;backdrop-filter:blur(.72rem)}
+body.glassUI .drag19.dark21{background:linear-gradient(145deg,#4d4d55eb,#27272dec);color:#fff;box-shadow:inset 0 .1rem .15rem #fff5,0 .8rem 2rem #14141b44}
+body.glassUI .drag19:after{content:'';display:block;width:2.5rem;height:.22rem;background:rgb(var(--dragInk));border-radius:1rem;margin:.28rem auto 0}
+#screenView.crystal .sample20.t0{--preview:url(theme-cards/g0day.png)}
+#screenView.crystal .sample20.t1{--preview:url(theme-cards/g1day.png)}
+#screenView.crystal .sample20.t2{--preview:url(theme-cards/g2day.png)}
+#screenView.crystal.night .sample20.t0{--preview:url(theme-cards/g0night.png)}
+#screenView.crystal.night .sample20.t1{--preview:url(theme-cards/g1night.png)}
+#screenView.crystal.night .sample20.t2{--preview:url(theme-cards/g2night.png)}
+#screenView.crystal .prefs21 .look21{background-size:100% 100%}
+
+/* 琉璃 · 云端 */
+#screenView.crystal[data-layout="云端"] .clock21 #clock{font-size:6.15rem;font-weight:480}
+#screenView.crystal[data-layout="云端"] .clock21 .date21{font-size:3.88rem;line-height:1.13;margin-top:.48rem}
+#screenView.crystal[data-layout="云端"] button.forecast{top:22.5rem;left:3.55rem;width:34rem;display:block;position:absolute}
+#screenView.crystal[data-layout="云端"] .forecast #sky20{position:absolute;left:0;top:.65rem}
+#screenView.crystal[data-layout="云端"] .forecast #outside,#screenView.crystal[data-layout="云端"] .forecast #city18{position:absolute;left:8.5rem;right:0;top:1.58rem;font-size:1.9rem;line-height:2.96rem;text-align:left}
+#screenView.crystal[data-layout="云端"] .forecast #city18{top:4.54rem;font-size:1.47rem;font-weight:500}
+#screenView.crystal[data-layout="云端"] .panMini .miniDisc21{width:15.57rem;left:2.7%}
+#screenView.crystal .miniDisc21 canvas,#screenView.crystal .record21 #flowStack canvas{left:0;top:0}
+#screenView.crystal .miniDisc21 #vinyl21,#screenView.crystal .record21 #vinyl21{position:absolute;left:18.5%;top:18.5%}
+#screenView.crystal .record21 #flowStack{left:72%;top:50%}
+#screenView.crystal .record21.hasWords #flowStack{left:23%;top:52%}
+#screenView.crystal[data-layout="云端"] .panMini .flowSource{top:3%;left:48%;font-weight:500}
+#screenView.crystal[data-layout="云端"] .panMini .flowName{left:48%;width:46%;top:24%}
+#screenView.crystal[data-layout="云端"] .flowName strong{font-size:2.15rem}
+#screenView.crystal[data-layout="云端"] .flowName strong,#screenView.crystal[data-layout="云端"] .flowName span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+#screenView.crystal[data-layout="云端"] .panMini #progress{left:48%;width:46%;top:63%}
+#screenView.crystal[data-layout="云端"] .panMini .flowKeys{left:46%;bottom:1%;height:33%}
+#screenView.crystal[data-layout="云端"] .auto20 .vvModel{right:3.3rem;height:86%;top:7%;width:7.5rem}
+#screenView.crystal[data-layout="云端"] .auto20 .sensors{width:19rem}
+#screenView.crystal[data-layout="云端"] .sensors label{font-size:1.35rem;min-width:7.3rem}
+#screenView.crystal[data-layout="云端"] .sensors strong{font-size:1.68rem}
+#screenView.crystal[data-layout="云端"] .nav20{padding-left:1.7rem}
+#screenView.crystal[data-layout="云端"] .trip20 button{box-shadow:inset 0 0 0 1px var(--edge21);font-size:1.45rem}
+html body #screenView.crystal.carLayout.glassCompact>footer{grid-template-columns:22% 19% 18% 19% 22%}
+#screenView.crystal.carLayout.glassCompact>footer:before{opacity:.32;transform:scaleX(.97);transform-origin:center bottom}
+#screenView.crystal.night #liquidBase [data-glass-host]{box-shadow:inset 0 1px 0 #ffffff36,inset 0 0 0 1px #c2d8ff24,0 .6rem 2rem #0002}
+
+/* Shared translucent application marks. */
+#screenView.crystal{--iceInk:#275aaa;--emberInk:#b5393b;--noteInk:#6146a4;--markLight:#ffffffbd;--markShade:#c6d1ec47}
+#screenView.crystal.night{--iceInk:#a4ceff;--emberInk:#ffb59f;--noteInk:#d1c4ff;--markLight:#ffffff23;--markShade:#98a5d611}
+#screenView.crystal .map20,#screenView.crystal .sources14 button:nth-child(2),#screenView.crystal #shelfRoot .s-map,#screenView.crystal #shelfRoot .s-bluetooth{--brandInk:var(--iceInk);--wash:rgba(88,161,255,.21)}
+#screenView.crystal .show20,#screenView.crystal #shelfRoot .s-drama{--brandInk:var(--emberInk);--wash:rgba(254,133,105,.19)}
+#screenView.crystal .flowSource,#screenView.crystal .sources14 button:first-child,#screenView.crystal #shelfRoot .s-music{--brandInk:var(--noteInk);--wash:rgba(165,134,255,.19)}
+#screenView.crystal.carLayout .main20 .map20>svg:first-child,
+#screenView.crystal.carLayout .main20 .show20>svg:first-child,
+#screenView.crystal .flowSource>svg:first-child,
+#screenView.crystal .sources14 button>svg:first-child,
+#screenView.crystal #shelfRoot .shelfLogo:not(.realLogo){
+ color:var(--brandInk,var(--accent));background:linear-gradient(150deg,var(--markLight),transparent 54%,var(--markShade)),var(--wash,rgba(150,161,209,.15));
+ box-shadow:inset 0 1px 1px #ffffff75,inset 0 -1px 1px #8b99c049,0 .15rem .5rem #13224a0e;filter:none;
+}
+#screenView.crystal.carLayout .main20 .map20>svg:first-child,#screenView.crystal.carLayout .main20 .show20>svg:first-child{width:3.1rem;height:3.1rem;padding:.65rem;border-radius:.96rem;margin-right:.85rem;fill:currentColor}
+#screenView.crystal[data-layout="云端"] .main20 .show20{justify-content:center;padding:0;font-size:1.55rem}
+#screenView.crystal .flowSource>svg:first-child{width:2.48rem;height:2.48rem;padding:.39rem;border-radius:.78rem}
+#screenView.crystal .sources14 button>svg:first-child{width:3.4rem;height:3.4rem;padding:.62rem;border-radius:1.05rem}
+#screenView.crystal #shelfRoot .shelfLogo:not(.realLogo):before{content:none}
+#screenView.crystal #shelfRoot .glassMark svg{width:62%;height:62%;--detail21:currentColor}
+#screenView.crystal #shelfRoot .s-map svg,#screenView.crystal #shelfRoot .s-drama svg{fill:currentColor}
+#screenView.crystal #shelfRoot .realLogo img{border-radius:25%;filter:saturate(.76)}
+#screenView.crystal .flowSource>svg:first-child g,#screenView.crystal .sources14 button>svg:first-child g{stroke-width:7}
+
+/* Keep pointer feedback independent of the touch target. */
+#screenView.crystal.carLayout{
+ --base21:#dfedf7;--veil21:linear-gradient(120deg,#edf7ffed,#e4f1fad9 58%,#dfedfac7);
+ --hover21:#4088c121;--soft:#759bc218;--lens21:linear-gradient(155deg,#ffffffed,#bdd9f686 64%,#ffffffb0);
+ --sheet21:linear-gradient(135deg,#ffffffa3,#d9edff66 55%,#f6fbff90)
+}
+#screenView.crystal.carLayout.night{
+ --base21:#06132c;--veil21:linear-gradient(117deg,#030c22f5,#071936df 52%,#081837be);
+ --hover21:#9bceff24;--soft:#77acfa15;--paper:#102442;--sheetBase:#0a1b37;--fill21:#699ce422;
+ --lens21:linear-gradient(156deg,#97c8ff50,#477cb82e 58%,#7fb4ff38);
+ --sheet21:linear-gradient(142deg,#4984c438,#17355b63 52%,#608cd330);
+ --tone21:#bad9ff;--muted21:#bacce4;--hair:#a0caff30
+}
+html body main#screenView.crystal.carLayout .panel.air-shell,
+html body main#screenView.crystal.carLayout.night .panel.air-shell{
+ background:var(--veil21),var(--wave) center/cover,var(--base21)!important
+}
+html body main#screenView.crystal.carLayout.night .panel.air-shell{--base21:#06132c}
+html body main#screenView.crystal.carLayout.night .panel.air-shell #cab21 .airtop:before{filter:grayscale(1) brightness(.65) contrast(1.3);mix-blend-mode:screen;opacity:.31}
+body.glassUI #shade20.night{--glass:#091a36ef;--lite:#76b1ff18}
+#screenView.crystal.carLayout>footer>button:hover,
+#screenView.crystal.carLayout>header button:hover{background:transparent!important}
+#screenView.crystal.carLayout>footer>button:not(.selected):hover{
+ background:transparent!important
+}
+@media(hover:hover){
+ #screenView.crystal.carLayout>header button:hover{background:radial-gradient(circle,var(--hover21) 0 1.66rem,transparent 1.73rem)!important}
+ #screenView.crystal.carLayout>footer>button:not(.selected):hover{position:relative;isolation:isolate;background:none!important}
+ #screenView.crystal.carLayout>footer>button:not(.selected):hover:after{content:'';position:absolute;display:block;left:50%;top:50%;transform:translate(-50%,-50%);width:7.4rem;height:3.9rem;border-radius:4rem;background:var(--hover21);pointer-events:none;z-index:-1}
+}
+#screenView.crystal .panel *::-webkit-scrollbar{width:.36rem;height:.36rem;background:transparent}
+#screenView.crystal .panel *::-webkit-scrollbar-thumb{background:#80a2cd66;border-radius:1rem}
+#screenView.crystal .panel *::-webkit-scrollbar-button{display:none}
+#screenView.crystal .palette21{display:flex;gap:.38rem;margin:.25rem 0 1.2rem}
+#screenView.crystal .palette21 button{flex:1;display:flex;gap:.48rem;align-items:center;justify-content:center;padding:0;height:4rem;border-radius:1.2rem;font-size:1.25rem;color:var(--fg)}
+#screenView.crystal .palette21 i{width:1.75rem;height:1.75rem;border-radius:50%;box-shadow:inset 0 1px 2px #fffd,0 1px 4px #0002}
+#screenView.crystal .palette21 button[aria-pressed=true]{background:var(--lens21);box-shadow:var(--lip21)}
+#screenView.crystal .palette21 button[aria-pressed=true] i:after{content:'✓';color:white;text-shadow:0 1px 3px #0009;line-height:1.75rem}
+#screenView.crystal.carLayout[data-palette]{
+ --base21:var(--tintBase);--veil21:linear-gradient(120deg,var(--tintBase),var(--tintWash));
+ --accent:var(--tintLight)!important;--tone21:var(--tintLight);--soft:var(--tintSoft);--hover21:var(--tintSoft);
+ --pane:var(--tintPane);--sheet21:linear-gradient(135deg,var(--tintPane),var(--tintSoft));
+ --lens21:linear-gradient(150deg,var(--tintEdge),var(--tintSoft),var(--tintEdge));
+ --paper:var(--tintBase);--fill21:var(--tintPane);--sheetBase:var(--tintBase)
+}
+html body main#screenView.crystal.carLayout[data-palette][data-screen=""]:not(.photo21){
+ background:var(--wave) center/cover,var(--tintWave)!important;background-blend-mode:luminosity!important
+}
+#screenView.crystal[data-palette]:not(.photo21) #liquidBase{filter:saturate(.78)}
+html body main#screenView.crystal.carLayout[data-palette] .panel{
+ --base21:var(--tintBase);background:var(--veil21),var(--wave) center/cover,var(--tintWave)!important;background-blend-mode:normal,luminosity!important
+}
+#screenView.crystal[data-palette] .air-shell #cab21{--accent:var(--tintLight)}
+
+#screenView.crystal .openTint21{display:flex;width:100%;align-items:center;gap:1rem;padding:0 1.3rem;height:4.5rem;background:var(--soft);font-size:1.5rem}
+.openTint21 i,#tintDialog21 .tintSample i{width:2rem;height:2rem;border-radius:50%;box-shadow:inset 0 1px 2px #ffffffad,0 0 0 1px #879abd66}
+.openTint21 svg{margin-left:auto;width:1.4rem}
+#tintDialog21{position:absolute;top:0;left:0;width:100%;height:100%;z-index:999;display:flex;align-items:center;justify-content:center;background:#02091e66;color:var(--fg)}
+#tintDialog21>div{display:flex;padding:2.3rem;gap:2.6rem;border-radius:2.5rem;background:var(--sheet21),var(--base21);box-shadow:var(--glint21),0 2rem 6rem #0003}
+#tintDialog21 .tintSquare{width:27rem;height:27rem;position:relative;touch-action:none;border-radius:1.35rem;cursor:crosshair;background:linear-gradient(white,transparent 50%,black),linear-gradient(90deg,#808080,hsl(var(--h),100%,50%))}
+#tintDialog21 .tintSquare i{position:absolute;transform:translate(-50%,-50%);border:.24rem solid white;border-radius:50%;width:1.75rem;height:1.75rem;box-shadow:0 0 .5rem #0009,inset 0 0 .3rem #0006;pointer-events:none}
+#tintDialog21 section{width:30rem;margin:0;padding:0;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+#tintDialog21 b{font-size:2rem}
+#tintDialog21 .tintSample{display:flex;align-items:center;gap:1rem;font-size:1.5rem}
+#tintDialog21 strong{font-weight:500}
+#tintDialog21 input{-webkit-appearance:none;appearance:none;width:100%;height:3.6rem;touch-action:none;background:linear-gradient(90deg,red,yellow,lime,cyan,blue,magenta,red) center/100% 1.2rem no-repeat;margin:0}
+#tintDialog21 input::-webkit-slider-thumb{-webkit-appearance:none;width:2rem;height:2rem;border-radius:50%;background:white;box-shadow:0 .1rem .5rem #0006}
+#screenView #tintDialog21 .palette21{margin:0;justify-content:space-between}
+#screenView #tintDialog21 .palette21 button{flex:none;width:3.4rem;height:3.4rem;border-radius:50%;box-shadow:inset 0 1px 2px #fff9,0 0 0 1px #8294ac77}
+#tintDialog21 .tintActions{display:flex;gap:1rem}
+#tintDialog21 .tintActions button{flex:1;height:4.5rem;font-size:1.6rem;background:var(--soft)}
+#tintDialog21 .tintActions button:last-child{background:var(--tone21);color:var(--on21)}
+#screenView.crystal[data-palette] #tintDialog21 .tintActions button:last-child{background:var(--tintLight)}
+
+/* Home shortcuts keep their full hit areas without painting a second tile. */
+#screenView.crystal .main20 button.map20,
+#screenView.crystal .main20 button.show20,
+#screenView.crystal .main20 button.flowSource,
+#screenView.crystal .main20 button.panOpen{background:transparent!important;box-shadow:none!important}
+#screenView.crystal .main20 button.map20:active,
+#screenView.crystal .main20 button.show20:active{transform:none;opacity:.78}
+@media (hover:hover){
+ #screenView.crystal .main20 button.map20:hover>svg:first-child,
+ #screenView.crystal .main20 button.show20:hover>svg:first-child{filter:brightness(1.12)}
+}
+
+/* RC21 – surface color stays separate from artwork and semantic controls. */
+body.glassUI #shade20[data-tinted]{--glass:var(--shadeBase);--teal:var(--shadeAccent);--lite:var(--shadeSoft)}
+#screenView.crystal[data-palette] .prefs21 .stylePick.glass{
+ background:linear-gradient(100deg,#03122a88,#071127ad 50%,#07112762),var(--wave) center/cover,var(--tintWave);
+ background-blend-mode:normal,luminosity;text-shadow:0 1px 4px #061126aa
+}
+#screenView.crystal[data-palette] .prefs21 .look21{
+ background-image:linear-gradient(transparent 46%,#061224ba),linear-gradient(var(--tintSoft),var(--tintSoft)),var(--preview);
+ background-size:100% 100%;background-position:center
+}
+#screenView.crystal .prefs21 .look21.chosen,#screenView.crystal .prefs21 .selectedStyle{
+ box-shadow:inset 0 0 0 .18rem var(--tone21),inset 0 0 0 .26rem #ffffff88
+}
+#screenView.crystal[data-palette] .panorama.record21{--ring21:var(--tintSoft);background-blend-mode:normal,normal,luminosity;background-color:var(--tintWave)}
+#screenView.crystal[data-palette] #shelfRoot #shelfNote{background:var(--base21);color:var(--fg)}
+#screenView.crystal[data-palette] .panel .spaceTitle{color:var(--fg);opacity:.8}
+#screenView.crystal.carLayout .panel .bar16>button,
+#screenView.crystal.carLayout .panel .bar14>button[aria-label^="关闭"],
+#screenView.crystal.carLayout .panel button[aria-label="返回"],
+#screenView.crystal.carLayout .panel button[aria-label="关闭"]{--tapSpot:transparent;background:var(--tapSpot)!important}
+@media(hover:hover) and (pointer:fine){
+ #screenView.crystal.carLayout .panel .bar16>button:hover,
+ #screenView.crystal.carLayout .panel .bar14>button[aria-label^="关闭"]:hover,
+ #screenView.crystal.carLayout .panel button[aria-label="返回"]:hover,
+ #screenView.crystal.carLayout .panel button[aria-label="关闭"]:hover{--tapSpot:radial-gradient(circle,var(--hover21) 0 1.66rem,transparent 1.73rem)}
+}
+#screenView.crystal .main20 .flowKeys button{position:relative}
+#screenView.crystal .main20 .flowKeys button:before{content:'';position:absolute;top:-.32rem;bottom:-.32rem;left:-.28rem;right:-.28rem}
+#screenView.crystal .main20 .trip20 button{box-shadow:inset 0 0 0 1px var(--edge21)}
+#screenView.crystal .main20 .flowKeys button:active,#screenView.crystal .main20 .trip20 button:active{opacity:.78;transform:scale(.96)}
+#screenView.crystal .main20 .flowKeys button,#screenView.crystal .trip20 button{transition:transform 110ms ease-out,opacity 90ms}
+#screenView.crystal #tintDialog21 .tintSquare:focus-visible{outline:2px solid var(--fg);outline-offset:.4rem}
+@media(prefers-reduced-motion:reduce){
+ #screenView.crystal *,#screenView.crystal *:before,#screenView.crystal *:after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+ #screenView.crystal button:active{scale:1}
+}
+html body main#screenView.crystal.optical[data-palette][data-screen=""]:not(.photo21)>footer{background:linear-gradient(var(--tintSoft),var(--tintSoft)),var(--tintPane)!important}
+
+#screenView.crystal[data-palette] .main20 .panMini{--tint:var(--tintLight)!important}
+@media(prefers-reduced-motion:reduce){
+ #screenView.crystal .main20 .flowKeys button:active,#screenView.crystal .main20 .trip20 button:active{transform:none}
+}

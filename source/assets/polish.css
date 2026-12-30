@@ -1,0 +1,29 @@
+/* RC23.1 · preserve user palette and card geometry */
+#screenView .main20 .panMini .flowName strong{letter-spacing:.012em;font-weight:600}
+#screenView .main20 .panMini .flowName span{letter-spacing:.012em;font-weight:480;opacity:.88}
+#screenView .main20 .auto20 .sensors label{font-weight:480;line-height:1.38}
+#screenView .main20 .auto20 .sensors strong{font-weight:560;letter-spacing:.005em;white-space:nowrap}
+#screenView .main20 .auto20 #range20{font-weight:540;letter-spacing:-.038em}
+#screenView .main20 #route20,#screenView .trip20 button span,#screenView .wNow .row b{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#screenView .main20 .trip20 button{min-width:0}
+#screenView .main20 .trip20 svg,#screenView .main20 .map20 svg{flex-shrink:0}
+#screenView .wNow .town21{flex-shrink:0}
+#screenView .weather21 .wStats b,#screenView [id^="meter21_"]{font-variant-numeric:tabular-nums}
+#screenView .record21 .flowName strong{letter-spacing:.012em}
+#screenView .record21 .flowName span{line-height:1.6}
+#screenView.crystal.night .main20 .auto20,#screenView.crystal.night .main20 .nav20,#screenView.crystal.night .main20 .panMini{background-color:rgba(4,14,36,.44)}
+#screenView.crystal:not(.night) .main20 .auto20,#screenView.crystal:not(.night) .main20 .nav20,#screenView.crystal:not(.night) .main20 .panMini{background-color:rgba(249,252,255,.52)}
+#screenView.crystal .prefs21 .stylePick.selectedStyle{outline-width:.14rem;outline-offset:-.14rem}
+#screenView .prefs21 .spaceTitle{font-weight:550;letter-spacing:.02em}
+#screenView #shelfRoot .shelfItem{letter-spacing:.005em}
+#screenView #shelfRoot .shelfItem .shelfLogo{flex-shrink:0}
+#screenView #shelfRoot input::placeholder{opacity:.78;color:inherit}
+#screenView #cab21 #rail i:not(.on){background:rgba(59,91,132,.27)}
+#screenView.night #cab21 #rail i:not(.on){background:rgba(182,208,242,.29)}
+#screenView .shelfItem:active .shelfLogo,#screenView .trip20 button:active svg,
+#screenView footer button:active svg,#screenView header button:active svg,
+#screenView .flowKeys button:active svg,#screenView #grid .scene:active .glyph{transform:scale(.92);opacity:.8}
+@media(prefers-reduced-motion:no-preference){
+ #screenView .shelfItem .shelfLogo,#screenView .trip20 button svg,#screenView footer button svg,
+ #screenView header button svg,#screenView .flowKeys button svg,#screenView #grid .scene .glyph{transition:transform .12s ease-out,opacity .12s ease-out}
+}
