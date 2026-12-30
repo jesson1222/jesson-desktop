@@ -29,7 +29,7 @@ function settings(){
   (profile?'<p>访客独立保存外观和音源。车机仍共用第三方应用账号。</p>':toggle('开机续播音乐','changeAuto()',autoStart)+
   (live.access===false?line('歌曲信息授权',"go('歌曲信息授权')",'未开启'):''))
  }else if(tab===2){
-  body='<div class=oem21>'+[['实时车辆数据',"go('实时车辆数据')",'car'],['车辆设置','original(0)','car'],['系统设置','original(1)','settings'],['打开原车空调',"if(deviceMusic)VV.openClimate();else toast('预览 · 打开原车空调')",'fan'],['消息中心','original(2)','bell'],['个人中心','original(3)','circle-user-round'],['安卓系统设置','settings20(3)','settings']].map(a=>B(a[1],I(a[2])+a[0]+I('chevron-right'))).join('')+'</div>'
+  body='<div class=oem21>'+[['CarGo 手机互联','openCarGo24()','cargo'],['实时车辆数据',"go('实时车辆数据')",'car'],['车辆设置','original(0)','car'],['系统设置','original(1)','settings'],['打开原车空调',"if(deviceMusic)VV.openClimate();else toast('预览 · 打开原车空调')",'fan'],['消息中心','original(2)','bell'],['个人中心','original(3)','circle-user-round'],['安卓系统设置','settings20(3)','settings']].map(a=>B(a[1],I(a[2])+a[0]+I('chevron-right'))).join('')+'</div>'
  }else body=line('软件更新','openUpdate24()',updateBadge24(),'GitHub 自动检测与一键安装')+line('连接自检',"go('连接自检')",'车辆与应用')+(profile?'':line('综合诊断中心','diagnose20()','本机或 U 盘')+line('默认桌面','homeSettings()','系统选择'))+
   '<div class=signature21>Jesson桌面　v'+esc(appVerText24())+'　 /　 WEY VV5</div>'
  return '<div class=prefs21><nav>'+sections.map(([i,t,k])=>B('jump('+i+')',(i===4?pin21:I(k))+'<span>'+t+'</span>',tab===i?'active':'')).join('')+'</nav><div class=options21>'+body+'</div></div>'
@@ -263,7 +263,7 @@ function appVerText24(){
    if(v&&v.name)return String(v.name)
   }catch(e){}
  }
- return '1.0.1'
+ return '1.0.2'
 }
 function updateBadge24(){
  const u=window.updateInfo24||{}

@@ -22,10 +22,16 @@ function saveDest21(){
  if(!profile&&store21('dest',place)){input.blur();toast('常用地点已保存')}
 }
 const pin21=symbols21['map-pin']
+function openCarGo24(){
+ if(!deviceMusic)return toast('预览 · 打开 CarGo 手机互联（有线 / 无线）')
+ if(VV.openCarGo24&&VV.openCarGo24())return
+ toast('未检测到 CarGo（com.cargo.app），请先在车机安装')
+}
 function dashboard20(){
  return '<article class="main20">'+player()+
  '<div class="stack20"><div class="card nav20">'+B('launch(3)',I('navigation')+'<span id=route20>高德地图</span>'+I('chevron-right'),'map20')+
- '<div class="trip20">'+B('commute20(false)',pin21+'<span>'+esc(dest21())+'</span>')+B('commute20(true)',I(profile?'navigation':'house')+(profile?'地图':'回家'))+'</div></div></div>'+
+ '<div class="trip20">'+B('commute20(false)',pin21+'<span>'+esc(dest21())+'</span>')+B('commute20(true)',I(profile?'navigation':'house')+(profile?'地图':'回家'))+'</div></div>'+
+ B('openCarGo24()',I('cargo')+'<span>CarGo 手机互联</span>'+I('chevron-right'),'card show20 cargo24')+'</div>'+
  '<button class="card auto20" aria-label="车辆信息" onclick="cabinTab16(0)">' +vvModel21('home')+'<span>剩余续航</span><div><b id=range20>—</b> km</div><div class=sensors><label>电压<strong id=volt21></strong></label><label>水温<strong id=cool21></strong></label></div></button></article>'
 }
 function metric21(i){
@@ -84,6 +90,11 @@ function finalPaint(){
   if(key){key.classList.add('selected');key.onclick=back;key.setAttribute('aria-label','收起空调')}
  }
  if(page==='连接自检')healthData21()
+ const nightNow=on('夜间模式')
+ if(deviceMusic&&VV.syncCarGoTheme24&&window._lastCarGoNight24!==nightNow){
+  window._lastCarGoNight24=nightNow
+  VV.syncCarGoTheme24(nightNow)
+ }
  if(window.jessonPaint)jessonPaint()
 }
 setInterval(()=>{if(document.hidden)return;homeData20();if(page==='连接自检')healthData21()},2000)

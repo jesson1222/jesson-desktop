@@ -50,6 +50,7 @@ const shelfUI=(()=>{
   "com.carocean.mcuupgrade": "控制模块升级工具。",
   "com.carocean.rearcamera": "显示倒车影像。",
   "com.carocean.txvoiceadapter": "连接腾讯语音与车机功能。",
+  "com.cargo.app": "CarGo 手机互联（支持有线与无线投屏）。",
   "com.minilauncher": "查看车辆信息。",
   "com.tencent.wecarspeech.gaodeagent": "连接腾讯语音与高德导航。"
 ,

@@ -10,7 +10,7 @@
 #screenView[data-layout]:not([data-layout=""]) .main20{left:3rem;right:3rem;bottom:8.55rem;height:17.4rem;grid-template-columns:39fr 26fr 35fr;grid-gap:1.35rem;--surface21:linear-gradient(125deg,#fffffff5,#e6f0f9f5);--rule21:#18375b22}
 #screenView.night .main20{--surface21:linear-gradient(125deg,#1e354df5,#102339f5)!important;--rule21:#ffffff24!important}
 #screenView .main20 :-webkit-any(.panMini,.stack20,.auto20){background:var(--surface21);border-radius:1.45rem;overflow:hidden;box-shadow:none}
-#screenView .stack20{grid-gap:0;grid-template-rows:1fr}
+#screenView .stack20{grid-gap:0;grid-template-rows:64% 36%}
 #screenView .stack20 .card{background:none;box-shadow:none;border-radius:0}
 #screenView .stack20 .show20{border-top:1px solid var(--rule21)}
 #screenView .panMini .panArt,#screenView .panMini:before{display:none}
@@ -37,10 +37,10 @@
 #screenView.night[data-layout="云端"] .panMini{--tint:#ffca89}
 #screenView[data-layout="云端"] .auto20{right:3rem;top:24.2rem;width:38rem;height:17.3rem}
 #screenView[data-layout="云端"] .stack20{left:3rem;bottom:8.5rem;width:54.5rem;height:8.7rem;display:flex}
-#screenView[data-layout="云端"] .nav20{display:flex;align-items:center;width:100%;padding:0 1.4rem}
+#screenView[data-layout="云端"] .nav20{display:flex;align-items:center;width:74%;padding:0 1rem}
 #screenView[data-layout="云端"] .map20{width:42%}
 #screenView[data-layout="云端"] .trip20{width:58%;height:5rem}
-#screenView[data-layout="云端"] .show20{width:24%;padding:0 .8rem;border:0;border-left:1px solid var(--rule21);font-size:1.5rem}
+#screenView[data-layout="云端"] .show20{width:26%;padding:0 .8rem;border:0;border-left:1px solid var(--rule21);font-size:1.45rem}
 #screenView[data-layout="云端"] :-webkit-any(.map20,.show20) svg:last-child{display:none}
 #screenView[data-layout="云端"] .forecast{left:4rem;right:auto;top:23rem;color:white;text-shadow:0 1px 5px #000}
 #screenView[data-layout="云端"] .clock21{top:5rem}

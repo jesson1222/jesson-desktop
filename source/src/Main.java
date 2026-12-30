@@ -915,6 +915,26 @@ public class Main extends Activity {
  @JavascriptInterface public void installUpdate24(){
   ui.post(()->{if(updater!=null)updater.install();});
  }
+ @JavascriptInterface public boolean hasCarGo24(){
+  try{return getPackageManager().getApplicationInfo("com.cargo.app",0).enabled;}
+  catch(Exception ignored){return false;}
+ }
+ @JavascriptInterface public boolean openCarGo24(){
+  try{
+   android.content.pm.PackageManager pm=getPackageManager();
+   Intent intent=pm.getLaunchIntentForPackage("com.cargo.app");
+   if(intent==null)intent=pm.getLeanbackLaunchIntentForPackage("com.cargo.app");
+   if(intent==null)intent=new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClassName("com.cargo.app","com.baidu.carlifevehicle.CarlifeActivity");
+   startActivity(intent);
+   return true;
+  }catch(Exception ignored){return false;}
+ }
+ @JavascriptInterface public void syncCarGoTheme24(boolean night){
+  try{
+   String act=night?"com.baidu.carlifevehicle.broadcast.THEME_NIGHT":"com.baidu.carlifevehicle.broadcast.THEME_DAY";
+   sendBroadcast(new Intent(act).setPackage("com.cargo.app"));
+  }catch(RuntimeException ignored){}
+ }
  @JavascriptInterface public void play(int n){ui.post(()->control(n));}
  @JavascriptInterface public void seek(long pos){ui.post(()->{
   if(!active||current==null||pos<0||latestDuration<=0||!metaReady)return;

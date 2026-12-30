@@ -1,6 +1,6 @@
 {
-  "versionCode": 62,
-  "versionName": "1.0.1",
-  "tag": "v1.0.1",
-  "notes": "Jesson桌面初始发布：夜航未来科技主题、1280×720 满屏、三主题自定义颜色、白色 VV5 车型、长沙市定位、自选音乐应用、首页双行实时歌词、内置车辆信息服务与在线 OTA 自动更新。"
+  "versionCode": 63,
+  "versionName": "1.0.2",
+  "tag": "v1.0.2",
+  "notes": "1. 修复 Jesson 夜航空调页 CSS 变量冲突与日间高亮显示；\n2. 新增 CarGo 手机互联（有线/无线）桌面一键入口；\n3. 新增日夜模式自动同步广播至 CarGo；\n4. 上线 GitHub Pages 外网在线预览。"
 }

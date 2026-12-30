@@ -30,6 +30,7 @@ return key("go('')",'house','首页',!page)+key("go('车辆信息')",'car','车�
 
 
 icons.drama=tile("#ff7757,#e22448",'<path fill="white" stroke="none" d="M12 8L25 16L12 24Z"/>')
+icons.cargo=tile("#22e5ff,#0284c7 58%,#4f46e5",'<rect x="9" y="5" width="14" height="22" rx="3" stroke="white" stroke-width="2.2" fill="none"/><path d="M14 23h4" stroke="white" stroke-width="2.2" stroke-linecap="round"/><path d="M4 12a9 9 0 0 1 3-3M28 12a9 9 0 0 0-3-3" stroke="white" stroke-width="2" stroke-linecap="round"/>')
 
 const shape=d=>'<svg viewBox="0 0 32 32" fill="currentColor"><path d="'+d+'"/></svg>'
 icons.play=shape('M7 5Q7 2 10 4L28 15Q30 16 28 17L10 28Q7 30 7 27Z')

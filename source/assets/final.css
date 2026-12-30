@@ -33,7 +33,7 @@ main.carLayout .calendar .foot13 .artwork{width:6rem;height:6rem;flex:0 0 6rem;b
 main.carLayout .calendar .track{min-width:0;margin-left:1.26rem}
 main.carLayout .calendar .byline{color:var(--muted21);opacity:1;font-size:1.27rem}
 main.carLayout .calendar .transport{flex-shrink:0}
-main .main20 .stack20{grid-template-rows:1fr;grid-gap:0;min-width:0}
+main .main20 .stack20{grid-template-rows:10.55rem 5.75rem;grid-gap:1rem;min-width:0}
 main .main20 .stack20 .card{padding:0 1.1rem}
 .main20 .nav20 .map20,.main20 .stack20 .show20{font-size:1.65rem;font-weight:600}
 .main20 .nav20 .map20{height:5.2rem}
