@@ -11,6 +11,7 @@ body.jessonUI{
 #screenView.jesson{
  --fg:#edf6ff;
  --muted21:#84a3c4;
+ --j-accent:#22e5ff;
  --tint:#22e5ff;
  --lit:#22e5ff;
  --accent:#22e5ff;
@@ -531,11 +532,11 @@ body.jessonUI{
 
 /* ==================== 空调页（保持与经典/琉璃一致的结构，仅同步深色变量） ==================== */
 #screenView.jesson.carLayout .panel.air-shell{
- --lit:var(--tint);
- --tint:var(--tint);
+ --tint:var(--j-accent,#22e5ff);
+ --lit:var(--j-accent,#22e5ff);
 }
 #screenView.jesson #cab21{
- --accent:var(--tint,#22e5ff);
+ --accent:var(--j-accent,#22e5ff);
  --ink:#edf6ff;
  --well:var(--face21);
  --sub:#86a6c7;
@@ -547,7 +548,7 @@ body.jessonUI{
  mix-blend-mode:normal;
 }
 #screenView.jesson .hv{
- --accent:var(--tint,#22e5ff);
+ --accent:var(--j-accent,#22e5ff);
  --ink:#f0f6ff;
  --base:#081224;
  --glass:rgba(255,255,255,0.07);
@@ -557,6 +558,18 @@ body.jessonUI{
   radial-gradient(ellipse at 48% -25%,var(--j-bg-glow,rgba(34,229,255,0.18)),transparent 64%),
   radial-gradient(ellipse at 100% 70%,rgba(18,51,55,0.34),transparent 45%),
   #081224;
+}
+#screenView.jesson .hv .modes button.lit{
+ background:var(--soft,rgba(34,229,255,0.16));
+ color:var(--j-accent,#22e5ff);
+}
+#screenView.jesson .hv .heat.lit{
+ background:rgba(254,120,54,0.16);
+ color:#ff9765;
+}
+#screenView.jesson .hv .cool.lit{
+ background:rgba(35,125,237,0.18);
+ color:#68bdff;
 }
 
 /* ==================== 音乐中心 & 正在播放 & 应用中心 ==================== */
@@ -1167,7 +1180,7 @@ body.jessonUI{
 }
 #screenView.jesson[data-palette="custom"] #cab21,
 #screenView.jesson[data-palette="custom"] .hv{
- --accent:var(--tint);
+ --accent:var(--j-accent);
 }
 
 /* ==================== 经典主题自定义颜色实时联动 ==================== */

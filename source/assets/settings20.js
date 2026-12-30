@@ -99,7 +99,7 @@ const glassColors21=[
 const customColorVars21=[
  'tintBase','tintWash','tintLight','tintPane','tintSoft','tintEdge','tintWave',
  'tint','lit','accent','sea21','soft','edge21','hair','glass21','wash','base21','surface21',
- 'j-corner','j-glow','j-glow-soft','j-bg-glow','j-surface','j-btn-grad'
+ 'j-accent','j-corner','j-glow','j-glow-soft','j-bg-glow','j-surface','j-btn-grad'
 ]
 function colorKey21(){
  const s=style21()
@@ -215,7 +215,7 @@ function applyColor21(v=savedTint21()){
   const main='hsl('+h+','+mainS+'%,'+mainL+'%)'
   const dark='hsl('+h+','+mainS+'%,'+Math.max(34,mainL-18)+'%)'
   const vals={
-   tint:main,lit:main,accent:main,sea21:main,
+   'j-accent':main,tint:main,lit:main,accent:main,sea21:main,
    soft:'hsla('+h+','+mainS+'%,'+mainL+'%,0.14)',
    edge21:'hsla('+h+','+mainS+'%,'+mainL+'%,0.30)',
    hair:'hsla('+h+','+mainS+'%,'+mainL+'%,0.19)',
